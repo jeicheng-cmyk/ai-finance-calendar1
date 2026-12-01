@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-台美股 AI 財經週曆 自動資料更新腳本 (Zero-dependency Python 3 stdlib)
-排程：每週日 08:00 (UTC+8, GitHub Actions cron '0 0 * * 0') 自動執行
+台美股 AI 財經週曆 & 每日總經重大新聞 自動更新腳本 (Zero-dependency Python 3 stdlib)
+排程：每日上午 07:00 (UTC+8, GitHub Actions cron '0 23 * * *') 自動執行
 資料來源：
-  - 鉅亨網 Cnyes Market Quote & Charting API (SPCX / 美股 / 台股即時批次報價與五日走勢)
+  - 鉅亨網 Cnyes Market Quote & Charting API (美股四大指數 / 台股加權與櫃買 / 台幣匯率 / 美元指數 / 美債黃金原油 / SPCX)
+  - 鉅亨網 Cnyes News API (頭條 / 國際總經 / 台灣總經 / 美股 / 台股 / 外匯債市 每日重大新聞)
   - TWSE OpenAPI t187ap05_L & t187ap04_L (上市官方月營收與法說重訊)
   - TPEx OpenAPI mopsfin_t187ap05_O & mopsfin_t187ap04_O (上櫃官方月營收與法說重訊)
-  - 鉅亨網 Cnyes News API (台美股 AI / SPCX / 法說會即時快訊)
   - data/curated_events.json (核心總經、美股財報、SPCX 催化與台股法說會行事曆)
 """
 
@@ -47,6 +47,22 @@ MARKET_TICKERS = [
     {"symbol": "NVDA", "cnyes": "USS:NVDA:STOCK", "display": "輝達", "short": "NVDA", "market": "US", "decimals": 2},
     {"symbol": "AVGO", "cnyes": "USS:AVGO:STOCK", "display": "博通", "short": "AVGO", "market": "US", "decimals": 2},
     {"symbol": "2330.TW", "cnyes": "TWS:2330:STOCK", "display": "台積電", "short": "2330", "market": "TW", "decimals": 0},
+]
+
+# Daily TW-US Macroeconomic & Cross-Asset Pulse Indicators
+MACRO_PULSE_INDICATORS = [
+    {"symbol": "DJI", "cnyes": "GI:DJI:INDEX", "name": "道瓊工業", "group": "US", "note": "美股藍籌", "decimals": 2},
+    {"symbol": "SPX", "cnyes": "GI:INX:INDEX", "name": "S&P 500", "group": "US", "note": "美股大盤", "decimals": 2},
+    {"symbol": "IXIC", "cnyes": "GI:IXIC:INDEX", "name": "那斯達克", "group": "US", "note": "科技權值", "decimals": 2},
+    {"symbol": "SOX", "cnyes": "GI:SOX:INDEX", "name": "費城半導體", "group": "US", "note": "AI／晶片指標", "decimals": 2},
+    {"symbol": "TAIEX", "cnyes": "TWS:TSE01:INDEX", "name": "台股加權", "group": "TW", "note": "集中市場", "decimals": 2},
+    {"symbol": "OTC", "cnyes": "TWS:OTC01:INDEX", "name": "台股櫃買", "group": "TW", "note": "內資中小型", "decimals": 2},
+    {"symbol": "TSM", "cnyes": "USS:TSM:STOCK", "name": "台積電 ADR", "group": "TW", "note": "台股開盤風向", "decimals": 2},
+    {"symbol": "USDTWD", "cnyes": "FX:USDTWD:FOREX", "name": "美元／台幣", "group": "MACRO", "note": "外資資金動向", "decimals": 3},
+    {"symbol": "DXY", "cnyes": "GI:DXY:INDEX", "name": "美元指數", "group": "MACRO", "note": "全球流動性", "decimals": 2},
+    {"symbol": "TLT", "cnyes": "USS:TLT:STOCK", "name": "20年美債 ETF", "group": "MACRO", "note": "長債價格（反比殖利率）", "decimals": 2},
+    {"symbol": "GLD", "cnyes": "USS:GLD:STOCK", "name": "黃金 ETF", "group": "MACRO", "note": "避險與通膨預期", "decimals": 2},
+    {"symbol": "USO", "cnyes": "USS:USO:STOCK", "name": "原油 ETF", "group": "MACRO", "note": "能源通膨指標", "decimals": 2},
 ]
 
 # SPCX & Space ecosystem peers + Taiwan LEO satellite supply chain
@@ -124,6 +140,7 @@ def fetch_cnyes_batch_quotes(cnyes_symbols: list[str]) -> dict[str, dict[str, An
                 if not isinstance(row, dict):
                     continue
                 sym = str(row.get("0", "")).strip()
+                prec = 3 if ":FOREX" in sym else 2
                 price = safe_float(row.get("6"))
                 prev_close = safe_float(row.get("21"), price)
                 change = safe_float(row.get("11"), price - prev_close)
@@ -131,15 +148,15 @@ def fetch_cnyes_batch_quotes(cnyes_symbols: list[str]) -> dict[str, dict[str, An
                 day_high = safe_float(row.get("12"), price)
                 day_low = safe_float(row.get("13"), price)
                 out[sym] = {
-                    "price": round(price, 2),
-                    "prev_close": round(prev_close, 2),
-                    "change": round(change, 2),
+                    "price": round(price, prec),
+                    "prev_close": round(prev_close, prec),
+                    "change": round(change, prec),
                     "change_pct": round(change_pct, 2),
-                    "day_high": round(day_high, 2),
-                    "day_low": round(day_low, 2),
-                    "range_5d_high": round(day_high, 2),
-                    "range_5d_low": round(day_low, 2),
-                    "sparkline": [round(prev_close, 2), round(price, 2)],
+                    "day_high": round(day_high, prec),
+                    "day_low": round(day_low, prec),
+                    "range_5d_high": round(day_high, prec),
+                    "range_5d_low": round(day_low, prec),
+                    "sparkline": [round(prev_close, prec), round(price, prec)],
                 }
             return out
     except Exception as exc:
@@ -151,6 +168,7 @@ def fetch_cnyes_batch_quotes(cnyes_symbols: list[str]) -> dict[str, dict[str, An
             data = fetch_json(f"https://ws.api.cnyes.com/ws/api/v1/quote/quotes/{sym}", timeout=8)
             if data.get("statusCode") == 200 and data.get("data"):
                 row = data["data"][0]
+                prec = 3 if ":FOREX" in sym else 2
                 price = safe_float(row.get("6"))
                 prev_close = safe_float(row.get("21"), price)
                 change = safe_float(row.get("11"), price - prev_close)
@@ -158,15 +176,15 @@ def fetch_cnyes_batch_quotes(cnyes_symbols: list[str]) -> dict[str, dict[str, An
                 day_high = safe_float(row.get("12"), price)
                 day_low = safe_float(row.get("13"), price)
                 out[sym] = {
-                    "price": round(price, 2),
-                    "prev_close": round(prev_close, 2),
-                    "change": round(change, 2),
+                    "price": round(price, prec),
+                    "prev_close": round(prev_close, prec),
+                    "change": round(change, prec),
                     "change_pct": round(change_pct, 2),
-                    "day_high": round(day_high, 2),
-                    "day_low": round(day_low, 2),
-                    "range_5d_high": round(day_high, 2),
-                    "range_5d_low": round(day_low, 2),
-                    "sparkline": [round(prev_close, 2), round(price, 2)],
+                    "day_high": round(day_high, prec),
+                    "day_low": round(day_low, prec),
+                    "range_5d_high": round(day_high, prec),
+                    "range_5d_low": round(day_low, prec),
+                    "sparkline": [round(prev_close, prec), round(price, prec)],
                 }
         except Exception as exc:
             print(f"[WARN] Cnyes single quote failed ({sym}): {exc}", file=sys.stderr)
@@ -360,6 +378,94 @@ def fetch_market_news() -> list[dict[str, Any]]:
 
     articles.sort(key=sort_key, reverse=True)
     return articles[:16]
+
+
+def fetch_daily_briefing_news() -> dict[str, list[dict[str, Any]]]:
+    """Fetch categorized daily Taiwan & US macroeconomic and major breaking news from Cnyes."""
+    feeds = [
+        ("headline", "頭條焦點", "headline", "GLOBAL", 12),
+        ("wd_macro", "國際總經", "macro", "US", 12),
+        ("tw_macro", "台灣總經", "macro", "TW", 10),
+        ("forex", "匯率債市", "macro", "GLOBAL", 8),
+        ("us_stock", "美股要聞", "us", "US", 12),
+        ("tw_stock", "台股要聞", "tw", "TW", 12),
+    ]
+
+    buckets: dict[str, list[dict[str, Any]]] = {
+        "headline": [],
+        "macro": [],
+        "us": [],
+        "tw": [],
+    }
+    seen_all: set[str] = set()
+    all_items: list[dict[str, Any]] = []
+
+    for cat, label, bucket_key, default_mkt, limit in feeds:
+        try:
+            url = f"https://api.cnyes.com/media/api/v1/newslist/category/{cat}?limit={limit}"
+            data = fetch_json(url, timeout=10)
+            items = (data.get("items") or {}).get("data") or []
+            seen_bucket = {x["title"] for x in buckets[bucket_key]}
+
+            for it in items:
+                title = str(it.get("title") or "").strip()
+                if not title:
+                    continue
+                summary = str(it.get("summary") or "").strip().replace("\r", " ").replace("\n", " ")
+                if len(summary) > 110:
+                    summary = summary[:109].rstrip() + "…"
+                news_id = it.get("newsId")
+                pub_ts = int(it.get("publishAt") or 0)
+                pub_str = dt.datetime.fromtimestamp(pub_ts, TZ_TAIPEI).strftime("%m/%d %H:%M") if pub_ts else ""
+
+                upper_t = title.upper()
+                tags = [label]
+                if any(k in upper_t for k in ["FED", "FOMC", "聯準會", "央行", "降息", "升息", "通膨", "CPI", "PCE", "非農", "GDP", "PMI", "殖利率", "美債", "關稅", "台幣"]):
+                    if "總經" not in label:
+                        tags.append("總經")
+                if any(k in upper_t for k in ["AI", "輝達", "NVDA", "台積電", "博通", "AVGO", "美光", "CPO", "伺服器"]):
+                    tags.append("AI")
+                if any(k in upper_t for k in ["SPCX", "SPACEX", "馬斯克", "星鏈", "低軌衛星"]):
+                    tags.append("SPCX")
+
+                market = default_mkt
+                if "SPCX" in tags:
+                    market = "SPCX"
+                elif bucket_key == "headline":
+                    if any(k in title for k in ["台股", "台積電", "台幣", "台灣", "金管會", "鴻海", "聯發科"]):
+                        market = "TW"
+                    elif any(k in upper_t for k in ["美股", "FED", "聯準會", "美國", "華爾街", "道瓊", "那指", "輝達", "TESLA", "APPLE"]):
+                        market = "US"
+
+                entry = {
+                    "id": str(news_id or hash(title)),
+                    "title": title,
+                    "summary": summary,
+                    "source": f"鉅亨網 · {label}",
+                    "bucket": bucket_key,
+                    "market": market,
+                    "tags": tags[:3],
+                    "published": pub_str,
+                    "ts": pub_ts,
+                    "url": f"https://news.cnyes.com/news/id/{news_id}" if news_id else "https://news.cnyes.com/",
+                }
+
+                if title not in seen_bucket:
+                    buckets[bucket_key].append(entry)
+                    seen_bucket.add(title)
+                if title not in seen_all:
+                    all_items.append(entry)
+                    seen_all.add(title)
+        except Exception as exc:
+            print(f"[WARN] Daily news fetch failed ({cat}): {exc}", file=sys.stderr)
+
+    for k in buckets:
+        buckets[k].sort(key=lambda x: x["ts"], reverse=True)
+        buckets[k] = buckets[k][:12]
+
+    all_items.sort(key=lambda x: (1 if x["bucket"] in ("headline", "macro") else 0, x["ts"]), reverse=True)
+    buckets["all"] = all_items[:24]
+    return buckets
 
 
 def us_eastern_to_taipei(us_date: dt.date, hour: int, minute: int) -> tuple[str, str, str]:
@@ -575,23 +681,135 @@ def build_ai_brief(
     return brief
 
 
-def compute_next_sunday_0800(now_tw: dt.datetime) -> str:
-    days_ahead = (6 - now_tw.weekday()) % 7
-    if days_ahead == 0 and now_tw.hour >= 8:
-        days_ahead = 7
-    target = (now_tw + dt.timedelta(days=days_ahead)).replace(hour=8, minute=0, second=0, microsecond=0)
+def compute_next_daily_0700(now_tw: dt.datetime) -> str:
+    """Compute next daily 07:00 UTC+8 scheduled update timestamp."""
+    target = now_tw.replace(hour=7, minute=0, second=0, microsecond=0)
+    if now_tw >= target:
+        target = target + dt.timedelta(days=1)
     return target.strftime("%Y-%m-%d %H:%M UTC+8")
+
+
+def build_daily_morning_brief(
+    now_tw: dt.datetime,
+    macro_pulse: list[dict[str, Any]],
+    events: list[dict[str, Any]],
+    daily_news: dict[str, list[dict[str, Any]]],
+) -> dict[str, Any]:
+    """Build structured daily 07:00 AM TW-US macroeconomic & major news morning briefing."""
+    weekdays_zh = ["週一", "週二", "週三", "週四", "週五", "週六", "週日"]
+    today_iso = now_tw.strftime("%Y-%m-%d")
+    wd_str = weekdays_zh[now_tw.weekday()]
+
+    by_sym = {m["symbol"]: m for m in macro_pulse}
+    spx = by_sym.get("SPX")
+    ixic = by_sym.get("IXIC")
+    sox = by_sym.get("SOX")
+    dji = by_sym.get("DJI")
+    taiex = by_sym.get("TAIEX")
+    tsm = by_sym.get("TSM")
+    usdtwd = by_sym.get("USDTWD")
+    dxy = by_sym.get("DXY")
+    tlt = by_sym.get("TLT")
+
+    us_parts = []
+    if dji:
+        us_parts.append(f"道瓊 {dji['price']:,.2f}（{dji['change_pct']:+.2f}%）")
+    if spx:
+        us_parts.append(f"S&P 500 {spx['price']:,.2f}（{spx['change_pct']:+.2f}%）")
+    if ixic:
+        us_parts.append(f"那指 {ixic['price']:,.2f}（{ixic['change_pct']:+.2f}%）")
+    if sox:
+        us_parts.append(f"費半 {sox['price']:,.2f}（{sox['change_pct']:+.2f}%）")
+    us_summary = "、".join(us_parts) + "。" if us_parts else "美股最新收盤數據同步中。"
+
+    fx_parts = []
+    if usdtwd:
+        fx_parts.append(f"美元／台幣 {usdtwd['price']:.3f}（{usdtwd['change_pct']:+.2f}%）")
+    if dxy:
+        fx_parts.append(f"美元指數 {dxy['price']:.2f}（{dxy['change_pct']:+.2f}%）")
+    if tlt:
+        fx_parts.append(f"20年美債 ETF（TLT）${tlt['price']:.2f}（{tlt['change_pct']:+.2f}%）")
+    if tsm:
+        fx_parts.append(f"台積電 ADR ${tsm['price']:.2f}（{tsm['change_pct']:+.2f}%）")
+    if taiex:
+        fx_parts.append(f"台股加權 {taiex['price']:,.2f}（{taiex['change_pct']:+.2f}%）")
+    tw_fx_summary = "；".join(fx_parts) + "。" if fx_parts else "台股與匯率債市數據同步中。"
+
+    # Collect today & next 4 upcoming macro releases
+    upcoming_macro = [
+        e for e in events
+        if e.get("category") == "macro" and e["date"] >= today_iso
+    ][:4]
+    today_events = [e for e in events if e["date"] == today_iso]
+
+    if upcoming_macro:
+        next_m = upcoming_macro[0]
+        macro_watch = (
+            f"最近關鍵總經：{next_m['date'][5:]} {next_m.get('time_tw', '')}（{next_m.get('time_us', 'UTC+8')}）"
+            f"{next_m['title']}。"
+        )
+        if len(upcoming_macro) > 1:
+            next2 = upcoming_macro[1]
+            macro_watch += f" 接續追蹤 {next2['date'][5:]} {next2.get('time_tw', '')} {next2['title']}。"
+    else:
+        macro_watch = "今日無高影響官方總經數據發布，焦點回歸美債殖利率與外資籌碼動向。"
+
+    top_headline = (daily_news.get("headline") or daily_news.get("all") or [{}])[0].get("title", "")
+    headline_line = (
+        f"每日晨報焦點：{top_headline}"
+        if top_headline
+        else f"{today_iso}（{wd_str}）台美股總體經濟與重大新聞晨報"
+    )
+
+    morning_brief: dict[str, Any] = {
+        "date_iso": today_iso,
+        "date_label": f"{today_iso}（{wd_str}）每日 07:00 晨報",
+        "updated_at": now_tw.strftime("%Y-%m-%d %H:%M UTC+8"),
+        "headline": headline_line,
+        "today_event_count": len(today_events),
+        "macro_pulse": macro_pulse,
+        "upcoming_macro": upcoming_macro,
+        "summary_cards": [
+            {"code": "US · CLOSE", "tone": "cyan", "title": "美股隔夜收盤總覽", "body": us_summary},
+            {"code": "TW · FX · BOND", "tone": "amber", "title": "台股・ADR・匯率債市脈動", "body": tw_fx_summary},
+            {"code": "MACRO · NEXT", "tone": "neutral", "title": "近期關鍵總經數據追蹤", "body": macro_watch},
+        ],
+        "news_sections": daily_news,
+    }
+
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if api_key:
+        try:
+            top_titles = "\n".join(f"- {n['title']}" for n in (daily_news.get("all") or [])[:8])
+            prompt = (
+                "你是專業台美股總經與盤前分析師，請根據以下今日市場行情與重大新聞標題，"
+                "用繁體中文寫出 100 字以內的「今日 07:00 盤前總經與新聞重點」（純文字、不加 markdown）：\n"
+                f"美股：{us_summary}\n台股匯債：{tw_fx_summary}\n總經排程：{macro_watch}\n重大新聞：\n{top_titles}"
+            )
+            gem_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+            body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+            req = urllib.request.Request(gem_url, data=body, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                res = json.loads(resp.read().decode("utf-8"))
+                txt = res["candidates"][0]["content"]["parts"][0]["text"].strip()
+                if txt:
+                    morning_brief["ai_morning_note"] = txt
+        except Exception as exc:
+            print(f"[INFO] Optional Gemini morning brief skipped: {exc}", file=sys.stderr)
+
+    return morning_brief
 
 
 def main() -> None:
     now_tw = dt.datetime.now(TZ_TAIPEI)
-    print(f"[INFO] Updating TW-US AI Finance Calendar at {now_tw.isoformat()}")
+    print(f"[INFO] Updating TW-US Daily Macro, News & AI Finance Calendar at {now_tw.isoformat()}")
 
     curated = json.loads(CURATED_PATH.read_text(encoding="utf-8"))
 
-    # 1. Batch-fetch all US & TW quotes in one reliable Cnyes API call
+    # 1. Batch-fetch all US, TW & Macro quotes in one reliable Cnyes API call
     all_cnyes_syms = (
         [m["cnyes"] for m in MARKET_TICKERS]
+        + [m["cnyes"] for m in MACRO_PULSE_INDICATORS]
         + [p["cnyes"] for p in SPCX_PEERS]
         + [c["cnyes"] for c in SPCX_TW_CHAIN]
     )
@@ -607,6 +825,12 @@ def main() -> None:
         q = quotes_map.get(cfg["cnyes"])
         if q:
             market_strip.append({**cfg, **q})
+
+    macro_pulse: list[dict[str, Any]] = []
+    for cfg in MACRO_PULSE_INDICATORS:
+        q = quotes_map.get(cfg["cnyes"])
+        if q:
+            macro_pulse.append({**cfg, **q})
 
     spcx_quote = quotes_map.get("USS:SPCX:STOCK")
     spcx_peers_out: list[dict[str, Any]] = []
@@ -652,10 +876,12 @@ def main() -> None:
     events = ensure_recurring_future_events(list(curated.get("events", [])), now_tw)
     windows = build_week_windows(now_tw)
 
-    # 6. Live market news
+    # 6. Live market news (existing AI/SPCX tab + categorized Daily 07:00 Macro & Major News)
     news = fetch_market_news()
+    daily_news = fetch_daily_briefing_news()
 
-    # 7. AI Weekly Brief
+    # 7. Daily 07:00 Morning Brief + AI Weekly Brief
+    daily_brief = build_daily_morning_brief(now_tw, macro_pulse, events, daily_news)
     ai_brief = build_ai_brief(now_tw, market_strip, spcx_quote, tw_revenues, events, windows)
 
     day_of_month = now_tw.day
@@ -667,21 +893,22 @@ def main() -> None:
 
     payload = {
         "meta": {
-            "title": "台美股 AI 財經週曆",
+            "title": "台美股 AI 財經週曆 & 每日總經晨報",
             "updated_at": now_tw.strftime("%Y-%m-%d %H:%M UTC+8"),
             "updated_iso": now_tw.isoformat(),
-            "next_auto_update": compute_next_sunday_0800(now_tw),
-            "schedule_cron": "0 0 * * 0 (每週日 08:00 UTC+8)",
+            "next_auto_update": compute_next_daily_0700(now_tw),
+            "schedule_cron": "0 23 * * * (每日上午 07:00 UTC+8)",
             "revenue_period": revenue_period,
             "revenue_window_status": rev_status,
             "sources": [
-                "鉅亨網 Cnyes Market Quote & Charting API",
+                "鉅亨網 Cnyes Market Quote & Charting API (股市／外匯／美債黃金原油)",
+                "鉅亨網 Cnyes 即時新聞 API (頭條／國際總經／台灣總經／美股／台股／匯率債市)",
                 "TWSE 臺灣證交所 OpenAPI (t187ap05_L / t187ap04_L)",
                 "TPEx 櫃買中心 OpenAPI (mopsfin_t187ap05_O / mopsfin_t187ap04_O)",
-                "鉅亨網 Cnyes 即時財經新聞 API",
             ],
         },
         "windows": windows,
+        "daily_brief": daily_brief,
         "ai_brief": ai_brief,
         "market_strip": market_strip,
         "spcx": {
@@ -700,9 +927,10 @@ def main() -> None:
     OUTPUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(
         f"[OK] Generated {OUTPUT_PATH} — "
+        f"{len(macro_pulse)} macro indicators, {len(daily_news.get('all', []))} daily news, "
         f"{len(market_strip)} indices, {len(spcx_peers_out)} SPCX peers, "
         f"{len(events)} events, {len(conferences)} TW conferences, "
-        f"{len(tw_revenues)} TW revenues, {len(news)} news items."
+        f"{len(tw_revenues)} TW revenues."
     )
 
 

@@ -23,6 +23,9 @@
     filterCat: "ALL",
     highImpactOnly: false,
     searchQuery: "",
+    dailyMacroGroup: "ALL", // ALL | US | TW | MACRO
+    dailyNewsTab: "all", // all | headline | macro | us | tw
+    dailyNewsQuery: "",
     revSector: "ALL",
     revSort: "yoy_desc",
     selectedEvent: null,
@@ -220,6 +223,173 @@
     $("#rev-window-badge").textContent = meta.revenue_window_status || "月營收追蹤";
     $("#rev-period-label").textContent = meta.revenue_period || "--";
     $("#spcx-rev-period").textContent = `營收期別：${(meta.revenue_period || "--").split("（")[0]}`;
+  }
+
+  // ========================================================================
+  // 1B. Render Daily 07:00 TW-US Macro & Major News Morning Briefing
+  // ========================================================================
+  function renderMacroPulse() {
+    const daily = state.data.daily_brief || {};
+    const allItems = daily.macro_pulse || [];
+    const items =
+      state.dailyMacroGroup === "ALL"
+        ? allItems
+        : allItems.filter((x) => x.group === state.dailyMacroGroup);
+
+    const grid = $("#macro-pulse-grid");
+    if (!grid) return;
+    if (!items.length) {
+      grid.innerHTML = '<div class="empty-state">目前分類暫無總經指標資料</div>';
+      return;
+    }
+
+    const groupLabels = { US: "美股", TW: "台股", MACRO: "總經" };
+    grid.innerHTML = items
+      .map((m) => {
+        const dec = m.decimals ?? 2;
+        const dirCls = directionClass(m.change_pct);
+        return `
+          <article class="macro-card">
+            <div class="macro-card__top">
+              <span class="macro-card__name">${escHtml(m.name)}</span>
+              <span class="macro-card__group">${escHtml(groupLabels[m.group] || m.group)}</span>
+            </div>
+            <div class="macro-card__price">${formatNumber(m.price, dec)}</div>
+            <div class="macro-card__foot">
+              <span class="macro-card__pct ${dirCls}">${formatSignedPct(m.change_pct)}</span>
+              <span class="macro-card__note" title="${escHtml(m.note || "")}">${escHtml(m.note || "")}</span>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function renderDailyNews() {
+    const daily = state.data.daily_brief || {};
+    const sections = daily.news_sections || {};
+    const list = sections[state.dailyNewsTab] || [];
+    const q = state.dailyNewsQuery.trim().toLowerCase();
+
+    const filtered = q
+      ? list.filter((n) => {
+          const hay = [n.title, n.summary, n.source, ...(n.tags || [])].join(" ").toLowerCase();
+          return hay.includes(q);
+        })
+      : list;
+
+    const grid = $("#daily-news-grid");
+    if (!grid) return;
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="empty-state">查無符合條件的每日重大新聞，請嘗試切換分類或清除關鍵字。</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map(
+        (n) => `
+          <a class="daily-news-card" href="${escHtml(n.url)}" target="_blank" rel="noopener noreferrer">
+            <div class="news-card__meta">
+              <div class="event-badges">
+                <span class="badge badge--${escHtml(n.market || "GLOBAL")}">${escHtml(n.market || "GLOBAL")}</span>
+                ${(n.tags || [])
+                  .slice(0, 2)
+                  .map((t) => `<span class="badge badge--cat">${escHtml(t)}</span>`)
+                  .join("")}
+              </div>
+              <span class="mono-dim">${escHtml(n.published || "")} · ${escHtml(n.source || "")}</span>
+            </div>
+            <div class="news-card__title">${escHtml(n.title)} ↗</div>
+            ${n.summary ? `<p class="daily-news-card__summary">${escHtml(n.summary)}</p>` : ""}
+          </a>
+        `
+      )
+      .join("");
+  }
+
+  function renderDailyBrief() {
+    const daily = state.data.daily_brief;
+    if (!daily) return;
+
+    const dateEl = $("#daily-date-label");
+    if (dateEl) dateEl.textContent = daily.date_label || "每日 07:00 晨報";
+
+    const headEl = $("#daily-heading");
+    if (headEl) headEl.textContent = daily.headline || "每日台美股總體經濟與重大新聞晨報";
+
+    const sections = daily.news_sections || {};
+    const allCount = (sections.all || []).length;
+    const totalEl = $("#daily-news-total");
+    if (totalEl) totalEl.textContent = `今日精選 ${allCount} 則重大新聞`;
+
+    const aiNoteEl = $("#daily-ai-note");
+    if (aiNoteEl) {
+      if (daily.ai_morning_note) {
+        aiNoteEl.textContent = `AI 每日 07:00 盤前摘要：${daily.ai_morning_note}`;
+        aiNoteEl.classList.remove("hidden");
+      } else {
+        aiNoteEl.classList.add("hidden");
+      }
+    }
+
+    // 3 morning summary cards
+    const summaryWrap = $("#daily-summary-cards");
+    if (summaryWrap) {
+      const cards = daily.summary_cards || [];
+      summaryWrap.innerHTML = cards
+        .map(
+          (c) => `
+            <article class="brief-col">
+              <div class="brief-col__head">
+                <span class="col-code col-code--${escHtml(c.tone || "neutral")}">${escHtml(c.code)}</span>
+                <span>${escHtml(c.title)}</span>
+              </div>
+              <p class="brief-col__body">${escHtml(c.body)}</p>
+            </article>
+          `
+        )
+        .join("");
+    }
+
+    // Counts for daily news tabs
+    ["all", "headline", "macro", "us", "tw"].forEach((k) => {
+      const cntEl = $(`#dnews-cnt-${k}`);
+      if (cntEl) cntEl.textContent = String((sections[k] || []).length);
+    });
+
+    // Upcoming key macro events strip (clickable -> opens drawer)
+    const upWrap = $("#daily-upcoming-macro");
+    if (upWrap) {
+      const upList = daily.upcoming_macro || [];
+      if (!upList.length) {
+        upWrap.innerHTML = '<div class="empty-state">近期無排定之重大總經公佈</div>';
+      } else {
+        upWrap.innerHTML = upList
+          .map(
+            (ev) => `
+              <button type="button" class="upcoming-macro-card" data-upcoming-event-id="${escHtml(ev.id)}">
+                <div class="upcoming-macro-card__time">
+                  <span>${escHtml(formatMmDd(ev.date))} (${getWeekdayZh(ev.date)}) ${escHtml(ev.time_tw || "")}</span>
+                  <span>UTC+8</span>
+                </div>
+                <div class="upcoming-macro-card__title">${escHtml(ev.title)}</div>
+                <div class="upcoming-macro-card__us">${escHtml(ev.time_us || "依官方公佈為準")}</div>
+              </button>
+            `
+          )
+          .join("");
+
+        upWrap.querySelectorAll("[data-upcoming-event-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const ev = (state.data.events || []).find((x) => x.id === btn.dataset.upcomingEventId);
+            if (ev) openDrawer(ev);
+          });
+        });
+      }
+    }
+
+    renderMacroPulse();
+    renderDailyNews();
   }
 
   // ========================================================================
@@ -818,6 +988,33 @@
       state.revSort = e.target.value;
       renderRevenueTable();
     });
+
+    // Daily 07:00 Macro Pulse group filters
+    $$("[data-macro-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.dailyMacroGroup = btn.dataset.macroGroup;
+        $$("[data-macro-group]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderMacroPulse();
+      });
+    });
+
+    // Daily 07:00 Major News category tabs
+    $$("[data-daily-news]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        state.dailyNewsTab = tab.dataset.dailyNews;
+        $$("[data-daily-news]").forEach((t) => t.classList.toggle("active", t === tab));
+        renderDailyNews();
+      });
+    });
+
+    // Daily 07:00 Major News search
+    const dailySearch = $("#daily-news-search");
+    if (dailySearch) {
+      dailySearch.addEventListener("input", (e) => {
+        state.dailyNewsQuery = e.target.value;
+        renderDailyNews();
+      });
+    }
   }
 
   async function init() {
@@ -825,13 +1022,14 @@
     bindEvents();
 
     try {
-      const cacheKey = new Date().toISOString().slice(0, 13);
+      const cacheKey = new Date().toISOString().slice(0, 16);
       const resp = await fetch(`./data/calendar-data.json?v=${cacheKey}`);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       state.data = await resp.json();
 
       renderMarketStrip();
       renderMetaAndBrief();
+      renderDailyBrief();
       renderWeekTabs();
       renderCalendar();
       renderSpcxModule();

@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "台美股 AI 財經週曆",
-    "updated_at": "2026-12-01 23:21 UTC+8",
-    "updated_iso": "2026-12-01T23:21:03.689231+08:00",
-    "next_auto_update": "2026-12-06 08:00 UTC+8",
-    "schedule_cron": "0 0 * * 0 (每週日 08:00 UTC+8)",
+    "title": "台美股 AI 財經週曆 & 每日總經晨報",
+    "updated_at": "2026-12-01 23:38 UTC+8",
+    "updated_iso": "2026-12-01T23:38:47.456679+08:00",
+    "next_auto_update": "2026-12-02 07:00 UTC+8",
+    "schedule_cron": "0 23 * * * (每日上午 07:00 UTC+8)",
     "revenue_period": "2026年10月（民國115年10月）",
     "revenue_window_status": "公布進行中（距 12/10 截止尚餘 9 天）",
     "sources": [
-      "鉅亨網 Cnyes Market Quote & Charting API",
+      "鉅亨網 Cnyes Market Quote & Charting API (股市／外匯／美債黃金原油)",
+      "鉅亨網 Cnyes 即時新聞 API (頭條／國際總經／台灣總經／美股／台股／匯率債市)",
       "TWSE 臺灣證交所 OpenAPI (t187ap05_L / t187ap04_L)",
-      "TPEx 櫃買中心 OpenAPI (mopsfin_t187ap05_O / mopsfin_t187ap04_O)",
-      "鉅亨網 Cnyes 即時財經新聞 API"
+      "TPEx 櫃買中心 OpenAPI (mopsfin_t187ap05_O / mopsfin_t187ap04_O)"
     ]
   },
   "windows": [
@@ -37,16 +37,1419 @@
       "range_display": "12/14 – 12/20"
     }
   ],
+  "daily_brief": {
+    "date_iso": "2026-12-01",
+    "date_label": "2026-12-01（週二）每日 07:00 晨報",
+    "updated_at": "2026-12-01 23:38 UTC+8",
+    "headline": "每日晨報焦點：科技股賣壓恐未結束！聰明錢指數持續下滑、機構投資人尚未抄底AI股",
+    "today_event_count": 3,
+    "macro_pulse": [
+      {
+        "symbol": "DJI",
+        "cnyes": "GI:DJI:INDEX",
+        "name": "道瓊工業",
+        "group": "US",
+        "note": "美股藍籌",
+        "decimals": 2,
+        "price": 50814.64,
+        "prev_close": 50823.73,
+        "change": -9.09,
+        "change_pct": -0.02,
+        "day_high": 50977.48,
+        "day_low": 50703.33,
+        "range_5d_high": 50977.48,
+        "range_5d_low": 50703.33,
+        "sparkline": [
+          50823.73,
+          50814.64
+        ]
+      },
+      {
+        "symbol": "SPX",
+        "cnyes": "GI:INX:INDEX",
+        "name": "S&P 500",
+        "group": "US",
+        "note": "美股大盤",
+        "decimals": 2,
+        "price": 7367.52,
+        "prev_close": 7344.73,
+        "change": 22.79,
+        "change_pct": 0.31,
+        "day_high": 7402.22,
+        "day_low": 7350.23,
+        "range_5d_high": 7402.22,
+        "range_5d_low": 7350.23,
+        "sparkline": [
+          7344.73,
+          7367.52
+        ]
+      },
+      {
+        "symbol": "IXIC",
+        "cnyes": "GI:IXIC:INDEX",
+        "name": "那斯達克",
+        "group": "US",
+        "note": "科技權值",
+        "decimals": 2,
+        "price": 24544.73,
+        "prev_close": 24479.21,
+        "change": 65.53,
+        "change_pct": 0.27,
+        "day_high": 24732.66,
+        "day_low": 24491.31,
+        "range_5d_high": 24732.66,
+        "range_5d_low": 24491.31,
+        "sparkline": [
+          24479.21,
+          24544.73
+        ]
+      },
+      {
+        "symbol": "SOX",
+        "cnyes": "GI:SOX:INDEX",
+        "name": "費城半導體",
+        "group": "US",
+        "note": "AI／晶片指標",
+        "decimals": 2,
+        "price": 9600.65,
+        "prev_close": 9438.71,
+        "change": 161.94,
+        "change_pct": 1.72,
+        "day_high": 9764.41,
+        "day_low": 9545.12,
+        "range_5d_high": 9764.41,
+        "range_5d_low": 9545.12,
+        "sparkline": [
+          9438.71,
+          9600.65
+        ]
+      },
+      {
+        "symbol": "TAIEX",
+        "cnyes": "TWS:TSE01:INDEX",
+        "name": "台股加權",
+        "group": "TW",
+        "note": "集中市場",
+        "decimals": 2,
+        "price": 41540.04,
+        "prev_close": 41119.55,
+        "change": 420.49,
+        "change_pct": 1.02,
+        "day_high": 42291.2,
+        "day_low": 41118.57,
+        "range_5d_high": 42291.2,
+        "range_5d_low": 41118.57,
+        "sparkline": [
+          41119.55,
+          41540.04
+        ]
+      },
+      {
+        "symbol": "OTC",
+        "cnyes": "TWS:OTC01:INDEX",
+        "name": "台股櫃買",
+        "group": "TW",
+        "note": "內資中小型",
+        "decimals": 2,
+        "price": 317.46,
+        "prev_close": 303.09,
+        "change": 14.37,
+        "change_pct": 4.74,
+        "day_high": 321.41,
+        "day_low": 305.59,
+        "range_5d_high": 321.41,
+        "range_5d_low": 305.59,
+        "sparkline": [
+          303.09,
+          317.46
+        ]
+      },
+      {
+        "symbol": "TSM",
+        "cnyes": "USS:TSM:STOCK",
+        "name": "台積電 ADR",
+        "group": "TW",
+        "note": "台股開盤風向",
+        "decimals": 2,
+        "price": 368.61,
+        "prev_close": 365.37,
+        "change": 3.23,
+        "change_pct": 0.89,
+        "day_high": 374.76,
+        "day_low": 367.9,
+        "range_5d_high": 374.76,
+        "range_5d_low": 367.9,
+        "sparkline": [
+          365.37,
+          368.61
+        ]
+      },
+      {
+        "symbol": "USDTWD",
+        "cnyes": "FX:USDTWD:FOREX",
+        "name": "美元／台幣",
+        "group": "MACRO",
+        "note": "外資資金動向",
+        "decimals": 3,
+        "price": 32.943,
+        "prev_close": 32.946,
+        "change": -0.003,
+        "change_pct": -0.01,
+        "day_high": 32.992,
+        "day_low": 32.873,
+        "range_5d_high": 32.992,
+        "range_5d_low": 32.873,
+        "sparkline": [
+          32.946,
+          32.943
+        ]
+      },
+      {
+        "symbol": "DXY",
+        "cnyes": "GI:DXY:INDEX",
+        "name": "美元指數",
+        "group": "MACRO",
+        "note": "全球流動性",
+        "decimals": 2,
+        "price": 104.62,
+        "prev_close": 104.39,
+        "change": 0.23,
+        "change_pct": 0.23,
+        "day_high": 104.72,
+        "day_low": 103.94,
+        "range_5d_high": 104.72,
+        "range_5d_low": 103.94,
+        "sparkline": [
+          104.39,
+          104.62
+        ]
+      },
+      {
+        "symbol": "TLT",
+        "cnyes": "USS:TLT:STOCK",
+        "name": "20年美債 ETF",
+        "group": "MACRO",
+        "note": "長債價格（反比殖利率）",
+        "decimals": 2,
+        "price": 80.01,
+        "prev_close": 81.51,
+        "change": -1.18,
+        "change_pct": -1.45,
+        "day_high": 80.58,
+        "day_low": 79.98,
+        "range_5d_high": 80.58,
+        "range_5d_low": 79.98,
+        "sparkline": [
+          81.51,
+          80.01
+        ]
+      },
+      {
+        "symbol": "GLD",
+        "cnyes": "USS:GLD:STOCK",
+        "name": "黃金 ETF",
+        "group": "MACRO",
+        "note": "避險與通膨預期",
+        "decimals": 2,
+        "price": 330.48,
+        "prev_close": 332.15,
+        "change": -1.67,
+        "change_pct": -0.5,
+        "day_high": 334.71,
+        "day_low": 330.46,
+        "range_5d_high": 334.71,
+        "range_5d_low": 330.46,
+        "sparkline": [
+          332.15,
+          330.48
+        ]
+      },
+      {
+        "symbol": "USO",
+        "cnyes": "USS:USO:STOCK",
+        "name": "原油 ETF",
+        "group": "MACRO",
+        "note": "能源通膨指標",
+        "decimals": 2,
+        "price": 143.99,
+        "prev_close": 137.47,
+        "change": 6.51,
+        "change_pct": 4.74,
+        "day_high": 144.27,
+        "day_low": 142.2,
+        "range_5d_high": 144.27,
+        "range_5d_low": 142.2,
+        "sparkline": [
+          137.47,
+          143.99
+        ]
+      }
+    ],
+    "upcoming_macro": [
+      {
+        "id": "evt-20261201-ism-mfg",
+        "date": "2026-12-01",
+        "time_tw": "23:00",
+        "time_us": "美東 12/01 10:00 EST",
+        "market": "US",
+        "category": "macro",
+        "impact": 3,
+        "tickers": [
+          "^GSPC",
+          "^SOX"
+        ],
+        "title": "美國 11 月 ISM 製造業 PMI & 10 月 JOLTS 職位空缺",
+        "summary": "檢驗美國製造業擴張動能與勞動市場招募需求降溫幅度，牽動年底 FOMC 升息定價。",
+        "consensus": "ISM 製造業預期 54.0–54.9（前值 55.5）；JOLTS 預期降至 720 萬以下（前值 752.3 萬）",
+        "tw_links": [
+          "^TWII 加權指數",
+          "2330 台積電"
+        ],
+        "ai_note": "若製造業價格分項續升且職缺居高，將強化聯準會 12 月升息 1 碼預期，壓抑高估值科技股評價。"
+      },
+      {
+        "id": "evt-20261202-adp",
+        "date": "2026-12-02",
+        "time_tw": "21:15",
+        "time_us": "美東 12/02 08:15 EST",
+        "market": "US",
+        "category": "macro",
+        "impact": 2,
+        "tickers": [
+          "^GSPC",
+          "^IXIC"
+        ],
+        "title": "美國 11 月 ADP 小非農就業報告",
+        "summary": "私營部門就業新增變化，作為週五官方非農報告前瞻指標。",
+        "consensus": "市場預期維持正向溫和增長（近期週度初值約增 2.375 萬人）",
+        "tw_links": [
+          "^TWII 加權指數"
+        ],
+        "ai_note": "搭配前一日 JOLTS 交叉比對美國就業韌性。"
+      },
+      {
+        "id": "evt-20261203-ism-svc",
+        "date": "2026-12-03",
+        "time_tw": "23:00",
+        "time_us": "美東 12/03 10:00 EST",
+        "market": "US",
+        "category": "macro",
+        "impact": 3,
+        "tickers": [
+          "^GSPC",
+          "^IXIC",
+          "^SOX"
+        ],
+        "title": "美國 11 月 ISM 非製造業（服務業）PMI",
+        "summary": "美國服務業佔 GDP 比重逾七成，ISM 非製造業 PMI 與價格分項是檢驗服務通膨黏性與景氣韌性的關鍵指標。",
+        "consensus": "市場預期 55.2–55.4（前值 54.5）",
+        "tw_links": [
+          "^TWII 加權指數",
+          "2330 台積電"
+        ],
+        "ai_note": "若服務業擴張與支付價格指數雙雙高於預期，將進一步推升美債殖利率並強化鷹派利率定價。"
+      },
+      {
+        "id": "evt-20261204-nfp",
+        "date": "2026-12-04",
+        "time_tw": "21:30",
+        "time_us": "美東 12/04 08:30 EST",
+        "market": "US",
+        "category": "macro",
+        "impact": 3,
+        "tickers": [
+          "^GSPC",
+          "^IXIC",
+          "^SOX",
+          "SPCX"
+        ],
+        "title": "美國 11 月非農就業人數（NFP）與失業率",
+        "summary": "FOMC 12 月會議前最重要勞動市場報告，將直接左右聯準會升息決策與美債殖利率走勢。",
+        "consensus": "預估新增就業 6 萬–17.5 萬人（前值 16.5 萬人），失業率預估維持 4.1%",
+        "tw_links": [
+          "^TWII 加權指數",
+          "2330 台積電",
+          "2454 聯發科"
+        ],
+        "ai_note": "數據若過熱將鎖定 12/10 升息 1 碼甚至強化 2027 鷹派點陣圖；若溫和降溫則有利科技成長股年底反彈。"
+      }
+    ],
+    "summary_cards": [
+      {
+        "code": "US · CLOSE",
+        "tone": "cyan",
+        "title": "美股隔夜收盤總覽",
+        "body": "道瓊 50,814.64（-0.02%）、S&P 500 7,367.52（+0.31%）、那指 24,544.73（+0.27%）、費半 9,600.65（+1.72%）。"
+      },
+      {
+        "code": "TW · FX · BOND",
+        "tone": "amber",
+        "title": "台股・ADR・匯率債市脈動",
+        "body": "美元／台幣 32.943（-0.01%）；美元指數 104.62（+0.23%）；20年美債 ETF（TLT）$80.01（-1.45%）；台積電 ADR $368.61（+0.89%）；台股加權 41,540.04（+1.02%）。"
+      },
+      {
+        "code": "MACRO · NEXT",
+        "tone": "neutral",
+        "title": "近期關鍵總經數據追蹤",
+        "body": "最近關鍵總經：12-01 23:00（美東 12/01 10:00 EST）美國 11 月 ISM 製造業 PMI & 10 月 JOLTS 職位空缺。 接續追蹤 12-02 21:15 美國 11 月 ADP 小非農就業報告。"
+      }
+    ],
+    "news_sections": {
+      "headline": [
+        {
+          "id": "6676413",
+          "title": "科技股賣壓恐未結束！聰明錢指數持續下滑、機構投資人尚未抄底AI股",
+          "summary": "AI概念股反彈之際，華爾街聰明錢指數卻持續走低，顯示機構尚未進場承接。&#10;Jim Paulsen稱指數自2026年年中下滑，與科技股表現相關係數達0.79。&#10;他示警科技股可能仍有賣壓，納指100已較高點跌…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點",
+            "AI"
+          ],
+          "published": "12/01 23:10",
+          "ts": 1796137803,
+          "url": "https://news.cnyes.com/news/id/6676413"
+        },
+        {
+          "id": "6677436",
+          "title": "黃仁勳國會證詞談美中AI競爭：勿重蹈5G覆轍 基礎設施主導權不能讓給中國",
+          "summary": "黃仁勳赴國會接受問詢，在證詞中強調美國不能重蹈 5G 覆轍，把 AI 基礎設施領導地位讓給中國。&#10;黃仁勳認為，限制美國供應商可能讓華為坐大，但也表示並非每筆銷售都應獲准，國家安全須劃定界線。&#10;黃仁勳主張…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點",
+            "AI"
+          ],
+          "published": "12/01 23:07",
+          "ts": 1796137648,
+          "url": "https://news.cnyes.com/news/id/6677436"
+        },
+        {
+          "id": "6677307",
+          "title": "〈美股早盤〉AI買氣回來了！輝達跳漲助攻 主要指數開高",
+          "summary": "美股周二開盤走高，標普500、那指與費半上揚，AI相關股票反彈延續第3日。&#10;傳川普私下拋出美國政府入股輝達構想，輝達盤前漲逾3%，帶動AI與科技股買氣。&#10;10年期美債殖利率升至5%，市場聚焦JOLTS與…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "US",
+          "tags": [
+            "頭條焦點",
+            "AI"
+          ],
+          "published": "12/01 22:44",
+          "ts": 1796136263,
+          "url": "https://news.cnyes.com/news/id/6677307"
+        },
+        {
+          "id": "6677469",
+          "title": "習近平見金正恩 金正恩：把兩國打造成最鞏固關係",
+          "summary": "習近平1日在北京人民大會堂同金正恩舉行會談。&#10;兩國領袖舉行會談前，習近平和夫人彭麗媛在人民大會堂北大廳為金正恩和夫人李雪主舉行歡迎儀式。&#10;習近平提到，當前國際形勢變亂交織，雙方要加強團結合作，以兩國關係…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/01 22:36",
+          "ts": 1796135792,
+          "url": "https://news.cnyes.com/news/id/6677469"
+        },
+        {
+          "id": "6677426",
+          "title": "Anthropic三天狂漲36%逼近上市高點！選擇權曝漲勢可能還沒走完",
+          "summary": "Anthropic 股價連3日累漲36%，逼近上市高點115美元，周一收105美元。&#10;選擇權出現大額偏多單：4,300萬美元買明年3月70美元買權，另660萬美元買12月110美元買權。&#10;市場估明年1月…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/01 22:32",
+          "ts": 1796135525,
+          "url": "https://news.cnyes.com/news/id/6677426"
+        },
+        {
+          "id": "6676727",
+          "title": "教父回歸難擋殺盤？11月台股基金重挫逾22%全球最慘 資金轉進印度、公用事業避險",
+          "summary": "11月全球股債市震盪，985檔境外基金平均跌1.98%，股票型與平衡型皆跌逾2%。&#10;印度股票基金漲12.64%居冠，拉美股上漲3.11%；台灣股票基金單月重挫22.85%最慘。&#10;科技股跌10.43%、公…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "TW",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/01 22:18",
+          "ts": 1796134708,
+          "url": "https://news.cnyes.com/news/id/6676727"
+        },
+        {
+          "id": "6677143",
+          "title": "SK海力士否認今年赴美建晶片廠報導  傳與英特爾合作興建俄亥俄州DRAM工廠",
+          "summary": "",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/01 22:10",
+          "ts": 1796134203,
+          "url": "https://news.cnyes.com/news/id/6677143"
+        },
+        {
+          "id": "6677406",
+          "title": "出口管制引發算力拋售？輝達GPU租金暴跌40%",
+          "summary": "AI算力市場出現新的供需變化，部分AI資料中心興建延遲、融資成本上升以及美國進一步收緊算力出口，市場上開始出現輝達AI伺服器供應過剩的跡象。&#10;輝達高階GPU租賃市場的價格鬆動，部分長期租賃合約的價格在短短數周內…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "US",
+          "tags": [
+            "頭條焦點",
+            "AI"
+          ],
+          "published": "12/01 22:08",
+          "ts": 1796134116,
+          "url": "https://news.cnyes.com/news/id/6677406"
+        },
+        {
+          "id": "6677445",
+          "title": "黃仁勳國會證詞曝光！稱與黃樂往來時 不認為她是中國間諜",
+          "summary": "黃仁勳表示，與黃樂交往期間並不認為對方是中國情報資產或間諜。&#10;黃仁勳稱輝達遵守出口管制法規，且就他所知，Megaspeed 並未將晶片轉運至中國。&#10;黃仁勳否認曾向黃樂提供敏感或機密資訊。",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/01 22:07",
+          "ts": 1796134054,
+          "url": "https://news.cnyes.com/news/id/6677445"
+        },
+        {
+          "id": "6677398",
+          "title": "《紐時》揭輝達晶片管控漏洞！對Megaspeed禁售後 仍有逾8億美元設備流入",
+          "summary": "《紐時》指輝達2025年6月已將Megaspeed列入禁售名單，但後者的子公司仍收到逾8億美元AI設備。&#10;美國政府上周已將Megaspeed列入貿易黑名單。&#10;輝達宣布增設法遵長與國家安全副總裁。",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "US",
+          "tags": [
+            "頭條焦點",
+            "AI"
+          ],
+          "published": "12/01 21:44",
+          "ts": 1796132663,
+          "url": "https://news.cnyes.com/news/id/6677398"
+        },
+        {
+          "id": "6677402",
+          "title": "Fed明年恐再升息！多家機構押注1月動手 花旗逆勢估降3碼",
+          "summary": "美國通膨仍高於目標，全球大型金融機構普遍預期Fed 2027年將至少升息1碼，最快明年1月動作。&#10;CME FedWatch顯示，交易員對Fed明年1月升息的定價機率達100%，市場高度押注年初緊縮。&#10;美…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "US",
+          "tags": [
+            "頭條焦點",
+            "總經"
+          ],
+          "published": "12/01 21:34",
+          "ts": 1796132082,
+          "url": "https://news.cnyes.com/news/id/6677402"
+        },
+        {
+          "id": "6676865",
+          "title": "金礦ETF掛牌遇逆風！貝萊德009834、009835雙雙收跌平盤以下",
+          "summary": "貝萊德投信兩檔主題ETF今掛牌，009834聚焦黃金白銀礦業、009835布局銅鋁鐵礦石等工業金屬，發行價皆15元。&#10;兩檔ETF早盤後走跌，009834收14.92元，009835收14.98元。&#10;貝萊…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/01 21:28",
+          "ts": 1796131686,
+          "url": "https://news.cnyes.com/news/id/6676865"
+        }
+      ],
+      "macro": [
+        {
+          "id": "6677469",
+          "title": "習近平見金正恩 金正恩：把兩國打造成最鞏固關係",
+          "summary": "習近平1日在北京人民大會堂同金正恩舉行會談。&#10;兩國領袖舉行會談前，習近平和夫人彭麗媛在人民大會堂北大廳為金正恩和夫人李雪主舉行歡迎儀式。&#10;習近平提到，當前國際形勢變亂交織，雙方要加強團結合作，以兩國關係…",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 22:36",
+          "ts": 1796135792,
+          "url": "https://news.cnyes.com/news/id/6677469"
+        },
+        {
+          "id": "6677420",
+          "title": "越南首條民營國際海纜獲准供應商選定法國ASN，啟用時程延至2029年",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 21:00",
+          "ts": 1796130053,
+          "url": "https://news.cnyes.com/news/id/6677420"
+        },
+        {
+          "id": "6677382",
+          "title": "愛沙尼亞關閉對俄公路邊境！俄方嗆瀕臨開戰 他國恐跟進",
+          "summary": "愛沙尼亞以國安為由，關閉對俄公路邊境口岸至少半年。&#10;導火線是11月中旬愛沙尼亞國防企業未遂縱火案，愛沙尼亞指俄羅斯幕後主使，克宮否認。&#10;愛沙尼亞總理警告，若俄方持續發動混合戰攻擊，其他國家恐跟進關閉邊境。",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 20:47",
+          "ts": 1796129239,
+          "url": "https://news.cnyes.com/news/id/6677382"
+        },
+        {
+          "id": "6677304",
+          "title": "歐元區11月通膨降至3.7% 5個月來首次放緩",
+          "summary": "歐元區11月CPI年增3.7%，低於預估3.8%，為5個月來首次降溫；核心通膨降至2.4%。&#10;油價回檔帶動能源通膨趨緩至18.1%，服務業通膨也降至3.1%，但各國通膨差異仍大。&#10;拉加德稱政策須審慎；市…",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 20:10",
+          "ts": 1796127013,
+          "url": "https://news.cnyes.com/news/id/6677304"
+        },
+        {
+          "id": "6677360",
+          "title": "歐元區製造業PMI升至53.0、創四年半新高德國工廠近三年半首度增聘",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 20:01",
+          "ts": 1796126466,
+          "url": "https://news.cnyes.com/news/id/6677360"
+        },
+        {
+          "id": "6677359",
+          "title": "阿聯酋受損鋁廠復產進度達75%首條產線全數重啟，拚明年第1季恢復",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 20:01",
+          "ts": 1796126466,
+          "url": "https://news.cnyes.com/news/id/6677359"
+        },
+        {
+          "id": "6677318",
+          "title": "歐元區11月通膨降至3.7%低於預期能源、服務漲幅同步收斂",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 19:30",
+          "ts": 1796124605,
+          "url": "https://news.cnyes.com/news/id/6677318"
+        },
+        {
+          "id": "6677246",
+          "title": "台灣11月製造業PMI降至58.6電子新訂單12個月來首度持平",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 18:30",
+          "ts": 1796121006,
+          "url": "https://news.cnyes.com/news/id/6677246"
+        },
+        {
+          "id": "6677239",
+          "title": "蕭美琴重申推動半導體產業創新 盼台日深化合作",
+          "summary": "",
+          "source": "鉅亨網 · 台灣總經",
+          "bucket": "macro",
+          "market": "TW",
+          "tags": [
+            "台灣總經"
+          ],
+          "published": "12/01 18:24",
+          "ts": 1796120682,
+          "url": "https://news.cnyes.com/news/id/6677239"
+        },
+        {
+          "id": "6677103",
+          "title": "揖斐電砸1,715億日圓擴充GPU載板大野廠2027財年量產計畫不變，新產能2030財年才開出",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 17:30",
+          "ts": 1796117403,
+          "url": "https://news.cnyes.com/news/id/6677103"
+        },
+        {
+          "id": "6677075",
+          "title": "印尼盾再創新低外資賣超創至少15年新高，標普道瓊將剔除部分印尼股",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 17:00",
+          "ts": 1796115609,
+          "url": "https://news.cnyes.com/news/id/6677075"
+        },
+        {
+          "id": "6677074",
+          "title": "Solvay德國工業雙氧水擴產啟用新纖合資台廠二期拚年底完工",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 17:00",
+          "ts": 1796115608,
+          "url": "https://news.cnyes.com/news/id/6677074"
+        }
+      ],
+      "us": [
+        {
+          "id": "6676413",
+          "title": "科技股賣壓恐未結束！聰明錢指數持續下滑、機構投資人尚未抄底AI股",
+          "summary": "AI概念股反彈之際，華爾街聰明錢指數卻持續走低，顯示機構尚未進場承接。&#10;Jim Paulsen稱指數自2026年年中下滑，與科技股表現相關係數達0.79。&#10;他示警科技股可能仍有賣壓，納指100已較高點跌…",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞",
+            "AI"
+          ],
+          "published": "12/01 23:10",
+          "ts": 1796137803,
+          "url": "https://news.cnyes.com/news/id/6676413"
+        },
+        {
+          "id": "6677436",
+          "title": "黃仁勳國會證詞談美中AI競爭：勿重蹈5G覆轍 基礎設施主導權不能讓給中國",
+          "summary": "黃仁赴國會接受問詢，在證詞中強調美國不能重蹈 5G 覆轍，把 AI 基礎設施領導地位讓給中國。&#10;黃仁勳認為，限制美國供應商可能讓華為坐大，但也表示並非每筆銷售都應獲准，國家安全須劃定界線。&#10;黃仁勳主張美…",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞",
+            "AI"
+          ],
+          "published": "12/01 23:07",
+          "ts": 1796137648,
+          "url": "https://news.cnyes.com/news/id/6677436"
+        },
+        {
+          "id": "6677307",
+          "title": "〈美股早盤〉AI買氣回來了！輝達跳漲助攻 主要指數開高",
+          "summary": "美股周二開盤走高，標普500、那指與費半上揚，AI相關股票反彈延續第3日。&#10;傳川普私下拋出美國政府入股輝達構想，輝達盤前漲逾3%，帶動AI與科技股買氣。&#10;10年期美債殖利率升至5%，市場聚焦JOLTS與…",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞",
+            "AI"
+          ],
+          "published": "12/01 22:44",
+          "ts": 1796136263,
+          "url": "https://news.cnyes.com/news/id/6677307"
+        },
+        {
+          "id": "6677426",
+          "title": "Anthropic三天狂漲36%逼近上市高點！選擇權曝漲勢可能還沒走完",
+          "summary": "Anthropic 股價連3日累漲36%，逼近上市高點115美元，周一收105美元。&#10;選擇權出現大額偏多單：4,300萬美元買明年3月70美元買權，另660萬美元買12月110美元買權。&#10;市場估明年1月…",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞"
+          ],
+          "published": "12/01 22:32",
+          "ts": 1796135525,
+          "url": "https://news.cnyes.com/news/id/6677426"
+        },
+        {
+          "id": "6677472",
+          "title": "黃仁勳抵達美國國會接受閉門問答週四將就AI晶片出口管制公開作證",
+          "summary": "",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞",
+            "AI"
+          ],
+          "published": "12/01 22:30",
+          "ts": 1796135425,
+          "url": "https://news.cnyes.com/news/id/6677472"
+        },
+        {
+          "id": "6677406",
+          "title": "出口管制引發算力拋售？輝達GPU租金暴跌40%",
+          "summary": "AI算力市場出現新的供需變化，部分AI資料中心興建延遲、融資成本上升以及美國進一步收緊算力出口，市場上開始出現輝達AI伺服器供應過剩的跡象。&#10;輝達高階GPU租賃市場的價格鬆動，部分長期租賃合約的價格在短短數周內…",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞",
+            "AI"
+          ],
+          "published": "12/01 22:08",
+          "ts": 1796134116,
+          "url": "https://news.cnyes.com/news/id/6677406"
+        },
+        {
+          "id": "6677445",
+          "title": "黃仁勳國會證詞曝光！稱與黃樂往來時 不認為她是中國間諜",
+          "summary": "黃仁勳表示，與黃樂交往期間並不認為對方是中國情報資產或間諜。&#10;黃仁勳稱輝達遵守出口管制法規，且就他所知，Megaspeed 並未將晶片轉運至中國。&#10;黃仁勳否認曾向黃樂提供敏感或機密資訊。",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞"
+          ],
+          "published": "12/01 22:07",
+          "ts": 1796134054,
+          "url": "https://news.cnyes.com/news/id/6677445"
+        },
+        {
+          "id": "6677444",
+          "title": "輝達與Cerebras聯手做AI推論GPU處理輸入、晶圓級晶片生成答案",
+          "summary": "",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞",
+            "AI"
+          ],
+          "published": "12/01 22:01",
+          "ts": 1796133669,
+          "url": "https://news.cnyes.com/news/id/6677444"
+        },
+        {
+          "id": "6677398",
+          "title": "《紐時》揭輝達晶片管控漏洞！對Megaspeed禁售後 仍有逾8億美元設備流入",
+          "summary": "《紐時》指輝達2025年6月已將Megaspeed列入禁售名單，但後者的子公司仍收到逾8億美元AI設備。&#10;美國政府上周已將Megaspeed列入貿易黑名單。&#10;輝達宣布增設法遵長與國家安全副總裁。",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞",
+            "AI"
+          ],
+          "published": "12/01 21:44",
+          "ts": 1796132663,
+          "url": "https://news.cnyes.com/news/id/6677398"
+        },
+        {
+          "id": "6677402",
+          "title": "Fed明年恐再升息！多家機構押注1月動手 花旗逆勢估降3碼",
+          "summary": "美國通膨仍高於目標，全球大型金融機構普遍預期Fed 2027年將至少升息1碼，最快明年1月動作。&#10;CME FedWatch顯示，交易員對Fed明年1月升息的定價機率達100%，市場高度押注年初緊縮。&#10;美…",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞",
+            "總經"
+          ],
+          "published": "12/01 21:34",
+          "ts": 1796132082,
+          "url": "https://news.cnyes.com/news/id/6677402"
+        },
+        {
+          "id": "6677431",
+          "title": "Hut 8簽下72億美元AI機房長約把已接電的200MW據點轉供AI",
+          "summary": "",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞",
+            "AI"
+          ],
+          "published": "12/01 21:30",
+          "ts": 1796131806,
+          "url": "https://news.cnyes.com/news/id/6677431"
+        },
+        {
+          "id": "6677352",
+          "title": "輝達攜SpaceX把AI送上太空！新超級電腦搭載72顆GPU 預計明年升空",
+          "summary": "輝達發表太空資料中心超級電腦Kyber Galaxy，搭載72顆Rubin GPU與32顆Vera CPU，預計2027年由SpaceX送入軌道。&#10;Kyber Galaxy由Vera Rubin NVL72重新…",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "SPCX",
+          "tags": [
+            "美股要聞",
+            "AI",
+            "SPCX"
+          ],
+          "published": "12/01 20:50",
+          "ts": 1796129403,
+          "url": "https://news.cnyes.com/news/id/6677352"
+        }
+      ],
+      "tw": [
+        {
+          "id": "6677473",
+          "title": "鴻海將在休斯頓率先生產輝達AI機房模組2027年初推出、現場最快14天部署",
+          "summary": "",
+          "source": "鉅亨網 · 台股要聞",
+          "bucket": "tw",
+          "market": "TW",
+          "tags": [
+            "台股要聞",
+            "AI"
+          ],
+          "published": "12/01 22:30",
+          "ts": 1796135425,
+          "url": "https://news.cnyes.com/news/id/6677473"
+        },
+        {
+          "id": "6676727",
+          "title": "教父回歸難擋殺盤？11月台股基金重挫逾22%全球最慘 資金轉進印度、公用事業避險",
+          "summary": "11月全球股債市震盪，985檔境外基金平均跌1.98%，股票型與平衡型皆跌逾2%。&#10;印度股票基金漲12.64%居冠，拉美股上漲3.11%；台灣股票基金單月重挫22.85%最慘。&#10;科技股跌10.43%、公…",
+          "source": "鉅亨網 · 台股要聞",
+          "bucket": "tw",
+          "market": "TW",
+          "tags": [
+            "台股要聞"
+          ],
+          "published": "12/01 22:18",
+          "ts": 1796134708,
+          "url": "https://news.cnyes.com/news/id/6676727"
+        },
+        {
+          "id": "6676865",
+          "title": "金礦ETF掛牌遇逆風！貝萊德009834、009835雙雙收跌平盤以下",
+          "summary": "貝萊德投信兩檔主題ETF今掛牌，009834聚焦黃金白銀礦業、009835布局銅鋁鐵礦石等工業金屬，發行價皆15元。&#10;兩檔ETF早盤後走跌，009834收14.92元，009835收14.98元。&#10;貝萊…",
+          "source": "鉅亨網 · 台股要聞",
+          "bucket": "tw",
+          "market": "TW",
+          "tags": [
+            "台股要聞"
+          ],
+          "published": "12/01 21:28",
+          "ts": 1796131686,
+          "url": "https://news.cnyes.com/news/id/6676865"
+        },
+        {
+          "id": "6677424",
+          "title": "迎向實體AI時代！經部砸5.7億攜手車輛中心啟用T-City 與漢翔打造陸空驗證網",
+          "summary": "經濟部砸5.7億建置T-City AI智慧載具研測場域，今啟用市郊聯網測試區&#10;基地為東南亞首座整合多元道路與車聯網驗證場，鴻華、義隆電等進駐實測&#10;車輛中心設資安實驗室，助台廠因應歐盟資安門檻並接軌國際車…",
+          "source": "鉅亨網 · 台股要聞",
+          "bucket": "tw",
+          "market": "TW",
+          "tags": [
+            "台股要聞",
+            "AI"
+          ],
+          "published": "12/01 21:18",
+          "ts": 1796131100,
+          "url": "https://news.cnyes.com/news/id/6677424"
+        },
+        {
+          "id": "6677408",
+          "title": "受惠光濾片關鍵材料價格上揚 法人估統新2027獲利維持高成長",
+          "summary": "",
+          "source": "鉅亨網 · 台股要聞",
+          "bucket": "tw",
+          "market": "TW",
+          "tags": [
+            "台股要聞"
+          ],
+          "published": "12/01 20:40",
+          "ts": 1796128822,
+          "url": "https://news.cnyes.com/news/id/6677408"
+        },
+        {
+          "id": "6677387",
+          "title": "美喆-KY擬以33億元出售台南科技工業園區資產給創鉅材料",
+          "summary": "美喆-KY董事會通過，擬將子公司台南廠資產售予創鉅先進材料，交易總價暫訂33億元。&#10;初估處分利益約14.07億元，潛在每股稅後純益貢獻約17.75元；正式合約未簽，仍待盡調與股東會。&#10;交易後短期將租賃工…",
+          "source": "鉅亨網 · 台股要聞",
+          "bucket": "tw",
+          "market": "TW",
+          "tags": [
+            "台股要聞"
+          ],
+          "published": "12/01 20:18",
+          "ts": 1796127513,
+          "url": "https://news.cnyes.com/news/id/6677387"
+        },
+        {
+          "id": "6677350",
+          "title": "TISA租稅優惠預告修法力拚2027年元旦上路 每人免稅額2.4萬元",
+          "summary": "",
+          "source": "鉅亨網 · 台股要聞",
+          "bucket": "tw",
+          "market": "TW",
+          "tags": [
+            "台股要聞"
+          ],
+          "published": "12/01 20:15",
+          "ts": 1796127304,
+          "url": "https://news.cnyes.com/news/id/6677350"
+        },
+        {
+          "id": "6677351",
+          "title": "搶攻全球匹克球新商機 2027運動暨健身展首設專區搶攻運動新商機",
+          "summary": "",
+          "source": "鉅亨網 · 台股要聞",
+          "bucket": "tw",
+          "market": "TW",
+          "tags": [
+            "台股要聞"
+          ],
+          "published": "12/01 20:00",
+          "ts": 1796126454,
+          "url": "https://news.cnyes.com/news/id/6677351"
+        },
+        {
+          "id": "6677349",
+          "title": "營收速報  - 德律(3030)11月營收10.71億元年增率高達31.78％",
+          "summary": "",
+          "source": "鉅亨網 · 台股要聞",
+          "bucket": "tw",
+          "market": "TW",
+          "tags": [
+            "台股要聞"
+          ],
+          "published": "12/01 19:50",
+          "ts": 1796125812,
+          "url": "https://news.cnyes.com/news/id/6677349"
+        },
+        {
+          "id": "6677348",
+          "title": "營收速報  - 毅嘉(2402)11月營收11.62億元年增率高達33.28％",
+          "summary": "",
+          "source": "鉅亨網 · 台股要聞",
+          "bucket": "tw",
+          "market": "TW",
+          "tags": [
+            "台股要聞"
+          ],
+          "published": "12/01 19:50",
+          "ts": 1796125811,
+          "url": "https://news.cnyes.com/news/id/6677348"
+        },
+        {
+          "id": "6676937",
+          "title": "百萬投資人注意！00981A本季配息縮至0.47元 年化配息率仍達8%",
+          "summary": "",
+          "source": "鉅亨網 · 台股要聞",
+          "bucket": "tw",
+          "market": "TW",
+          "tags": [
+            "台股要聞"
+          ],
+          "published": "12/01 19:48",
+          "ts": 1796125722,
+          "url": "https://news.cnyes.com/news/id/6676937"
+        },
+        {
+          "id": "6677302",
+          "title": "僅9銀行通報短劇App盜轉案？金管會：各行受理情況不一 促拉齊標準",
+          "summary": "",
+          "source": "鉅亨網 · 台股要聞",
+          "bucket": "tw",
+          "market": "TW",
+          "tags": [
+            "台股要聞"
+          ],
+          "published": "12/01 19:40",
+          "ts": 1796125250,
+          "url": "https://news.cnyes.com/news/id/6677302"
+        }
+      ],
+      "all": [
+        {
+          "id": "6676413",
+          "title": "科技股賣壓恐未結束！聰明錢指數持續下滑、機構投資人尚未抄底AI股",
+          "summary": "AI概念股反彈之際，華爾街聰明錢指數卻持續走低，顯示機構尚未進場承接。&#10;Jim Paulsen稱指數自2026年年中下滑，與科技股表現相關係數達0.79。&#10;他示警科技股可能仍有賣壓，納指100已較高點跌…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點",
+            "AI"
+          ],
+          "published": "12/01 23:10",
+          "ts": 1796137803,
+          "url": "https://news.cnyes.com/news/id/6676413"
+        },
+        {
+          "id": "6677436",
+          "title": "黃仁勳國會證詞談美中AI競爭：勿重蹈5G覆轍 基礎設施主導權不能讓給中國",
+          "summary": "黃仁勳赴國會接受問詢，在證詞中強調美國不能重蹈 5G 覆轍，把 AI 基礎設施領導地位讓給中國。&#10;黃仁勳認為，限制美國供應商可能讓華為坐大，但也表示並非每筆銷售都應獲准，國家安全須劃定界線。&#10;黃仁勳主張…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點",
+            "AI"
+          ],
+          "published": "12/01 23:07",
+          "ts": 1796137648,
+          "url": "https://news.cnyes.com/news/id/6677436"
+        },
+        {
+          "id": "6677307",
+          "title": "〈美股早盤〉AI買氣回來了！輝達跳漲助攻 主要指數開高",
+          "summary": "美股周二開盤走高，標普500、那指與費半上揚，AI相關股票反彈延續第3日。&#10;傳川普私下拋出美國政府入股輝達構想，輝達盤前漲逾3%，帶動AI與科技股買氣。&#10;10年期美債殖利率升至5%，市場聚焦JOLTS與…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "US",
+          "tags": [
+            "頭條焦點",
+            "AI"
+          ],
+          "published": "12/01 22:44",
+          "ts": 1796136263,
+          "url": "https://news.cnyes.com/news/id/6677307"
+        },
+        {
+          "id": "6677469",
+          "title": "習近平見金正恩 金正恩：把兩國打造成最鞏固關係",
+          "summary": "習近平1日在北京人民大會堂同金正恩舉行會談。&#10;兩國領袖舉行會談前，習近平和夫人彭麗媛在人民大會堂北大廳為金正恩和夫人李雪主舉行歡迎儀式。&#10;習近平提到，當前國際形勢變亂交織，雙方要加強團結合作，以兩國關係…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/01 22:36",
+          "ts": 1796135792,
+          "url": "https://news.cnyes.com/news/id/6677469"
+        },
+        {
+          "id": "6677426",
+          "title": "Anthropic三天狂漲36%逼近上市高點！選擇權曝漲勢可能還沒走完",
+          "summary": "Anthropic 股價連3日累漲36%，逼近上市高點115美元，周一收105美元。&#10;選擇權出現大額偏多單：4,300萬美元買明年3月70美元買權，另660萬美元買12月110美元買權。&#10;市場估明年1月…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/01 22:32",
+          "ts": 1796135525,
+          "url": "https://news.cnyes.com/news/id/6677426"
+        },
+        {
+          "id": "6676727",
+          "title": "教父回歸難擋殺盤？11月台股基金重挫逾22%全球最慘 資金轉進印度、公用事業避險",
+          "summary": "11月全球股債市震盪，985檔境外基金平均跌1.98%，股票型與平衡型皆跌逾2%。&#10;印度股票基金漲12.64%居冠，拉美股上漲3.11%；台灣股票基金單月重挫22.85%最慘。&#10;科技股跌10.43%、公…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "TW",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/01 22:18",
+          "ts": 1796134708,
+          "url": "https://news.cnyes.com/news/id/6676727"
+        },
+        {
+          "id": "6677143",
+          "title": "SK海力士否認今年赴美建晶片廠報導  傳與英特爾合作興建俄亥俄州DRAM工廠",
+          "summary": "",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/01 22:10",
+          "ts": 1796134203,
+          "url": "https://news.cnyes.com/news/id/6677143"
+        },
+        {
+          "id": "6677406",
+          "title": "出口管制引發算力拋售？輝達GPU租金暴跌40%",
+          "summary": "AI算力市場出現新的供需變化，部分AI資料中心興建延遲、融資成本上升以及美國進一步收緊算力出口，市場上開始出現輝達AI伺服器供應過剩的跡象。&#10;輝達高階GPU租賃市場的價格鬆動，部分長期租賃合約的價格在短短數周內…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "US",
+          "tags": [
+            "頭條焦點",
+            "AI"
+          ],
+          "published": "12/01 22:08",
+          "ts": 1796134116,
+          "url": "https://news.cnyes.com/news/id/6677406"
+        },
+        {
+          "id": "6677445",
+          "title": "黃仁勳國會證詞曝光！稱與黃樂往來時 不認為她是中國間諜",
+          "summary": "黃仁勳表示，與黃樂交往期間並不認為對方是中國情報資產或間諜。&#10;黃仁勳稱輝達遵守出口管制法規，且就他所知，Megaspeed 並未將晶片轉運至中國。&#10;黃仁勳否認曾向黃樂提供敏感或機密資訊。",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/01 22:07",
+          "ts": 1796134054,
+          "url": "https://news.cnyes.com/news/id/6677445"
+        },
+        {
+          "id": "6677398",
+          "title": "《紐時》揭輝達晶片管控漏洞！對Megaspeed禁售後 仍有逾8億美元設備流入",
+          "summary": "《紐時》指輝達2025年6月已將Megaspeed列入禁售名單，但後者的子公司仍收到逾8億美元AI設備。&#10;美國政府上周已將Megaspeed列入貿易黑名單。&#10;輝達宣布增設法遵長與國家安全副總裁。",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "US",
+          "tags": [
+            "頭條焦點",
+            "AI"
+          ],
+          "published": "12/01 21:44",
+          "ts": 1796132663,
+          "url": "https://news.cnyes.com/news/id/6677398"
+        },
+        {
+          "id": "6677402",
+          "title": "Fed明年恐再升息！多家機構押注1月動手 花旗逆勢估降3碼",
+          "summary": "美國通膨仍高於目標，全球大型金融機構普遍預期Fed 2027年將至少升息1碼，最快明年1月動作。&#10;CME FedWatch顯示，交易員對Fed明年1月升息的定價機率達100%，市場高度押注年初緊縮。&#10;美…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "US",
+          "tags": [
+            "頭條焦點",
+            "總經"
+          ],
+          "published": "12/01 21:34",
+          "ts": 1796132082,
+          "url": "https://news.cnyes.com/news/id/6677402"
+        },
+        {
+          "id": "6676865",
+          "title": "金礦ETF掛牌遇逆風！貝萊德009834、009835雙雙收跌平盤以下",
+          "summary": "貝萊德投信兩檔主題ETF今掛牌，009834聚焦黃金白銀礦業、009835布局銅鋁鐵礦石等工業金屬，發行價皆15元。&#10;兩檔ETF早盤後走跌，009834收14.92元，009835收14.98元。&#10;貝萊…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/01 21:28",
+          "ts": 1796131686,
+          "url": "https://news.cnyes.com/news/id/6676865"
+        },
+        {
+          "id": "6677420",
+          "title": "越南首條民營國際海纜獲准供應商選定法國ASN，啟用時程延至2029年",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 21:00",
+          "ts": 1796130053,
+          "url": "https://news.cnyes.com/news/id/6677420"
+        },
+        {
+          "id": "6677382",
+          "title": "愛沙尼亞關閉對俄公路邊境！俄方嗆瀕臨開戰 他國恐跟進",
+          "summary": "愛沙尼亞以國安為由，關閉對俄公路邊境口岸至少半年。&#10;導火線是11月中旬愛沙尼亞國防企業未遂縱火案，愛沙尼亞指俄羅斯幕後主使，克宮否認。&#10;愛沙尼亞總理警告，若俄方持續發動混合戰攻擊，其他國家恐跟進關閉邊境。",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 20:47",
+          "ts": 1796129239,
+          "url": "https://news.cnyes.com/news/id/6677382"
+        },
+        {
+          "id": "6677304",
+          "title": "歐元區11月通膨降至3.7% 5個月來首次放緩",
+          "summary": "歐元區11月CPI年增3.7%，低於預估3.8%，為5個月來首次降溫；核心通膨降至2.4%。&#10;油價回檔帶動能源通膨趨緩至18.1%，服務業通膨也降至3.1%，但各國通膨差異仍大。&#10;拉加德稱政策須審慎；市…",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 20:10",
+          "ts": 1796127013,
+          "url": "https://news.cnyes.com/news/id/6677304"
+        },
+        {
+          "id": "6677360",
+          "title": "歐元區製造業PMI升至53.0、創四年半新高德國工廠近三年半首度增聘",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 20:01",
+          "ts": 1796126466,
+          "url": "https://news.cnyes.com/news/id/6677360"
+        },
+        {
+          "id": "6677359",
+          "title": "阿聯酋受損鋁廠復產進度達75%首條產線全數重啟，拚明年第1季恢復",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 20:01",
+          "ts": 1796126466,
+          "url": "https://news.cnyes.com/news/id/6677359"
+        },
+        {
+          "id": "6677318",
+          "title": "歐元區11月通膨降至3.7%低於預期能源、服務漲幅同步收斂",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 19:30",
+          "ts": 1796124605,
+          "url": "https://news.cnyes.com/news/id/6677318"
+        },
+        {
+          "id": "6677246",
+          "title": "台灣11月製造業PMI降至58.6電子新訂單12個月來首度持平",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 18:30",
+          "ts": 1796121006,
+          "url": "https://news.cnyes.com/news/id/6677246"
+        },
+        {
+          "id": "6677239",
+          "title": "蕭美琴重申推動半導體產業創新 盼台日深化合作",
+          "summary": "",
+          "source": "鉅亨網 · 台灣總經",
+          "bucket": "macro",
+          "market": "TW",
+          "tags": [
+            "台灣總經"
+          ],
+          "published": "12/01 18:24",
+          "ts": 1796120682,
+          "url": "https://news.cnyes.com/news/id/6677239"
+        },
+        {
+          "id": "6677103",
+          "title": "揖斐電砸1,715億日圓擴充GPU載板大野廠2027財年量產計畫不變，新產能2030財年才開出",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 17:30",
+          "ts": 1796117403,
+          "url": "https://news.cnyes.com/news/id/6677103"
+        },
+        {
+          "id": "6677075",
+          "title": "印尼盾再創新低外資賣超創至少15年新高，標普道瓊將剔除部分印尼股",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 17:00",
+          "ts": 1796115609,
+          "url": "https://news.cnyes.com/news/id/6677075"
+        },
+        {
+          "id": "6677074",
+          "title": "Solvay德國工業雙氧水擴產啟用新纖合資台廠二期拚年底完工",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 17:00",
+          "ts": 1796115608,
+          "url": "https://news.cnyes.com/news/id/6677074"
+        },
+        {
+          "id": "6677073",
+          "title": "日股收盤／日經收漲0.47%揖斐電宣布擴產載板、領漲5.5%",
+          "summary": "",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/01 17:00",
+          "ts": 1796115608,
+          "url": "https://news.cnyes.com/news/id/6677073"
+        }
+      ]
+    }
+  },
   "ai_brief": {
     "headline": "本週（11/30 – 12/06）聚焦 11 大高影響力催化：NVIDIA 華盛頓 GTC 大會揭、AWS re:Invent 2026、台股上市櫃 11 月營收公布期正式開",
     "risk_level": "高波動警戒",
     "high_impact_count": 11,
     "week_event_count": 14,
-    "spcx_focus": "SpaceX（SPCX）最新報價 $139.66（+1.26%），五日區間 $112.93–$140.41。焦點鎖定 TSLA 合併傳聞窗口與台股低軌衛星鏈（華通 2313、昇達科 3491、台光電 2383）營運兌現。",
-    "ai_semis_focus": "費半最新報 9,657.60（+2.32%）、台股加權 41,540.04（+1.02%）。 關注北美雲端巨頭 AI 資本支出、光通訊／ASIC 財報財測與出口管制政策表態。",
+    "spcx_focus": "SpaceX（SPCX）最新報價 $139.02（+0.80%），五日區間 $112.93–$140.41。焦點鎖定 TSLA 合併傳聞窗口與台股低軌衛星鏈（華通 2313、昇達科 3491、台光電 2383）營運兌現。",
+    "ai_semis_focus": "費半最新報 9,600.65（+1.72%）、台股加權 41,540.04（+1.02%）。 關注北美雲端巨頭 AI 資本支出、光通訊／ASIC 財報財測與出口管制政策表態。",
     "tw_focus": "台股進入月營收關鍵驗證期，追蹤榜單年增領先標的：世芯-KY(3661) YoY +515.8%、台光電(2383) YoY +203.1%、聯亞(3081) YoY +183.0%；同步鎖定重點法說會對 2027 產能與毛利率指引。",
     "generated_by": "Quant-Rule AI Brief Engine",
-    "generated_at": "2026-12-01 23:21 UTC+8"
+    "generated_at": "2026-12-01 23:38 UTC+8"
   },
   "market_strip": [
     {
@@ -76,17 +1479,17 @@
       "short": "SPX",
       "market": "US",
       "decimals": 2,
-      "price": 7372.42,
+      "price": 7367.52,
       "prev_close": 7344.73,
-      "change": 27.69,
-      "change_pct": 0.38,
+      "change": 22.79,
+      "change_pct": 0.31,
       "day_high": 7402.22,
-      "day_low": 7360.68,
+      "day_low": 7350.23,
       "range_5d_high": 7402.22,
-      "range_5d_low": 7360.68,
+      "range_5d_low": 7350.23,
       "sparkline": [
         7344.73,
-        7372.42
+        7367.52
       ]
     },
     {
@@ -96,17 +1499,17 @@
       "short": "IXIC",
       "market": "US",
       "decimals": 2,
-      "price": 24622.14,
+      "price": 24544.73,
       "prev_close": 24479.21,
-      "change": 142.93,
-      "change_pct": 0.58,
+      "change": 65.53,
+      "change_pct": 0.27,
       "day_high": 24732.66,
       "day_low": 24491.31,
       "range_5d_high": 24732.66,
       "range_5d_low": 24491.31,
       "sparkline": [
         24479.21,
-        24622.14
+        24544.73
       ]
     },
     {
@@ -116,17 +1519,17 @@
       "short": "SOX",
       "market": "US",
       "decimals": 2,
-      "price": 9657.6,
+      "price": 9600.65,
       "prev_close": 9438.71,
-      "change": 218.89,
-      "change_pct": 2.32,
+      "change": 161.94,
+      "change_pct": 1.72,
       "day_high": 9764.41,
       "day_low": 9545.12,
       "range_5d_high": 9764.41,
       "range_5d_low": 9545.12,
       "sparkline": [
         9438.71,
-        9657.6
+        9600.65
       ]
     },
     {
@@ -137,10 +1540,10 @@
       "market": "SPCX",
       "decimals": 2,
       "highlight": true,
-      "price": 139.66,
+      "price": 139.02,
       "prev_close": 137.92,
-      "change": 1.74,
-      "change_pct": 1.26,
+      "change": 1.1,
+      "change_pct": 0.8,
       "day_high": 140.41,
       "day_low": 138.26,
       "range_5d_high": 140.41,
@@ -152,7 +1555,7 @@
         127.44,
         133.59,
         137.92,
-        139.66
+        139.02
       ]
     },
     {
@@ -162,17 +1565,17 @@
       "short": "NVDA",
       "market": "US",
       "decimals": 2,
-      "price": 157.57,
+      "price": 156.81,
       "prev_close": 152.55,
-      "change": 5.02,
-      "change_pct": 3.29,
+      "change": 4.26,
+      "change_pct": 2.8,
       "day_high": 159.98,
       "day_low": 155.83,
       "range_5d_high": 159.98,
       "range_5d_low": 155.83,
       "sparkline": [
         152.55,
-        157.57
+        156.81
       ]
     },
     {
@@ -182,17 +1585,17 @@
       "short": "AVGO",
       "market": "US",
       "decimals": 2,
-      "price": 336.2,
+      "price": 334.54,
       "prev_close": 324.3,
-      "change": 11.9,
-      "change_pct": 3.67,
+      "change": 10.24,
+      "change_pct": 3.16,
       "day_high": 337.81,
       "day_low": 330.0,
       "range_5d_high": 337.81,
       "range_5d_low": 330.0,
       "sparkline": [
         324.3,
-        336.2
+        334.54
       ]
     },
     {
@@ -218,10 +1621,10 @@
   ],
   "spcx": {
     "quote": {
-      "price": 139.66,
+      "price": 139.02,
       "prev_close": 137.92,
-      "change": 1.74,
-      "change_pct": 1.26,
+      "change": 1.1,
+      "change_pct": 0.8,
       "day_high": 140.41,
       "day_low": 138.26,
       "range_5d_high": 140.41,
@@ -233,7 +1636,7 @@
         127.44,
         133.59,
         137.92,
-        139.66
+        139.02
       ]
     },
     "peers": [
@@ -243,10 +1646,10 @@
         "name": "SpaceX",
         "role": "商業航太與星鏈龍頭",
         "market": "US",
-        "price": 139.66,
+        "price": 139.02,
         "prev_close": 137.92,
-        "change": 1.74,
-        "change_pct": 1.26,
+        "change": 1.1,
+        "change_pct": 0.8,
         "day_high": 140.41,
         "day_low": 138.26,
         "range_5d_high": 140.41,
@@ -258,7 +1661,7 @@
           127.44,
           133.59,
           137.92,
-          139.66
+          139.02
         ]
       },
       {
@@ -267,17 +1670,17 @@
         "name": "Tesla",
         "role": "馬斯克生態系 / 合併傳聞焦點",
         "market": "US",
-        "price": 418.17,
+        "price": 419.82,
         "prev_close": 413.73,
-        "change": 4.44,
-        "change_pct": 1.07,
-        "day_high": 421.07,
+        "change": 6.09,
+        "change_pct": 1.47,
+        "day_high": 422.0,
         "day_low": 413.13,
-        "range_5d_high": 421.07,
+        "range_5d_high": 422.0,
         "range_5d_low": 413.13,
         "sparkline": [
           413.73,
-          418.17
+          419.82
         ]
       },
       {
@@ -286,17 +1689,17 @@
         "name": "Rocket Lab",
         "role": "中小型火箭與航太系統",
         "market": "US",
-        "price": 56.88,
+        "price": 56.33,
         "prev_close": 54.27,
-        "change": 2.62,
-        "change_pct": 4.82,
+        "change": 2.06,
+        "change_pct": 3.79,
         "day_high": 57.66,
         "day_low": 54.78,
         "range_5d_high": 57.66,
         "range_5d_low": 54.78,
         "sparkline": [
           54.27,
-          56.88
+          56.33
         ]
       },
       {
@@ -305,17 +1708,17 @@
         "name": "AST SpaceMobile",
         "role": "衛星直連手機通訊",
         "market": "US",
-        "price": 29.73,
+        "price": 29.1,
         "prev_close": 28.59,
-        "change": 1.14,
-        "change_pct": 3.99,
+        "change": 0.51,
+        "change_pct": 1.78,
         "day_high": 30.33,
         "day_low": 28.46,
         "range_5d_high": 30.33,
         "range_5d_low": 28.46,
         "sparkline": [
           28.59,
-          29.73
+          29.1
         ]
       }
     ],

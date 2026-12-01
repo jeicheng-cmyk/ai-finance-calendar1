@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台美股 AI 財經週曆｜SPCX・台股法說會・月營收看盤終端</title>
+  <title>台美股 AI 財經週曆 &amp; 每日 07:00 總經新聞晨報</title>
   <meta
     name="description"
-    content="專為台美股投資人打造的深色看盤風 AI 財經週曆：即時追蹤 SpaceX (SPCX) 與台灣低軌衛星供應鏈、美國總經與 AI 財報、台股法說會與 TWSE/TPEx 官方月營收，每週日 08:00 自動更新。"
+    content="專為台美股投資人打造的深色看盤終端：每日上午 07:00 自動更新台美股總體經濟指標與重大新聞、追蹤 SpaceX (SPCX) 與台灣低軌衛星供應鏈、美國總經與 AI 財報、台股法說會與 TWSE/TPEx 官方月營收。"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,9 +42,9 @@
           </svg>
         </div>
         <div>
-          <h1 class="brand-title">台美股 AI 財經週曆</h1>
+          <h1 class="brand-title">台美股 AI 財經週曆 &amp; 每日晨報</h1>
           <p class="brand-subtitle">
-            <span>TW · US AI &amp; SPCX TERMINAL</span>
+            <span>TW · US DAILY MACRO, NEWS &amp; SPCX TERMINAL</span>
             <span class="dot-sep">·</span>
             <span id="meta-updated">更新時間：載入中…</span>
           </p>
@@ -52,9 +52,9 @@
       </div>
 
       <div class="header-controls">
-        <div class="auto-schedule-chip" title="由 GitHub Actions 每週日台灣時間 08:00 自動抓取最新行情、月營收與行事曆">
+        <div class="auto-schedule-chip" title="由 GitHub Actions 每日台灣時間上午 07:00 (UTC 23:00) 自動更新台美股總經、重大新聞與行事曆">
           <span class="chip-icon" aria-hidden="true">⏱</span>
-          <span>每週日 08:00 自動更新</span>
+          <span>每日 07:00 自動更新</span>
           <span id="meta-next-update" class="mono-dim"></span>
         </div>
 
@@ -82,6 +82,89 @@
   </header>
 
   <main class="container main-content">
+    <!-- Daily 07:00 TW-US Macro & Major News Morning Briefing -->
+    <section class="daily-section" aria-labelledby="daily-heading">
+      <div class="daily-header">
+        <div class="brief-title-group">
+          <div class="daily-tag-row">
+            <span class="tag-terminal tag-terminal--cyan">DAILY 07:00 BRIEF</span>
+            <span id="daily-date-label" class="mono-badge">--</span>
+          </div>
+          <h2 id="daily-heading" class="brief-headline">載入每日台美股總體經濟與重大新聞晨報中…</h2>
+        </div>
+        <div class="brief-badges">
+          <span class="metric-pill">美股收盤 · 匯率債市 · 台美頭條</span>
+          <span id="daily-news-total" class="metric-pill metric-pill--warn">-- 則重大新聞</span>
+        </div>
+      </div>
+
+      <div id="daily-ai-note" class="brief-strategy hidden"></div>
+
+      <!-- 3-Column Morning Takeaways -->
+      <div id="daily-summary-cards" class="brief-columns">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Cross-Asset Macro Pulse Dashboard -->
+      <div class="daily-subblock">
+        <div class="daily-subhead">
+          <div class="sub-label">每日台美股總體經濟與跨資產儀表板（隔夜美股・台股 ADR・匯率・美債・黃金原油）</div>
+          <div class="filter-group" id="macro-group-filters" role="group" aria-label="總經指標分類">
+            <button class="filter-chip active" type="button" data-macro-group="ALL">全部指標</button>
+            <button class="filter-chip" type="button" data-macro-group="US">美股指數</button>
+            <button class="filter-chip" type="button" data-macro-group="TW">台股／ADR</button>
+            <button class="filter-chip" type="button" data-macro-group="MACRO">匯率・美債・商品</button>
+          </div>
+        </div>
+        <div id="macro-pulse-grid" class="macro-pulse-grid">
+          <div class="empty-state">載入總經行情指標中…</div>
+        </div>
+      </div>
+
+      <!-- Upcoming Key Macro Data Strip -->
+      <div class="daily-subblock">
+        <div class="daily-subhead">
+          <div class="sub-label">近期關鍵總經數據公佈倒數（點擊看完整解讀與市場共識）</div>
+          <span class="mono-dim">台北時間 UTC+8 與美東時間雙標示</span>
+        </div>
+        <div id="daily-upcoming-macro" class="upcoming-macro-strip"></div>
+      </div>
+
+      <!-- Daily Major News Stream -->
+      <div class="daily-subblock">
+        <div class="daily-news-toolbar">
+          <div class="segmented-tabs" id="daily-news-tabs" role="tablist" aria-label="每日重大新聞分類">
+            <button class="seg-tab active" type="button" role="tab" data-daily-news="all">
+              全部重大 <span id="dnews-cnt-all" class="tab-count">0</span>
+            </button>
+            <button class="seg-tab" type="button" role="tab" data-daily-news="headline">
+              頭條焦點 <span id="dnews-cnt-headline" class="tab-count">0</span>
+            </button>
+            <button class="seg-tab" type="button" role="tab" data-daily-news="macro">
+              台美總經・匯債 <span id="dnews-cnt-macro" class="tab-count">0</span>
+            </button>
+            <button class="seg-tab" type="button" role="tab" data-daily-news="us">
+              美股要聞 <span id="dnews-cnt-us" class="tab-count">0</span>
+            </button>
+            <button class="seg-tab" type="button" role="tab" data-daily-news="tw">
+              台股要聞 <span id="dnews-cnt-tw" class="tab-count">0</span>
+            </button>
+          </div>
+          <div class="search-box">
+            <input
+              id="daily-news-search"
+              type="search"
+              placeholder="搜尋每日新聞關鍵字 (Fed, 台幣, CPI, 輝達…)"
+              aria-label="搜尋每日重大新聞"
+            />
+          </div>
+        </div>
+        <div id="daily-news-grid" class="daily-news-grid">
+          <div class="empty-state">載入每日重大新聞中…</div>
+        </div>
+      </div>
+    </section>
+
     <!-- AI Weekly Intelligence Brief -->
     <section class="brief-panel" aria-labelledby="brief-heading">
       <div class="brief-panel__top">
@@ -376,13 +459,13 @@
   <footer class="terminal-footer">
     <div class="container footer-inner">
       <div>
-        <p class="footer-brand">台美股 AI 財經週曆 · Automated Weekly Financial Terminal</p>
+        <p class="footer-brand">台美股 AI 財經週曆 &amp; 每日 07:00 總經新聞晨報 · Automated Financial Terminal</p>
         <p class="footer-note">
-          免責聲明：本系統資料自動彙整自 Yahoo Finance、TWSE／TPEx 官方開放資料與鉅亨網公開資訊，僅供研究與看盤追蹤參考，不構成任何投資建議。
+          免責聲明：本系統資料自動彙整自鉅亨網（Cnyes）即時行情與新聞 API、TWSE／TPEx 官方開放資料與美國官方總經排程（BLS／Fed／ISM／BEA），僅供研究與看盤追蹤參考，不構成任何投資建議。
         </p>
       </div>
       <div class="footer-meta mono">
-        <div>排程：每週日 08:00 (UTC+8) GitHub Actions 自動更新</div>
+        <div>排程：每日上午 07:00 (UTC+8) GitHub Actions 自動更新</div>
         <div>
           <a href="https://github.com/jeicheng-cmyk/ai-finance-calendar1" target="_blank" rel="noopener noreferrer">
             GitHub Repository ↗
