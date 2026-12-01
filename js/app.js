@@ -142,6 +142,32 @@
     }
   }
 
+  function parseIsoToUtcDate(iso) {
+    const [y, m, d] = String(iso || "").split("-").map(Number);
+    if (!y || !m || !d) return null;
+    return new Date(Date.UTC(y, m - 1, d));
+  }
+
+  function addDaysIso(iso, days) {
+    const dt = parseIsoToUtcDate(iso);
+    if (!dt) return iso;
+    dt.setUTCDate(dt.getUTCDate() + days);
+    const y = dt.getUTCFullYear();
+    const m = String(dt.getUTCMonth() + 1).padStart(2, "0");
+    const d = String(dt.getUTCDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function getWeekdayZh(iso) {
+    const dt = parseIsoToUtcDate(iso);
+    return dt ? WEEKDAY_ZH[dt.getUTCDay()] || "" : "";
+  }
+
+  function formatMmDd(iso) {
+    const parts = String(iso || "").split("-");
+    return parts.length === 3 ? `${parts[1]}/${parts[2]}` : String(iso || "");
+  }
+
   // ========================================================================
   // 1. Render Top Market Strip & Meta
   // ========================================================================
@@ -278,11 +304,14 @@
       .slice(0, 4)
       .map((t) => `<span class="ticker-tag">${escHtml(t)}</span>`)
       .join("");
+    const timeTitle = ev.time_us
+      ? `台北時間 UTC+8（美東／美中：${ev.time_us}）`
+      : "台北時間 UTC+8";
 
     return `
       <button type="button" class="event-card ${spcxCls} ${highCls}" data-event-id="${escHtml(ev.id)}">
         <div class="event-card__top">
-          <span class="event-time">${escHtml(ev.time_tw || "全天")}</span>
+          <span class="event-time" title="${escHtml(timeTitle)}">${escHtml(ev.time_tw || "全天")}</span>
           <div class="event-badges">
             <span class="badge badge--${escHtml(ev.market)}">${escHtml(ev.market)}</span>
             <span class="badge badge--cat">${escHtml(CAT_LABELS[ev.category] || ev.category)}</span>
@@ -304,8 +333,8 @@
     const todayIso = getTodayIsoTaipei();
 
     $("#active-week-range").textContent = activeWin
-      ? `${activeWin.range_display} · 共 ${events.length} 項`
-      : `全部排程 · 共 ${events.length} 項`;
+      ? `${activeWin.range_display} · 共 ${events.length} 項（台北時間 UTC+8）`
+      : `全部排程 · 共 ${events.length} 項（台北時間 UTC+8）`;
 
     // Force list mode if "ALL" month view is selected or user picked list mode
     const useList = state.viewMode === "list" || !activeWin;
@@ -319,15 +348,16 @@
     if (useList) {
       container.innerHTML = events
         .map((ev) => {
-          const dObj = new Date(ev.date + "T00:00:00+08:00");
-          const wd = WEEKDAY_ZH[dObj.getDay()] || "";
+          const wd = getWeekdayZh(ev.date);
           const spcxCls = ev.market === "SPCX" ? "timeline-row--spcx" : "";
           const hiCls = ev.impact >= 3 ? "timeline-row--high" : "";
+          const usSub = ev.time_us ? `<div class="mono-dim">${escHtml(ev.time_us)}</div>` : "";
           return `
             <button type="button" class="timeline-row ${spcxCls} ${hiCls}" data-event-id="${escHtml(ev.id)}">
               <div class="mono">
-                <strong>${escHtml(ev.date.slice(5))}</strong> <span class="mono-dim">${wd}</span>
+                <strong>${escHtml(formatMmDd(ev.date))}</strong> <span class="mono-dim">${wd}</span>
                 <div class="mono-dim">${escHtml(ev.time_tw || "全天")} (UTC+8)</div>
+                ${usSub}
               </div>
               <div class="event-badges">
                 <span class="badge badge--${escHtml(ev.market)}">${escHtml(ev.market)}</span>
@@ -345,20 +375,20 @@
         })
         .join("");
     } else {
-      // Build Monday through Friday columns (5 trading days)
-      const startDate = new Date(activeWin.start + "T00:00:00+08:00");
+      // Build Monday through Friday columns (plus weekend column only if an event falls on Sat/Sun)
       const colsHtml = [];
-      for (let i = 0; i < 5; i++) {
-        const cur = new Date(startDate.getTime() + i * 86400000);
-        const iso = cur.toISOString().slice(0, 10);
+      for (let i = 0; i < 7; i++) {
+        const iso = addDaysIso(activeWin.start, i);
         const dayEvents = events.filter((e) => e.date === iso);
+        if (i >= 5 && !dayEvents.length) continue;
         const isToday = iso === todayIso;
-        const mmdd = `${String(cur.getMonth() + 1).padStart(2, "0")}/${String(cur.getDate()).padStart(2, "0")}`;
+        const mmdd = formatMmDd(iso);
+        const wd = getWeekdayZh(iso);
         colsHtml.push(`
           <div class="day-column ${isToday ? "day-column--today" : ""}">
             <div class="day-column__head">
               <div>
-                <span class="day-name">${WEEKDAY_ZH[cur.getDay()]}</span>
+                <span class="day-name">${wd}</span>
                 <span class="day-date">${mmdd}</span>
               </div>
               ${isToday ? '<span class="today-tag">TODAY</span>' : `<span class="day-count">${dayEvents.length} 項</span>`}
@@ -623,8 +653,8 @@
       ${renderImpactBars(ev.impact)}
     `;
     $("#drawer-title").textContent = ev.title;
-    const dObj = new Date(ev.date + "T00:00:00+08:00");
-    $("#drawer-datetime").textContent = `${ev.date} (${WEEKDAY_ZH[dObj.getDay()] || ""}) · ${ev.time_tw || "全天"} (台北時間 UTC+8)`;
+    const usPart = ev.time_us ? ` · ${ev.time_us}` : "";
+    $("#drawer-datetime").textContent = `${ev.date} (${getWeekdayZh(ev.date)}) · ${ev.time_tw || "全天"} (台北時間 UTC+8${usPart})`;
     $("#drawer-summary").textContent = ev.summary || "—";
     $("#drawer-consensus").textContent = ev.consensus || "依官方正式發布數據為準";
     $("#drawer-ai-note").textContent = ev.ai_note || "—";
@@ -670,9 +700,11 @@
       if (m) {
         const hh = m[1];
         const mm = m[2];
-        const endH = String((Number(hh) + 1) % 24).padStart(2, "0");
+        const endHourNum = Number(hh) + 1;
+        const endYmd = endHourNum >= 24 ? addDaysIso(ev.date, 1).replace(/-/g, "") : ymd;
+        const endH = String(endHourNum % 24).padStart(2, "0");
         lines.push(`DTSTART;TZID=Asia/Taipei:${ymd}T${hh}${mm}00`);
-        lines.push(`DTEND;TZID=Asia/Taipei:${ymd}T${endH}${mm}00`);
+        lines.push(`DTEND;TZID=Asia/Taipei:${endYmd}T${endH}${mm}00`);
       } else {
         lines.push(`DTSTART;VALUE=DATE:${ymd}`);
       }

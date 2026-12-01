@@ -23,6 +23,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
@@ -30,6 +31,7 @@ CURATED_PATH = DATA_DIR / "curated_events.json"
 OUTPUT_PATH = DATA_DIR / "calendar-data.json"
 
 TZ_TAIPEI = dt.timezone(dt.timedelta(hours=8))
+TZ_US_EASTERN = ZoneInfo("America/New_York")
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Accept": "application/json, text/plain, */*",
@@ -360,6 +362,41 @@ def fetch_market_news() -> list[dict[str, Any]]:
     return articles[:16]
 
 
+def us_eastern_to_taipei(us_date: dt.date, hour: int, minute: int) -> tuple[str, str, str]:
+    """Convert a US Eastern (EST/EDT) date and time to Taipei (UTC+8) with automatic DST handling."""
+    us_dt = dt.datetime(us_date.year, us_date.month, us_date.day, hour, minute, tzinfo=TZ_US_EASTERN)
+    tw_dt = us_dt.astimezone(TZ_TAIPEI)
+    tz_abbr = us_dt.tzname() or "ET"
+    us_label = f"美東 {us_dt.strftime('%m/%d %H:%M')} {tz_abbr}"
+    return tw_dt.strftime("%Y-%m-%d"), tw_dt.strftime("%H:%M"), us_label
+
+
+def compute_us_nfp_date(year: int, month: int) -> dt.date:
+    """Compute BLS Employment Situation (NFP) release date, avoiding US federal holidays."""
+    cal = calendar.monthcalendar(year, month)
+    fridays = [week[calendar.FRIDAY] for week in cal if week[calendar.FRIDAY] != 0]
+    first_fri = dt.date(year, month, fridays[0])
+    # If Jan 1 (New Year's Day) is Friday, BLS releases on the 2nd Friday (e.g. Jan 8, 2027)
+    if month == 1 and first_fri.day == 1:
+        return dt.date(year, month, fridays[1])
+    # If Jul 4 (Independence Day) is Friday, BLS releases on Thursday Jul 3 (or Jul 2 if Jul 3 observed)
+    if month == 7 and first_fri.day == 4:
+        return dt.date(year, 7, 3)
+    if month == 7 and first_fri.day == 3:
+        return dt.date(year, 7, 2)
+    return first_fri
+
+
+def compute_tw_rev_deadline(year: int, month: int) -> dt.date:
+    """Taiwan statutory monthly revenue deadline is the 10th, extended to Monday if weekend."""
+    d = dt.date(year, month, 10)
+    if d.weekday() == 5:  # Saturday -> Monday 12th
+        return d + dt.timedelta(days=2)
+    if d.weekday() == 6:  # Sunday -> Monday 11th
+        return d + dt.timedelta(days=1)
+    return d
+
+
 def ensure_recurring_future_events(events: list[dict[str, Any]], now_tw: dt.datetime) -> list[dict[str, Any]]:
     """Ensure current & next month always have core recurring Taiwan monthly revenue & US macro events."""
     existing_ids = {e["id"] for e in events}
@@ -369,11 +406,17 @@ def ensure_recurring_future_events(events: list[dict[str, Any]], now_tw: dt.date
         year = today.year + (today.month - 1 + offset) // 12
         month = (today.month - 1 + offset) % 12 + 1
         prev_month = 12 if month == 1 else month - 1
+        ym_prefix = f"{year}-{month:02d}-"
 
+        rev_deadline = compute_tw_rev_deadline(year, month)
+        rev_end_iso = rev_deadline.isoformat()
         rev_start_id = f"auto-{year}{month:02d}01-tw-rev-start"
-        rev_end_id = f"auto-{year}{month:02d}10-tw-rev-end"
+        rev_end_id = f"auto-{rev_deadline.strftime('%Y%m%d')}-tw-rev-end"
         has_start = any(e["date"] == f"{year}-{month:02d}-01" and e["category"] == "revenue" for e in events)
-        has_end = any(e["date"] == f"{year}-{month:02d}-10" and e["category"] == "revenue" for e in events)
+        has_end = any(
+            e["date"].startswith(ym_prefix) and e["category"] == "revenue" and "截止" in e["title"]
+            for e in events
+        )
 
         if not has_start and rev_start_id not in existing_ids:
             events.append({
@@ -384,44 +427,48 @@ def ensure_recurring_future_events(events: list[dict[str, Any]], now_tw: dt.date
                 "category": "revenue",
                 "impact": 3,
                 "tickers": ["2330", "2317", "2313", "2383"],
-                "title": f"台股上市櫃 {prev_month} 月營收公布期啟動（{month}/01–{month}/10）",
+                "title": f"台股上市櫃 {prev_month} 月營收公布期啟動（{month}/01–{month}/{rev_deadline.day:02d}）",
                 "summary": f"全市場上市櫃公司陸續公告 {prev_month} 月營收，追蹤 AI 伺服器、半導體與 SPCX 低軌衛星供應鏈成長動能。",
                 "consensus": "聚焦月增（MoM）與年增（YoY）雙成長且創同期新高個股",
                 "tw_links": ["2330 台積電", "2317 鴻海", "2382 廣達", "2313 華通", "3491 昇達科"],
                 "ai_note": "每週日系統將自動同步 TWSE／TPEx OpenAPI 最新官方月營收榜單。",
             })
         if not has_end and rev_end_id not in existing_ids:
+            ext_note = "（原 10 日遇假日依法順延）" if rev_deadline.day > 10 else ""
             events.append({
                 "id": rev_end_id,
-                "date": f"{year}-{month:02d}-10",
+                "date": rev_end_iso,
                 "time_tw": "17:00",
                 "market": "TW",
                 "category": "revenue",
                 "impact": 3,
                 "tickers": ["2330", "2317", "2454", "2313", "3491"],
-                "title": f"台股上市櫃 {prev_month} 月營收公告法定截止日",
+                "title": f"台股上市櫃 {prev_month} 月營收公告法定截止日{ext_note}",
                 "summary": f"{prev_month} 月營收全數揭露截止，法人依最新營收調整單季 EPS 與目標價模型。",
                 "consensus": "權值股台積電、鴻海、聯發科與低軌衛星鏈收官檢驗",
                 "tw_links": ["2330 台積電", "2317 鴻海", "2454 聯發科", "2313 華通", "3491 昇達科"],
                 "ai_note": "營收公布完畢後，業績優於預期之 AI 與太空鏈個股易成主力輪動核心。",
             })
 
-        cal = calendar.monthcalendar(year, month)
-        first_friday = next(week[calendar.FRIDAY] for week in cal if week[calendar.FRIDAY] != 0)
-        nfp_date = f"{year}-{month:02d}-{first_friday:02d}"
-        has_nfp = any(e["date"] == nfp_date and ("非農" in e["title"] or "NFP" in e["title"]) for e in events)
-        nfp_id = f"auto-{year}{month:02d}{first_friday:02d}-nfp"
+        nfp_us_date = compute_us_nfp_date(year, month)
+        nfp_tw_date, nfp_tw_time, nfp_us_label = us_eastern_to_taipei(nfp_us_date, 8, 30)
+        has_nfp = any(
+            e["date"].startswith(ym_prefix) and ("非農" in e["title"] or "NFP" in e["title"])
+            for e in events
+        )
+        nfp_id = f"auto-{nfp_us_date.strftime('%Y%m%d')}-nfp"
         if not has_nfp and nfp_id not in existing_ids:
             events.append({
                 "id": nfp_id,
-                "date": nfp_date,
-                "time_tw": "21:30",
+                "date": nfp_tw_date,
+                "time_tw": nfp_tw_time,
+                "time_us": nfp_us_label,
                 "market": "US",
                 "category": "macro",
                 "impact": 3,
                 "tickers": ["^GSPC", "^IXIC", "^SOX", "SPCX"],
                 "title": f"美國 {prev_month} 月非農就業人數（NFP）與失業率",
-                "summary": "美國勞工部每月首個週五發布官方就業報告，牽動美債殖利率與聯準會利率路徑預期。",
+                "summary": "美國勞工統計局（BLS）發布官方就業報告（美東 08:30，遇聯邦假日順延），牽動美債殖利率與聯準會利率路徑預期。",
                 "consensus": "關注新增就業人數、失業率與平均時薪年增率",
                 "tw_links": ["^TWII 加權指數", "2330 台積電"],
                 "ai_note": "高影響力總經數據，數據發布前後美股期指與費半波動易放大。",
