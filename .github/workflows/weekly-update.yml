@@ -1,0 +1,77 @@
+name: 每週日 08:00 自動更新與 GitHub Pages 部署
+
+on:
+  schedule:
+    # 每週日 00:00 UTC = 每週日 08:00 UTC+8 (台灣時間)
+    - cron: "0 0 * * 0"
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-weekly-calendar"
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    name: 更新台美股行情、SPCX、台股法說與月營收
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run weekly calendar updater
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/update_calendar.py
+
+      - name: Commit and push refreshed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data/calendar-data.json; then
+            git add data/calendar-data.json
+            TZ=Asia/Taipei git commit -m "chore(data): 每週自動更新台美股 AI 財經週曆 ($(date '+%Y-%m-%d %H:%M UTC+8'))"
+            git push origin HEAD:main
+          else
+            echo "No changes to data/calendar-data.json"
+          fi
+
+  deploy-pages:
+    name: 部署至 GitHub Pages
+    needs: update-data
+    if: always() && (needs.update-data.result == 'success' || needs.update-data.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

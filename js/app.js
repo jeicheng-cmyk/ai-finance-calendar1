@@ -1,0 +1,817 @@
+/* ==========================================================================
+   台美股 AI 財經週曆 — Interactive Dark Trading Terminal Logic
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const CAT_LABELS = {
+    macro: "總經數據",
+    earnings: "美股財報",
+    conference: "台股法說會",
+    revenue: "台股月營收",
+    tech: "AI 科技大會",
+  };
+
+  const WEEKDAY_ZH = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
+
+  const state = {
+    data: null,
+    activeWeekId: "w0", // w0 | w1 | w2 | ALL
+    viewMode: "grid", // grid | list
+    filterMarket: "ALL",
+    filterCat: "ALL",
+    highImpactOnly: false,
+    searchQuery: "",
+    revSector: "ALL",
+    revSort: "yoy_desc",
+    selectedEvent: null,
+    colorMode: localStorage.getItem("afc_color_mode") || "tw",
+  };
+
+  // DOM Shortcuts
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+  function escHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatNumber(val, decimals = 2) {
+    if (val === null || val === undefined || Number.isNaN(Number(val))) return "--";
+    return Number(val).toLocaleString("en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    });
+  }
+
+  function formatSignedPct(val) {
+    if (val === null || val === undefined || Number.isNaN(Number(val))) return "--";
+    const num = Number(val);
+    const sign = num > 0 ? "+" : "";
+    return `${sign}${num.toFixed(2)}%`;
+  }
+
+  function directionClass(val) {
+    const num = Number(val);
+    if (!Number.isFinite(num) || Math.abs(num) < 1e-6) return "val-flat";
+    return num > 0 ? "val-up" : "val-down";
+  }
+
+  function applyColorMode(mode) {
+    state.colorMode = mode;
+    document.documentElement.setAttribute("data-color-mode", mode);
+    localStorage.setItem("afc_color_mode", mode);
+    const lbl = $("#color-mode-label");
+    if (lbl) {
+      lbl.textContent = mode === "tw" ? "紅漲綠跌 (台)" : "綠漲紅跌 (美)";
+    }
+  }
+
+  function renderSparklineSvg(points, changePct, width = 148, height = 50) {
+    if (!Array.isArray(points) || points.length < 2) {
+      return "";
+    }
+    const min = Math.min(...points);
+    const max = Math.max(...points);
+    const span = max - min || 1;
+    const padX = 4;
+    const padY = 6;
+    const innerW = width - padX * 2;
+    const innerH = height - padY * 2;
+
+    const coords = points.map((p, idx) => {
+      const x = padX + (idx / (points.length - 1)) * innerW;
+      const y = padY + innerH - ((p - min) / span) * innerH;
+      return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+    });
+
+    const polyPoints = coords.map(([x, y]) => `${x},${y}`).join(" ");
+    const areaPath =
+      `M ${coords[0][0]} ${height - padY} ` +
+      coords.map(([x, y]) => `L ${x} ${y}`).join(" ") +
+      ` L ${coords[coords.length - 1][0]} ${height - padY} Z`;
+
+    const strokeVar = Number(changePct) >= 0 ? "var(--up)" : "var(--down)";
+    const last = coords[coords.length - 1];
+    const gradId = `spark-grad-${Math.random().toString(36).slice(2, 8)}`;
+
+    return `
+      <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${strokeVar}" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="${strokeVar}" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="${areaPath}" fill="url(#${gradId})" />
+        <polyline points="${polyPoints}" stroke="${strokeVar}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <circle cx="${last[0]}" cy="${last[1]}" r="3" fill="${strokeVar}" />
+      </svg>
+    `;
+  }
+
+  function renderImpactBars(level) {
+    const n = Math.max(1, Math.min(3, Number(level) || 1));
+    let html = '<span class="impact-bars" title="影響力等級 ' + n + '/3">';
+    for (let i = 1; i <= 3; i++) {
+      const cls = i <= n ? (n === 3 ? "impact-bar filled-high" : "impact-bar filled") : "impact-bar";
+      html += `<span class="${cls}"></span>`;
+    }
+    html += "</span>";
+    return html;
+  }
+
+  function getTodayIsoTaipei() {
+    try {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Taipei",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).formatToParts(new Date());
+      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+      return `${map.year}-${map.month}-${map.day}`;
+    } catch {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  // ========================================================================
+  // 1. Render Top Market Strip & Meta
+  // ========================================================================
+  function renderMarketStrip() {
+    const strip = $("#market-strip");
+    const items = state.data.market_strip || [];
+    if (!items.length) {
+      strip.innerHTML = '<div class="ticker-skeleton">暫無即時報價資料</div>';
+      return;
+    }
+
+    strip.innerHTML = items
+      .map((item) => {
+        const dec = item.decimals ?? 2;
+        const dirCls = directionClass(item.change_pct);
+        const hiCls = item.highlight ? "ticker-pill--highlight" : "";
+        return `
+          <div class="ticker-pill ${hiCls}" role="listitem">
+            <span class="ticker-pill__name">${escHtml(item.display)}</span>
+            <span class="ticker-pill__price">${formatNumber(item.price, dec)}</span>
+            <span class="ticker-pill__pct ${dirCls}">${formatSignedPct(item.change_pct)}</span>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function renderMetaAndBrief() {
+    const meta = state.data.meta || {};
+    const brief = state.data.ai_brief || {};
+
+    $("#meta-updated").textContent = `最新同步：${meta.updated_at || "--"}`;
+    $("#meta-next-update").textContent = meta.next_auto_update ? `下次 ${meta.next_auto_update.slice(5, 16)}` : "";
+
+    $("#brief-heading").textContent = brief.headline || "本週台美股重點事件總覽";
+    $("#brief-risk").textContent = `盤勢節奏：${brief.risk_level || "正常"}${brief.vix_reading ? ` · VIX ${brief.vix_reading}` : ""}`;
+    $("#brief-events-count").textContent = `本週 ${brief.week_event_count ?? 0} 事件 / ${brief.high_impact_count ?? 0} 高影響`;
+    $("#brief-spcx").textContent = brief.spcx_focus || "—";
+    $("#brief-ai").textContent = brief.ai_semis_focus || "—";
+    $("#brief-tw").textContent = brief.tw_focus || "—";
+
+    const stratWrap = $("#brief-strategy-wrap");
+    if (brief.ai_strategy_note) {
+      stratWrap.textContent = `AI 策略提示：${brief.ai_strategy_note}`;
+      stratWrap.classList.remove("hidden");
+    } else {
+      stratWrap.classList.add("hidden");
+    }
+
+    $("#rev-window-badge").textContent = meta.revenue_window_status || "月營收追蹤";
+    $("#rev-period-label").textContent = meta.revenue_period || "--";
+    $("#spcx-rev-period").textContent = `營收期別：${(meta.revenue_period || "--").split("（")[0]}`;
+  }
+
+  // ========================================================================
+  // 2. Render Weekly Calendar (Matrix + Timeline List + Filters)
+  // ========================================================================
+  function renderWeekTabs() {
+    const tabsEl = $("#week-tabs");
+    const windows = state.data.windows || [];
+    const btns = windows.map(
+      (w) => `
+        <button class="seg-tab ${state.activeWeekId === w.id ? "active" : ""}" type="button" role="tab" data-week="${w.id}">
+          <span>${escHtml(w.label)}</span>
+          <span class="seg-tab__sub">${escHtml(w.range_display)}</span>
+        </button>
+      `
+    );
+    btns.push(`
+      <button class="seg-tab ${state.activeWeekId === "ALL" ? "active" : ""}" type="button" role="tab" data-week="ALL">
+        <span>全月總覽</span>
+      </button>
+    `);
+    tabsEl.innerHTML = btns.join("");
+
+    tabsEl.querySelectorAll("[data-week]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeWeekId = btn.dataset.week;
+        renderWeekTabs();
+        renderCalendar();
+      });
+    });
+  }
+
+  function getFilteredEvents() {
+    const all = state.data.events || [];
+    const windows = state.data.windows || [];
+    const activeWin = windows.find((w) => w.id === state.activeWeekId);
+    const q = state.searchQuery.trim().toLowerCase();
+
+    return all.filter((ev) => {
+      if (activeWin) {
+        if (ev.date < activeWin.start || ev.date > activeWin.end) return false;
+      }
+      if (state.filterMarket !== "ALL") {
+        if (state.filterMarket === "SPCX") {
+          const isSpcx =
+            ev.market === "SPCX" ||
+            (ev.tickers || []).some((t) => ["SPCX", "TSLA", "2313", "3491"].includes(t)) ||
+            (ev.title + ev.summary).toUpperCase().includes("SPCX") ||
+            (ev.title + ev.summary).includes("低軌衛星");
+          if (!isSpcx) return false;
+        } else if (ev.market !== state.filterMarket) {
+          return false;
+        }
+      }
+      if (state.filterCat !== "ALL" && ev.category !== state.filterCat) {
+        return false;
+      }
+      if (state.highImpactOnly && (ev.impact || 1) < 3) {
+        return false;
+      }
+      if (q) {
+        const hay = [
+          ev.title,
+          ev.summary,
+          ev.consensus,
+          ev.ai_note,
+          ...(ev.tickers || []),
+          ...(ev.tw_links || []),
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function buildEventCardHtml(ev) {
+    const spcxCls = ev.market === "SPCX" || (ev.tickers || []).includes("SPCX") ? "event-card--spcx" : "";
+    const highCls = ev.impact >= 3 ? "event-card--high" : "";
+    const tickersHtml = (ev.tickers || [])
+      .slice(0, 4)
+      .map((t) => `<span class="ticker-tag">${escHtml(t)}</span>`)
+      .join("");
+
+    return `
+      <button type="button" class="event-card ${spcxCls} ${highCls}" data-event-id="${escHtml(ev.id)}">
+        <div class="event-card__top">
+          <span class="event-time">${escHtml(ev.time_tw || "全天")}</span>
+          <div class="event-badges">
+            <span class="badge badge--${escHtml(ev.market)}">${escHtml(ev.market)}</span>
+            <span class="badge badge--cat">${escHtml(CAT_LABELS[ev.category] || ev.category)}</span>
+            ${renderImpactBars(ev.impact)}
+          </div>
+        </div>
+        <div class="event-title">${escHtml(ev.title)}</div>
+        <div class="event-summary">${escHtml(ev.summary)}</div>
+        ${tickersHtml ? `<div class="event-tickers">${tickersHtml}</div>` : ""}
+      </button>
+    `;
+  }
+
+  function renderCalendar() {
+    const container = $("#calendar-container");
+    const windows = state.data.windows || [];
+    const activeWin = windows.find((w) => w.id === state.activeWeekId);
+    const events = getFilteredEvents();
+    const todayIso = getTodayIsoTaipei();
+
+    $("#active-week-range").textContent = activeWin
+      ? `${activeWin.range_display} · 共 ${events.length} 項`
+      : `全部排程 · 共 ${events.length} 項`;
+
+    // Force list mode if "ALL" month view is selected or user picked list mode
+    const useList = state.viewMode === "list" || !activeWin;
+    container.className = useList ? "calendar-grid calendar-grid--list" : "calendar-grid";
+
+    if (!events.length) {
+      container.innerHTML = '<div class="empty-state">目前篩選條件下無符合的財經事件，可嘗試切換週次或清除篩選。</div>';
+      return;
+    }
+
+    if (useList) {
+      container.innerHTML = events
+        .map((ev) => {
+          const dObj = new Date(ev.date + "T00:00:00+08:00");
+          const wd = WEEKDAY_ZH[dObj.getDay()] || "";
+          const spcxCls = ev.market === "SPCX" ? "timeline-row--spcx" : "";
+          const hiCls = ev.impact >= 3 ? "timeline-row--high" : "";
+          return `
+            <button type="button" class="timeline-row ${spcxCls} ${hiCls}" data-event-id="${escHtml(ev.id)}">
+              <div class="mono">
+                <strong>${escHtml(ev.date.slice(5))}</strong> <span class="mono-dim">${wd}</span>
+                <div class="mono-dim">${escHtml(ev.time_tw || "全天")} (UTC+8)</div>
+              </div>
+              <div class="event-badges">
+                <span class="badge badge--${escHtml(ev.market)}">${escHtml(ev.market)}</span>
+                <span class="badge badge--cat">${escHtml(CAT_LABELS[ev.category] || ev.category)}</span>
+              </div>
+              <div>
+                <div class="event-title">${escHtml(ev.title)}</div>
+                <div class="event-summary">${escHtml(ev.consensus || ev.summary)}</div>
+              </div>
+              <div class="event-badges">
+                ${renderImpactBars(ev.impact)}
+              </div>
+            </button>
+          `;
+        })
+        .join("");
+    } else {
+      // Build Monday through Friday columns (5 trading days)
+      const startDate = new Date(activeWin.start + "T00:00:00+08:00");
+      const colsHtml = [];
+      for (let i = 0; i < 5; i++) {
+        const cur = new Date(startDate.getTime() + i * 86400000);
+        const iso = cur.toISOString().slice(0, 10);
+        const dayEvents = events.filter((e) => e.date === iso);
+        const isToday = iso === todayIso;
+        const mmdd = `${String(cur.getMonth() + 1).padStart(2, "0")}/${String(cur.getDate()).padStart(2, "0")}`;
+        colsHtml.push(`
+          <div class="day-column ${isToday ? "day-column--today" : ""}">
+            <div class="day-column__head">
+              <div>
+                <span class="day-name">${WEEKDAY_ZH[cur.getDay()]}</span>
+                <span class="day-date">${mmdd}</span>
+              </div>
+              ${isToday ? '<span class="today-tag">TODAY</span>' : `<span class="day-count">${dayEvents.length} 項</span>`}
+            </div>
+            <div class="day-events">
+              ${
+                dayEvents.length
+                  ? dayEvents.map(buildEventCardHtml).join("")
+                  : '<div class="day-empty">本日無篩選事件</div>'
+              }
+            </div>
+          </div>
+        `);
+      }
+      container.innerHTML = colsHtml.join("");
+    }
+
+    container.querySelectorAll("[data-event-id]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const ev = (state.data.events || []).find((x) => x.id === el.dataset.eventId);
+        if (ev) openDrawer(ev);
+      });
+    });
+  }
+
+  // ========================================================================
+  // 3. Render SPCX Spotlight & Taiwan Supply Chain
+  // ========================================================================
+  function renderSpcxModule() {
+    const spcx = state.data.spcx || {};
+    const q = spcx.quote;
+
+    if (q) {
+      $("#spcx-price").textContent = `$${formatNumber(q.price, 2)}`;
+      const chgEl = $("#spcx-change");
+      const sign = q.change >= 0 ? "+" : "";
+      chgEl.textContent = `${sign}${formatNumber(q.change, 2)} (${formatSignedPct(q.change_pct)})`;
+      chgEl.className = `spcx-change ${directionClass(q.change_pct)}`;
+
+      $("#spcx-sparkline").innerHTML = renderSparklineSvg(q.sparkline, q.change_pct, 150, 54);
+      $("#spcx-low").textContent = `$${formatNumber(q.range_5d_low, 2)}`;
+      $("#spcx-high").textContent = `$${formatNumber(q.range_5d_high, 2)}`;
+
+      const span = q.range_5d_high - q.range_5d_low;
+      const pctPos = span > 0 ? Math.max(4, Math.min(96, ((q.price - q.range_5d_low) / span) * 100)) : 50;
+      $("#spcx-range-marker").style.left = `${pctPos}%`;
+    }
+
+    // Peers
+    const peers = spcx.peers || [];
+    $("#spcx-peers").innerHTML = peers
+      .map(
+        (p) => `
+        <div class="peer-card">
+          <div>
+            <div class="peer-sym">${escHtml(p.symbol)}</div>
+            <div class="peer-role">${escHtml(p.role)}</div>
+          </div>
+          <div class="peer-price-box">
+            <div class="peer-price">$${formatNumber(p.price, 2)}</div>
+            <div class="peer-pct ${directionClass(p.change_pct)}">${formatSignedPct(p.change_pct)}</div>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+
+    // Catalysts
+    const cats = spcx.catalysts || [];
+    $("#spcx-catalysts").innerHTML = cats
+      .map(
+        (c) => `
+        <div class="catalyst-item">
+          <div class="catalyst-top">
+            <span class="catalyst-date">${escHtml(c.date)}</span>
+            <span class="catalyst-status">${escHtml(c.status)}</span>
+          </div>
+          <div class="catalyst-title">${escHtml(c.title)}</div>
+          <div class="catalyst-detail">${escHtml(c.detail)}</div>
+        </div>
+      `
+      )
+      .join("");
+
+    // Taiwan Supply Chain
+    const chain = spcx.tw_supply_chain || [];
+    $("#spcx-tw-chain").innerHTML = chain
+      .map((item) => {
+        const priceHtml =
+          item.price !== null && item.price !== undefined
+            ? `<div class="peer-price-box">
+                 <div class="peer-price">${formatNumber(item.price, 1)}</div>
+                 <div class="peer-pct ${directionClass(item.change_pct)}">${formatSignedPct(item.change_pct)}</div>
+               </div>`
+            : `<span class="mono-dim">收盤待更新</span>`;
+
+        const revHtml =
+          item.yoy_pct !== null && item.yoy_pct !== undefined
+            ? `<span>月營收 ${formatNumber(item.rev_billion, 2)} 億</span>
+               <span class="${directionClass(item.yoy_pct)}">YoY ${formatSignedPct(item.yoy_pct)}</span>`
+            : `<span class="mono-dim">月營收待申報</span>`;
+
+        return `
+          <article class="chain-item">
+            <div class="chain-item__top">
+              <div>
+                <span class="chain-code">${escHtml(item.code)}</span>
+                <span class="chain-name">${escHtml(item.name)}</span>
+              </div>
+              ${priceHtml}
+            </div>
+            <div class="chain-role">${escHtml(item.role)}</div>
+            <div class="chain-metrics">${revHtml}</div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  // ========================================================================
+  // 4. Render Taiwan Monthly Revenues, Investor Conferences, and Live News
+  // ========================================================================
+  function renderRevenueTable() {
+    const rows = (state.data.tw_revenues || []).filter((r) => {
+      return state.revSector === "ALL" || r.sector === state.revSector;
+    });
+
+    const sorted = [...rows].sort((a, b) => {
+      switch (state.revSort) {
+        case "mom_desc":
+          return b.mom_pct - a.mom_pct;
+        case "rev_desc":
+          return b.rev_billion - a.rev_billion;
+        case "ytd_desc":
+          return b.ytd_yoy_pct - a.ytd_yoy_pct;
+        case "yoy_desc":
+        default:
+          return b.yoy_pct - a.yoy_pct;
+      }
+    });
+
+    $("#count-revenue").textContent = String((state.data.tw_revenues || []).length);
+
+    const tbody = $("#revenue-tbody");
+    if (!sorted.length) {
+      tbody.innerHTML = '<tr><td colspan="7" class="table-empty">此族群暫無月營收資料</td></tr>';
+      return;
+    }
+
+    const maxAbsYoy = Math.max(50, ...sorted.map((r) => Math.abs(r.yoy_pct)));
+
+    tbody.innerHTML = sorted
+      .map((r) => {
+        const spcxCls = r.sector === "SPCX低軌衛星" ? "sector-pill--spcx" : "";
+        const barWidth = Math.min(100, Math.max(6, (Math.abs(r.yoy_pct) / maxAbsYoy) * 100));
+        const barDir = r.yoy_pct >= 0 ? "yoy-bar-fill--up" : "yoy-bar-fill--down";
+        return `
+          <tr>
+            <td>
+              <div class="stock-cell">
+                <span class="stock-code">${escHtml(r.code)}</span>
+                <span class="stock-name">${escHtml(r.name)}</span>
+              </div>
+            </td>
+            <td>
+              <span class="sector-pill ${spcxCls}">${escHtml(r.tag || r.sector)}</span>
+            </td>
+            <td class="num"><strong>${formatNumber(r.rev_billion, 2)}</strong></td>
+            <td class="num ${directionClass(r.mom_pct)}">${formatSignedPct(r.mom_pct)}</td>
+            <td class="num">
+              <div class="yoy-cell">
+                <strong class="${directionClass(r.yoy_pct)}">${formatSignedPct(r.yoy_pct)}</strong>
+                <div class="yoy-bar-track">
+                  <div class="yoy-bar-fill ${barDir}" style="width:${barWidth.toFixed(0)}%"></div>
+                </div>
+              </div>
+            </td>
+            <td class="num ${directionClass(r.ytd_yoy_pct)}">${formatSignedPct(r.ytd_yoy_pct)}</td>
+            <td class="remark-cell" title="${escHtml(r.remark || r.industry)}">${escHtml(r.remark || r.industry || "—")}</td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  function renderConferences() {
+    const confs = state.data.tw_conferences || [];
+    $("#count-conferences").textContent = String(confs.length);
+
+    const grid = $("#conferences-grid");
+    if (!confs.length) {
+      grid.innerHTML = '<div class="empty-state">近期尚無排定法說會資料</div>';
+      return;
+    }
+
+    grid.innerHTML = confs
+      .map((c) => {
+        const revTag =
+          c.rev_yoy_pct !== undefined
+            ? `<div>最新月營收：<strong>${formatNumber(c.rev_billion, 2)} 億</strong> (<span class="${directionClass(c.rev_yoy_pct)}">YoY ${formatSignedPct(c.rev_yoy_pct)}</span>)</div>`
+            : "";
+        return `
+          <article class="conf-card">
+            <div class="conf-card__top">
+              <span class="conf-date">${escHtml(c.date)} · ${escHtml(c.time || "14:30")}</span>
+              <span class="conf-theme">${escHtml(c.theme || "台股法說")}</span>
+            </div>
+            <div class="conf-company">
+              <span class="stock-code">${escHtml(c.code)}</span> ${escHtml(c.name)}
+            </div>
+            <p class="conf-focus">${escHtml(c.focus)}</p>
+            <div class="conf-meta">
+              <div>共識／焦點：<strong>${escHtml(c.consensus || "依簡報為準")}</strong></div>
+              <div>近期實績：${escHtml(c.recent || "—")}</div>
+              ${revTag}
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function renderNews() {
+    const news = state.data.news || [];
+    $("#count-news").textContent = String(news.length);
+
+    const grid = $("#news-grid");
+    if (!news.length) {
+      grid.innerHTML = '<div class="empty-state">暫無即時財經快訊</div>';
+      return;
+    }
+
+    grid.innerHTML = news
+      .map(
+        (n) => `
+        <a class="news-card" href="${escHtml(n.url)}" target="_blank" rel="noopener noreferrer">
+          <div class="news-card__meta">
+            <div class="event-badges">
+              <span class="badge badge--${escHtml(n.market || "TW")}">${escHtml(n.market || "TW")}</span>
+              ${(n.tags || [])
+                .slice(0, 2)
+                .map((t) => `<span class="badge badge--cat">${escHtml(t)}</span>`)
+                .join("")}
+            </div>
+            <span class="mono-dim">${escHtml(n.published || "")} · ${escHtml(n.source || "")}</span>
+          </div>
+          <div class="news-card__title">${escHtml(n.title)} ↗</div>
+        </a>
+      `
+      )
+      .join("");
+  }
+
+  // ========================================================================
+  // 5. Event Slide-over Drawer & .ics Export
+  // ========================================================================
+  function openDrawer(ev) {
+    state.selectedEvent = ev;
+    $("#drawer-badges").innerHTML = `
+      <span class="badge badge--${escHtml(ev.market)}">${escHtml(ev.market)}</span>
+      <span class="badge badge--cat">${escHtml(CAT_LABELS[ev.category] || ev.category)}</span>
+      ${renderImpactBars(ev.impact)}
+    `;
+    $("#drawer-title").textContent = ev.title;
+    const dObj = new Date(ev.date + "T00:00:00+08:00");
+    $("#drawer-datetime").textContent = `${ev.date} (${WEEKDAY_ZH[dObj.getDay()] || ""}) · ${ev.time_tw || "全天"} (台北時間 UTC+8)`;
+    $("#drawer-summary").textContent = ev.summary || "—";
+    $("#drawer-consensus").textContent = ev.consensus || "依官方正式發布數據為準";
+    $("#drawer-ai-note").textContent = ev.ai_note || "—";
+
+    const links = [...(ev.tickers || []), ...(ev.tw_links || [])];
+    $("#drawer-links").innerHTML = links.length
+      ? links.map((l) => `<span class="ticker-chip-lg">${escHtml(l)}</span>`).join("")
+      : '<span class="mono-dim">無特定個股連動</span>';
+
+    $("#drawer-backdrop").classList.remove("hidden");
+    $("#event-drawer").classList.remove("hidden");
+  }
+
+  function closeDrawer() {
+    $("#drawer-backdrop").classList.add("hidden");
+    $("#event-drawer").classList.add("hidden");
+    state.selectedEvent = null;
+  }
+
+  function icsEscape(text) {
+    return String(text || "")
+      .replace(/\\/g, "\\\\")
+      .replace(/\n/g, "\\n")
+      .replace(/,/g, "\\,")
+      .replace(/;/g, "\\;");
+  }
+
+  function downloadIcs(events, filename) {
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//TW-US AI Finance Calendar//ZH-TW",
+      "CALSCALE:GREGORIAN",
+      "X-WR-CALNAME:台美股 AI 財經週曆",
+      "X-WR-TIMEZONE:Asia/Taipei",
+    ];
+
+    events.forEach((ev) => {
+      const ymd = ev.date.replace(/-/g, "");
+      const m = /^(\d{2}):(\d{2})$/.exec(ev.time_tw || "");
+      lines.push("BEGIN:VEVENT");
+      lines.push(`UID:${ev.id}@ai-finance-calendar1`);
+      if (m) {
+        const hh = m[1];
+        const mm = m[2];
+        const endH = String((Number(hh) + 1) % 24).padStart(2, "0");
+        lines.push(`DTSTART;TZID=Asia/Taipei:${ymd}T${hh}${mm}00`);
+        lines.push(`DTEND;TZID=Asia/Taipei:${ymd}T${endH}${mm}00`);
+      } else {
+        lines.push(`DTSTART;VALUE=DATE:${ymd}`);
+      }
+      lines.push(`SUMMARY:${icsEscape(`[${ev.market}] ${ev.title}`)}`);
+      lines.push(
+        `DESCRIPTION:${icsEscape(`${ev.summary || ""}\n共識：${ev.consensus || ""}\nAI 解析：${ev.ai_note || ""}`)}`
+      );
+      lines.push("END:VEVENT");
+    });
+
+    lines.push("END:VCALENDAR");
+    const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  // ========================================================================
+  // 6. Wire Controls & Bootstrap
+  // ========================================================================
+  function bindEvents() {
+    $("#btn-color-mode").addEventListener("click", () => {
+      applyColorMode(state.colorMode === "tw" ? "us" : "tw");
+      renderSpcxModule(); // Refresh sparkline stroke colors if needed
+    });
+
+    $("#btn-export-ics").addEventListener("click", () => {
+      const evs = getFilteredEvents();
+      if (!evs.length) return;
+      downloadIcs(evs, `tw-us-ai-finance-calendar-${state.activeWeekId}.ics`);
+    });
+
+    $("#drawer-add-ics").addEventListener("click", () => {
+      if (state.selectedEvent) {
+        downloadIcs([state.selectedEvent], `${state.selectedEvent.id}.ics`);
+      }
+    });
+
+    $("#drawer-close").addEventListener("click", closeDrawer);
+    $("#drawer-backdrop").addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDrawer();
+    });
+
+    // View toggle
+    $$("[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.viewMode = btn.dataset.view;
+        $$("[data-view]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderCalendar();
+      });
+    });
+
+    // Market filter
+    $$("[data-filter-market]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filterMarket = btn.dataset.filterMarket;
+        $$("[data-filter-market]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderCalendar();
+      });
+    });
+
+    // Category filter
+    $$("[data-filter-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filterCat = btn.dataset.filterCat;
+        $$("[data-filter-cat]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderCalendar();
+      });
+    });
+
+    // High impact & Search
+    $("#chk-high-impact").addEventListener("change", (e) => {
+      state.highImpactOnly = e.target.checked;
+      renderCalendar();
+    });
+
+    $("#event-search").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderCalendar();
+    });
+
+    // Bottom section panel tabs
+    $$("[data-panel]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.panel;
+        $$("[data-panel]").forEach((t) => {
+          const isAct = t === tab;
+          t.classList.toggle("active", isAct);
+          t.setAttribute("aria-selected", String(isAct));
+        });
+        $$(".data-panel").forEach((p) => p.classList.toggle("active", p.id === target));
+      });
+    });
+
+    // Revenue sector filter & sort
+    $$("[data-rev-sector]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.revSector = btn.dataset.revSector;
+        $$("[data-rev-sector]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderRevenueTable();
+      });
+    });
+
+    $("#rev-sort-select").addEventListener("change", (e) => {
+      state.revSort = e.target.value;
+      renderRevenueTable();
+    });
+  }
+
+  async function init() {
+    applyColorMode(state.colorMode);
+    bindEvents();
+
+    try {
+      const cacheKey = new Date().toISOString().slice(0, 13);
+      const resp = await fetch(`./data/calendar-data.json?v=${cacheKey}`);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      state.data = await resp.json();
+
+      renderMarketStrip();
+      renderMetaAndBrief();
+      renderWeekTabs();
+      renderCalendar();
+      renderSpcxModule();
+      renderRevenueTable();
+      renderConferences();
+      renderNews();
+    } catch (err) {
+      console.error("Failed to load calendar-data.json:", err);
+      $("#calendar-container").innerHTML =
+        '<div class="empty-state">資料載入失敗，請重新整理頁面或檢查 GitHub Actions 更新狀態。</div>';
+    }
+  }
+
+  init();
+})();

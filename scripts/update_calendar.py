@@ -1,0 +1,663 @@
+#!/usr/bin/env python3
+"""
+台美股 AI 財經週曆 自動資料更新腳本 (Zero-dependency Python 3 stdlib)
+排程：每週日 08:00 (UTC+8, GitHub Actions cron '0 0 * * 0') 自動執行
+資料來源：
+  - 鉅亨網 Cnyes Market Quote & Charting API (SPCX / 美股 / 台股即時批次報價與五日走勢)
+  - TWSE OpenAPI t187ap05_L & t187ap04_L (上市官方月營收與法說重訊)
+  - TPEx OpenAPI mopsfin_t187ap05_O & mopsfin_t187ap04_O (上櫃官方月營收與法說重訊)
+  - 鉅亨網 Cnyes News API (台美股 AI / SPCX / 法說會即時快訊)
+  - data/curated_events.json (核心總經、美股財報、SPCX 催化與台股法說會行事曆)
+"""
+
+from __future__ import annotations
+
+import calendar
+import datetime as dt
+import json
+import os
+import ssl
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data"
+CURATED_PATH = DATA_DIR / "curated_events.json"
+OUTPUT_PATH = DATA_DIR / "calendar-data.json"
+
+TZ_TAIPEI = dt.timezone(dt.timedelta(hours=8))
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "application/json, text/plain, */*",
+}
+
+# Top market strip tickers (mapped to Cnyes batch quote symbols)
+MARKET_TICKERS = [
+    {"symbol": "^TWII", "cnyes": "TWS:TSE01:INDEX", "display": "加權指數", "short": "TAIEX", "market": "TW", "decimals": 2},
+    {"symbol": "^GSPC", "cnyes": "GI:INX:INDEX", "display": "S&P 500", "short": "SPX", "market": "US", "decimals": 2},
+    {"symbol": "^IXIC", "cnyes": "GI:IXIC:INDEX", "display": "那斯達克", "short": "IXIC", "market": "US", "decimals": 2},
+    {"symbol": "^SOX", "cnyes": "GI:SOX:INDEX", "display": "費城半導體", "short": "SOX", "market": "US", "decimals": 2},
+    {"symbol": "SPCX", "cnyes": "USS:SPCX:STOCK", "display": "SpaceX", "short": "SPCX", "market": "SPCX", "decimals": 2, "highlight": True},
+    {"symbol": "NVDA", "cnyes": "USS:NVDA:STOCK", "display": "輝達", "short": "NVDA", "market": "US", "decimals": 2},
+    {"symbol": "AVGO", "cnyes": "USS:AVGO:STOCK", "display": "博通", "short": "AVGO", "market": "US", "decimals": 2},
+    {"symbol": "2330.TW", "cnyes": "TWS:2330:STOCK", "display": "台積電", "short": "2330", "market": "TW", "decimals": 0},
+]
+
+# SPCX & Space ecosystem peers + Taiwan LEO satellite supply chain
+SPCX_PEERS = [
+    {"symbol": "SPCX", "cnyes": "USS:SPCX:STOCK", "name": "SpaceX", "role": "商業航太與星鏈龍頭", "market": "US"},
+    {"symbol": "TSLA", "cnyes": "USS:TSLA:STOCK", "name": "Tesla", "role": "馬斯克生態系 / 合併傳聞焦點", "market": "US"},
+    {"symbol": "RKLB", "cnyes": "USS:RKLB:STOCK", "name": "Rocket Lab", "role": "中小型火箭與航太系統", "market": "US"},
+    {"symbol": "ASTS", "cnyes": "USS:ASTS:STOCK", "name": "AST SpaceMobile", "role": "衛星直連手機通訊", "market": "US"},
+]
+
+SPCX_TW_CHAIN = [
+    {"code": "2313", "cnyes": "TWS:2313:STOCK", "name": "華通", "role": "太空衛星本體 HDI 板主力供應商", "exchange": "TWSE"},
+    {"code": "3491", "cnyes": "TWS:3491:STOCK", "name": "昇達科", "role": "低軌衛星微波／毫米波關鍵元件", "exchange": "TPEx"},
+    {"code": "2383", "cnyes": "TWS:2383:STOCK", "name": "台光電", "role": "衛星板與 AI 伺服器高階銅箔基板", "exchange": "TWSE"},
+    {"code": "6285", "cnyes": "TWS:6285:STOCK", "name": "啟碁", "role": "Starlink 地面接收路由器與網通設備", "exchange": "TWSE"},
+    {"code": "3105", "cnyes": "TWS:3105:STOCK", "name": "穩懋", "role": "低軌衛星高頻化合物半導體 PA 代工", "exchange": "TPEx"},
+    {"code": "2368", "cnyes": "TWS:2368:STOCK", "name": "金像電", "role": "高速交換器與資料中心／衛星用多層板", "exchange": "TWSE"},
+]
+
+# Tracked Taiwan Monthly Revenue Watchlist (AI + Semiconductor + SPCX + CPO)
+TW_REVENUE_WATCHLIST = [
+    {"code": "2330", "name": "台積電", "sector": "AI晶片與代工", "tag": "先進製程 / CoWoS"},
+    {"code": "2454", "name": "聯發科", "sector": "AI晶片與代工", "tag": "邊緣AI / ASIC"},
+    {"code": "3661", "name": "世芯-KY", "sector": "AI晶片與代工", "tag": "AWS ASIC 設計"},
+    {"code": "2449", "name": "京元電子", "sector": "AI晶片與代工", "tag": "AI GPU 測試"},
+    {"code": "3711", "name": "日月光投控", "sector": "AI晶片與代工", "tag": "先進封裝"},
+    {"code": "2317", "name": "鴻海", "sector": "AI伺服器與散熱", "tag": "GB / AI 機櫃龍頭"},
+    {"code": "2382", "name": "廣達", "sector": "AI伺服器與散熱", "tag": "雲端 AI 伺服器"},
+    {"code": "3231", "name": "緯創", "sector": "AI伺服器與散熱", "tag": "GPU 基板 / 伺服器"},
+    {"code": "6669", "name": "緯穎", "sector": "AI伺服器與散熱", "tag": "CSP 客製化伺服器"},
+    {"code": "2308", "name": "台達電", "sector": "AI伺服器與散熱", "tag": "AI 電源與液冷"},
+    {"code": "3017", "name": "奇鋐", "sector": "AI伺服器與散熱", "tag": "水冷散熱模組"},
+    {"code": "3324", "name": "雙鴻", "sector": "AI伺服器與散熱", "tag": "液冷板 / 分歧管"},
+    {"code": "2313", "name": "華通", "sector": "SPCX低軌衛星", "tag": "SPCX 衛星板 + 光模組"},
+    {"code": "3491", "name": "昇達科", "sector": "SPCX低軌衛星", "tag": "LEO 衛星毫米波元件"},
+    {"code": "6285", "name": "啟碁", "sector": "SPCX低軌衛星", "tag": "Starlink 地面設備"},
+    {"code": "3105", "name": "穩懋", "sector": "SPCX低軌衛星", "tag": "高頻衛星 PA 代工"},
+    {"code": "2368", "name": "金像電", "sector": "CPO與高速PCB", "tag": "AI 伺服器多層板"},
+    {"code": "2383", "name": "台光電", "sector": "CPO與高速PCB", "tag": "高階 CCL 龍頭"},
+    {"code": "6274", "name": "台燿", "sector": "CPO與高速PCB", "tag": "800G 交換器 CCL"},
+    {"code": "3037", "name": "欣興", "sector": "CPO與高速PCB", "tag": "AI GPU ABF 載板"},
+    {"code": "3081", "name": "聯亞", "sector": "CPO與高速PCB", "tag": "矽光子 / 雷射磊晶片"},
+    {"code": "4979", "name": "華星光", "sector": "CPO與高速PCB", "tag": "800G / 1.6T 光收發"},
+]
+
+
+def fetch_json(url: str, timeout: int = 12, extra_headers: dict[str, str] | None = None) -> Any:
+    hdrs = dict(HEADERS)
+    if extra_headers:
+        hdrs.update(extra_headers)
+    req = urllib.request.Request(url, headers=hdrs)
+    ctx = ssl.create_default_context()
+    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+        return json.loads(resp.read().decode("utf-8", errors="ignore"))
+
+
+def safe_float(val: Any, default: float = 0.0) -> float:
+    try:
+        if val is None or val == "" or val == "-":
+            return default
+        return float(str(val).replace(",", "").strip())
+    except (ValueError, TypeError):
+        return default
+
+
+def fetch_cnyes_batch_quotes(cnyes_symbols: list[str]) -> dict[str, dict[str, Any]]:
+    """Fetch live quotes for US/TW stocks and indices in one reliable batch request via Cnyes API."""
+    unique_syms = list(dict.fromkeys(cnyes_symbols))
+    out: dict[str, dict[str, Any]] = {}
+    joined = ",".join(unique_syms)
+    try:
+        data = fetch_json(f"https://ws.api.cnyes.com/ws/api/v1/quote/quotes/{joined}", timeout=12)
+        if data.get("statusCode") == 200 and isinstance(data.get("data"), list):
+            for row in data["data"]:
+                if not isinstance(row, dict):
+                    continue
+                sym = str(row.get("0", "")).strip()
+                price = safe_float(row.get("6"))
+                prev_close = safe_float(row.get("21"), price)
+                change = safe_float(row.get("11"), price - prev_close)
+                change_pct = safe_float(row.get("56"), (change / prev_close * 100.0) if prev_close else 0.0)
+                day_high = safe_float(row.get("12"), price)
+                day_low = safe_float(row.get("13"), price)
+                out[sym] = {
+                    "price": round(price, 2),
+                    "prev_close": round(prev_close, 2),
+                    "change": round(change, 2),
+                    "change_pct": round(change_pct, 2),
+                    "day_high": round(day_high, 2),
+                    "day_low": round(day_low, 2),
+                    "range_5d_high": round(day_high, 2),
+                    "range_5d_low": round(day_low, 2),
+                    "sparkline": [round(prev_close, 2), round(price, 2)],
+                }
+            return out
+    except Exception as exc:
+        print(f"[WARN] Cnyes batch quote error: {exc}", file=sys.stderr)
+
+    # Individual fallback if any single symbol caused batch rejection
+    for sym in unique_syms:
+        try:
+            data = fetch_json(f"https://ws.api.cnyes.com/ws/api/v1/quote/quotes/{sym}", timeout=8)
+            if data.get("statusCode") == 200 and data.get("data"):
+                row = data["data"][0]
+                price = safe_float(row.get("6"))
+                prev_close = safe_float(row.get("21"), price)
+                change = safe_float(row.get("11"), price - prev_close)
+                change_pct = safe_float(row.get("56"), (change / prev_close * 100.0) if prev_close else 0.0)
+                day_high = safe_float(row.get("12"), price)
+                day_low = safe_float(row.get("13"), price)
+                out[sym] = {
+                    "price": round(price, 2),
+                    "prev_close": round(prev_close, 2),
+                    "change": round(change, 2),
+                    "change_pct": round(change_pct, 2),
+                    "day_high": round(day_high, 2),
+                    "day_low": round(day_low, 2),
+                    "range_5d_high": round(day_high, 2),
+                    "range_5d_low": round(day_low, 2),
+                    "sparkline": [round(prev_close, 2), round(price, 2)],
+                }
+        except Exception as exc:
+            print(f"[WARN] Cnyes single quote failed ({sym}): {exc}", file=sys.stderr)
+    return out
+
+
+def fetch_cnyes_history_5d(cnyes_symbol: str) -> dict[str, Any] | None:
+    """Fetch recent daily OHLC from Cnyes charting API for sparkline & 5-day high/low range."""
+    try:
+        url = f"https://ws.api.cnyes.com/ws/api/v1/charting/history?symbol={urllib.parse.quote(cnyes_symbol)}&resolution=D"
+        data = fetch_json(url, timeout=10)
+        if data.get("statusCode") != 200:
+            return None
+        d = data.get("data", {})
+        closes = d.get("c") or []
+        highs = d.get("h") or []
+        lows = d.get("l") or []
+        if not closes:
+            return None
+        # Cnyes returns newest-first array; reverse for chronological sparkline
+        recent_c = [round(safe_float(x), 2) for x in closes[:7]][::-1]
+        recent_h = [safe_float(x) for x in highs[:5] if x is not None]
+        recent_l = [safe_float(x) for x in lows[:5] if x is not None]
+        return {
+            "sparkline": recent_c,
+            "range_5d_high": round(max(recent_h) if recent_h else max(recent_c), 2),
+            "range_5d_low": round(min(recent_l) if recent_l else min(recent_c), 2),
+        }
+    except Exception as exc:
+        print(f"[WARN] Cnyes charting history failed ({cnyes_symbol}): {exc}", file=sys.stderr)
+        return None
+
+
+def fetch_tw_monthly_revenues() -> tuple[list[dict[str, Any]], str, dict[str, dict[str, Any]]]:
+    """Fetch official monthly revenues from TWSE OpenAPI and TPEx OpenAPI."""
+    by_code: dict[str, dict[str, Any]] = {}
+    period_label = ""
+
+    sources = [
+        ("TWSE", "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"),
+        ("TPEx", "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"),
+    ]
+
+    for market_type, url in sources:
+        try:
+            rows = fetch_json(url, timeout=15)
+            if not isinstance(rows, list):
+                continue
+            for row in rows:
+                code = str(row.get("公司代號", "")).strip()
+                if not code:
+                    continue
+                ym_raw = str(row.get("資料年月", "")).strip()
+                if ym_raw and not period_label and len(ym_raw) >= 4:
+                    try:
+                        roc_year = int(ym_raw[:-2])
+                        month = int(ym_raw[-2:])
+                        period_label = f"{roc_year + 1911}年{month}月（民國{roc_year}年{month}月）"
+                    except ValueError:
+                        period_label = ym_raw
+
+                rev_k = safe_float(row.get("營業收入-當月營收"))
+                prev_k = safe_float(row.get("營業收入-上月營收"))
+                last_yr_k = safe_float(row.get("營業收入-去年當月營收"))
+                mom = safe_float(row.get("營業收入-上月比較增減(%)"))
+                yoy = safe_float(row.get("營業收入-去年同月增減(%)"))
+                ytd_k = safe_float(row.get("累計營業收入-當月累計營收"))
+                ytd_yoy = safe_float(row.get("累計營業收入-前期比較增減(%)"))
+                remark = str(row.get("備註", "")).strip()
+                if remark == "-":
+                    remark = ""
+
+                by_code[code] = {
+                    "code": code,
+                    "name": str(row.get("公司名稱", "")).strip(),
+                    "industry": str(row.get("產業別", "")).strip(),
+                    "market_type": market_type,
+                    "data_ym": ym_raw,
+                    "rev_billion": round(rev_k / 100000.0, 2),
+                    "prev_billion": round(prev_k / 100000.0, 2),
+                    "last_yr_billion": round(last_yr_k / 100000.0, 2),
+                    "mom_pct": round(mom, 2),
+                    "yoy_pct": round(yoy, 2),
+                    "ytd_billion": round(ytd_k / 100000.0, 2),
+                    "ytd_yoy_pct": round(ytd_yoy, 2),
+                    "remark": remark,
+                }
+        except Exception as exc:
+            print(f"[WARN] Monthly revenue fetch failed for {market_type}: {exc}", file=sys.stderr)
+
+    tracked: list[dict[str, Any]] = []
+    for item in TW_REVENUE_WATCHLIST:
+        code = item["code"]
+        rec = by_code.get(code)
+        if rec:
+            tracked.append({
+                **rec,
+                "name": item["name"],
+                "sector": item["sector"],
+                "tag": item["tag"],
+            })
+
+    tracked.sort(key=lambda x: x["yoy_pct"], reverse=True)
+    return tracked, (period_label or "最新申報期"), by_code
+
+
+def fetch_tw_live_disclosures() -> list[dict[str, Any]]:
+    """Scan TWSE & TPEx daily material disclosures for investor conference (法說會) notices."""
+    found: list[dict[str, Any]] = []
+    endpoints = [
+        ("TWSE", "https://openapi.twse.com.tw/v1/opendata/t187ap04_L"),
+        ("TPEx", "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O"),
+    ]
+    for market_type, url in endpoints:
+        try:
+            rows = fetch_json(url, timeout=12)
+            if not isinstance(rows, list):
+                continue
+            for row in rows:
+                subject = str(row.get("主旨", "") or row.get("主旨 ", "")).strip()
+                if any(k in subject for k in ["法人說明會", "法說會", "業績發表會"]):
+                    raw_date = str(row.get("發言日期", "")).strip()
+                    iso_date = ""
+                    if len(raw_date) == 7 and raw_date.isdigit():
+                        iso_date = f"{int(raw_date[:3]) + 1911}-{raw_date[3:5]}-{raw_date[5:7]}"
+                    elif len(raw_date) == 8 and raw_date.isdigit():
+                        iso_date = f"{raw_date[:4]}-{raw_date[4:6]}-{raw_date[6:8]}"
+                    raw_time = str(row.get("發言時間", "1430")).strip()
+                    time_fmt = f"{raw_time[:2]}:{raw_time[2:4]}" if len(raw_time) >= 4 and raw_time[:4].isdigit() else "14:30"
+                    found.append({
+                        "date": iso_date or dt.datetime.now(TZ_TAIPEI).strftime("%Y-%m-%d"),
+                        "time": time_fmt,
+                        "code": str(row.get("公司代號", "")).strip(),
+                        "name": str(row.get("公司名稱", "")).strip(),
+                        "theme": f"{market_type} 公開觀測站重訊",
+                        "focus": subject,
+                        "consensus": "依公司公告簡報為準",
+                        "recent": f"公開資訊觀測站 {iso_date} 公告",
+                        "source": market_type,
+                    })
+        except Exception as exc:
+            print(f"[WARN] Disclosures fetch failed for {market_type}: {exc}", file=sys.stderr)
+    return found
+
+
+def fetch_market_news() -> list[dict[str, Any]]:
+    """Fetch latest Traditional Chinese TW/US market news from Cnyes."""
+    articles: list[dict[str, Any]] = []
+    seen_titles: set[str] = set()
+
+    for cat, label in [("us_stock", "美股"), ("tw_stock", "台股")]:
+        try:
+            url = f"https://api.cnyes.com/media/api/v1/newslist/category/{cat}?limit=20"
+            data = fetch_json(url, timeout=10)
+            items = data.get("items", {}).get("data", [])
+            for it in items:
+                title = str(it.get("title", "")).strip()
+                if not title or title in seen_titles:
+                    continue
+                news_id = it.get("newsId")
+                pub_ts = it.get("publishAt")
+                pub_str = ""
+                if pub_ts:
+                    pub_str = dt.datetime.fromtimestamp(pub_ts, TZ_TAIPEI).strftime("%m/%d %H:%M")
+
+                tags = []
+                upper_t = title.upper()
+                if any(k in upper_t for k in ["SPCX", "SPACEX", "馬斯克", "星鏈", "低軌衛星", "華通", "昇達科", "太空"]):
+                    tags.append("SPCX")
+                if any(k in upper_t for k in ["AI", "輝達", "NVDA", "台積電", "博通", "AVGO", "美光", "邁威爾", "CPO", "光通訊", "伺服器"]):
+                    tags.append("AI")
+                if any(k in title for k in ["法說", "營收", "財報", "FOMC", "聯準會", "非農", "CPI"]):
+                    tags.append("焦點")
+
+                seen_titles.add(title)
+                articles.append({
+                    "title": title,
+                    "source": f"鉅亨網 · {label}",
+                    "market": "SPCX" if "SPCX" in tags else ("US" if cat == "us_stock" else "TW"),
+                    "tags": tags or [label],
+                    "published": pub_str,
+                    "ts": pub_ts or 0,
+                    "url": f"https://news.cnyes.com/news/id/{news_id}" if news_id else "https://news.cnyes.com/",
+                })
+        except Exception as exc:
+            print(f"[WARN] Cnyes news fetch failed ({cat}): {exc}", file=sys.stderr)
+
+    def sort_key(a: dict[str, Any]) -> tuple[int, int]:
+        priority = 2 if "SPCX" in a["tags"] else (1 if "AI" in a["tags"] or "焦點" in a["tags"] else 0)
+        return (priority, int(a.get("ts", 0)))
+
+    articles.sort(key=sort_key, reverse=True)
+    return articles[:16]
+
+
+def ensure_recurring_future_events(events: list[dict[str, Any]], now_tw: dt.datetime) -> list[dict[str, Any]]:
+    """Ensure current & next month always have core recurring Taiwan monthly revenue & US macro events."""
+    existing_ids = {e["id"] for e in events}
+    today = now_tw.date()
+
+    for offset in (0, 1):
+        year = today.year + (today.month - 1 + offset) // 12
+        month = (today.month - 1 + offset) % 12 + 1
+        prev_month = 12 if month == 1 else month - 1
+
+        rev_start_id = f"auto-{year}{month:02d}01-tw-rev-start"
+        rev_end_id = f"auto-{year}{month:02d}10-tw-rev-end"
+        has_start = any(e["date"] == f"{year}-{month:02d}-01" and e["category"] == "revenue" for e in events)
+        has_end = any(e["date"] == f"{year}-{month:02d}-10" and e["category"] == "revenue" for e in events)
+
+        if not has_start and rev_start_id not in existing_ids:
+            events.append({
+                "id": rev_start_id,
+                "date": f"{year}-{month:02d}-01",
+                "time_tw": "09:00",
+                "market": "TW",
+                "category": "revenue",
+                "impact": 3,
+                "tickers": ["2330", "2317", "2313", "2383"],
+                "title": f"台股上市櫃 {prev_month} 月營收公布期啟動（{month}/01–{month}/10）",
+                "summary": f"全市場上市櫃公司陸續公告 {prev_month} 月營收，追蹤 AI 伺服器、半導體與 SPCX 低軌衛星供應鏈成長動能。",
+                "consensus": "聚焦月增（MoM）與年增（YoY）雙成長且創同期新高個股",
+                "tw_links": ["2330 台積電", "2317 鴻海", "2382 廣達", "2313 華通", "3491 昇達科"],
+                "ai_note": "每週日系統將自動同步 TWSE／TPEx OpenAPI 最新官方月營收榜單。",
+            })
+        if not has_end and rev_end_id not in existing_ids:
+            events.append({
+                "id": rev_end_id,
+                "date": f"{year}-{month:02d}-10",
+                "time_tw": "17:00",
+                "market": "TW",
+                "category": "revenue",
+                "impact": 3,
+                "tickers": ["2330", "2317", "2454", "2313", "3491"],
+                "title": f"台股上市櫃 {prev_month} 月營收公告法定截止日",
+                "summary": f"{prev_month} 月營收全數揭露截止，法人依最新營收調整單季 EPS 與目標價模型。",
+                "consensus": "權值股台積電、鴻海、聯發科與低軌衛星鏈收官檢驗",
+                "tw_links": ["2330 台積電", "2317 鴻海", "2454 聯發科", "2313 華通", "3491 昇達科"],
+                "ai_note": "營收公布完畢後，業績優於預期之 AI 與太空鏈個股易成主力輪動核心。",
+            })
+
+        cal = calendar.monthcalendar(year, month)
+        first_friday = next(week[calendar.FRIDAY] for week in cal if week[calendar.FRIDAY] != 0)
+        nfp_date = f"{year}-{month:02d}-{first_friday:02d}"
+        has_nfp = any(e["date"] == nfp_date and ("非農" in e["title"] or "NFP" in e["title"]) for e in events)
+        nfp_id = f"auto-{year}{month:02d}{first_friday:02d}-nfp"
+        if not has_nfp and nfp_id not in existing_ids:
+            events.append({
+                "id": nfp_id,
+                "date": nfp_date,
+                "time_tw": "21:30",
+                "market": "US",
+                "category": "macro",
+                "impact": 3,
+                "tickers": ["^GSPC", "^IXIC", "^SOX", "SPCX"],
+                "title": f"美國 {prev_month} 月非農就業人數（NFP）與失業率",
+                "summary": "美國勞工部每月首個週五發布官方就業報告，牽動美債殖利率與聯準會利率路徑預期。",
+                "consensus": "關注新增就業人數、失業率與平均時薪年增率",
+                "tw_links": ["^TWII 加權指數", "2330 台積電"],
+                "ai_note": "高影響力總經數據，數據發布前後美股期指與費半波動易放大。",
+            })
+
+    events.sort(key=lambda e: (e["date"], e.get("time_tw", "99:99")))
+    return events
+
+
+def build_week_windows(now_tw: dt.datetime) -> list[dict[str, str]]:
+    """Build 3 rolling weekly windows starting from Monday of current trading week."""
+    today = now_tw.date()
+    if today.weekday() == 6:
+        monday = today + dt.timedelta(days=1)
+    else:
+        monday = today - dt.timedelta(days=today.weekday())
+
+    labels = ["本週焦點", "下週預告", "遠期追蹤"]
+    windows = []
+    for idx, label in enumerate(labels):
+        start = monday + dt.timedelta(days=idx * 7)
+        end = start + dt.timedelta(days=6)
+        windows.append({
+            "id": f"w{idx}",
+            "label": label,
+            "start": start.isoformat(),
+            "end": end.isoformat(),
+            "range_display": f"{start.month:02d}/{start.day:02d} – {end.month:02d}/{end.day:02d}",
+        })
+    return windows
+
+
+def build_ai_brief(
+    now_tw: dt.datetime,
+    market_strip: list[dict[str, Any]],
+    spcx_quote: dict[str, Any] | None,
+    revenues: list[dict[str, Any]],
+    events: list[dict[str, Any]],
+    windows: list[dict[str, str]],
+) -> dict[str, Any]:
+    w0 = windows[0]
+    week_events = [e for e in events if w0["start"] <= e["date"] <= w0["end"]]
+    high_impact = [e for e in week_events if e.get("impact", 1) >= 3]
+
+    by_sym = {m["symbol"]: m for m in market_strip}
+    sox = by_sym.get("^SOX")
+    twii = by_sym.get("^TWII")
+
+    top_rev = revenues[:3]
+    top_rev_text = "、".join(f"{r['name']}({r['code']}) YoY {r['yoy_pct']:+.1f}%" for r in top_rev) if top_rev else "台積電、鴻海、華通等 AI 供應鏈"
+
+    spcx_line = (
+        f"SpaceX（SPCX）最新報價 ${spcx_quote['price']:.2f}（{spcx_quote['change_pct']:+.2f}%），"
+        f"五日區間 ${spcx_quote['range_5d_low']:.2f}–${spcx_quote['range_5d_high']:.2f}。"
+        "焦點鎖定 TSLA 合併傳聞窗口與台股低軌衛星鏈（華通 2313、昇達科 3491、台光電 2383）營運兌現。"
+        if spcx_quote
+        else "SPCX 與低軌衛星供應鏈為本週高波動焦點，追蹤衛星發射排程與台廠訂單能見度。"
+    )
+
+    risk_level = "高波動警戒" if len(high_impact) >= 4 else "審慎偏多"
+    key_titles = "、".join(e["title"].split("（")[0][:18] for e in high_impact[:3]) or "美股總經與台股月營收"
+
+    headline = f"本週（{w0['range_display']}）聚焦 {len(high_impact)} 大高影響力催化：{key_titles}"
+    ai_semis_focus = (
+        f"費半最新報 {sox['price']:,.2f}（{sox['change_pct']:+.2f}%）、台股加權 {twii['price']:,.2f}（{twii['change_pct']:+.2f}%）。"
+        if sox and twii
+        else "美台 AI 半導體與雲端基建持續主導資金流向。"
+    ) + " 關注北美雲端巨頭 AI 資本支出、光通訊／ASIC 財報財測與出口管制政策表態。"
+
+    tw_focus = f"台股進入月營收關鍵驗證期，追蹤榜單年增領先標的：{top_rev_text}；同步鎖定重點法說會對 2027 產能與毛利率指引。"
+
+    brief: dict[str, Any] = {
+        "headline": headline,
+        "risk_level": risk_level,
+        "high_impact_count": len(high_impact),
+        "week_event_count": len(week_events),
+        "spcx_focus": spcx_line,
+        "ai_semis_focus": ai_semis_focus,
+        "tw_focus": tw_focus,
+        "generated_by": "Quant-Rule AI Brief Engine",
+        "generated_at": now_tw.strftime("%Y-%m-%d %H:%M UTC+8"),
+    }
+
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if api_key:
+        try:
+            prompt = (
+                "你是專業台美股機構分析師，請根據以下最新市場數據，用繁體中文寫出一段精練的 90 字以內「本週 AI 看盤策略總結」（純文字、不加標題與 markdown）：\n"
+                f"區間：{w0['range_display']}，高影響事件數：{len(high_impact)}，事件：{key_titles}\n"
+                f"SPCX：{spcx_line}\nAI半導體：{ai_semis_focus}\n台股月營收領先：{top_rev_text}"
+            )
+            gem_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+            body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+            req = urllib.request.Request(gem_url, data=body, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                res = json.loads(resp.read().decode("utf-8"))
+                txt = res["candidates"][0]["content"]["parts"][0]["text"].strip()
+                if txt:
+                    brief["ai_strategy_note"] = txt
+                    brief["generated_by"] = "Gemini AI + Live Market Feeds"
+        except Exception as exc:
+            print(f"[INFO] Optional Gemini enrichment skipped: {exc}", file=sys.stderr)
+
+    return brief
+
+
+def compute_next_sunday_0800(now_tw: dt.datetime) -> str:
+    days_ahead = (6 - now_tw.weekday()) % 7
+    if days_ahead == 0 and now_tw.hour >= 8:
+        days_ahead = 7
+    target = (now_tw + dt.timedelta(days=days_ahead)).replace(hour=8, minute=0, second=0, microsecond=0)
+    return target.strftime("%Y-%m-%d %H:%M UTC+8")
+
+
+def main() -> None:
+    now_tw = dt.datetime.now(TZ_TAIPEI)
+    print(f"[INFO] Updating TW-US AI Finance Calendar at {now_tw.isoformat()}")
+
+    curated = json.loads(CURATED_PATH.read_text(encoding="utf-8"))
+
+    # 1. Batch-fetch all US & TW quotes in one reliable Cnyes API call
+    all_cnyes_syms = (
+        [m["cnyes"] for m in MARKET_TICKERS]
+        + [p["cnyes"] for p in SPCX_PEERS]
+        + [c["cnyes"] for c in SPCX_TW_CHAIN]
+    )
+    quotes_map = fetch_cnyes_batch_quotes(all_cnyes_syms)
+
+    # Fetch 5-day charting history for SPCX hero sparkline & 5d high/low
+    spcx_hist = fetch_cnyes_history_5d("USS:SPCX:STOCK")
+    if "USS:SPCX:STOCK" in quotes_map and spcx_hist:
+        quotes_map["USS:SPCX:STOCK"].update(spcx_hist)
+
+    market_strip: list[dict[str, Any]] = []
+    for cfg in MARKET_TICKERS:
+        q = quotes_map.get(cfg["cnyes"])
+        if q:
+            market_strip.append({**cfg, **q})
+
+    spcx_quote = quotes_map.get("USS:SPCX:STOCK")
+    spcx_peers_out: list[dict[str, Any]] = []
+    for peer in SPCX_PEERS:
+        q = quotes_map.get(peer["cnyes"])
+        if q:
+            spcx_peers_out.append({**peer, **q})
+
+    # 2. Official Taiwan monthly revenues (TWSE + TPEx OpenAPI)
+    tw_revenues, revenue_period, rev_by_code = fetch_tw_monthly_revenues()
+
+    # 3. Taiwan SPCX/LEO supply chain live quotes + official YoY%
+    spcx_tw_chain_out: list[dict[str, Any]] = []
+    for item in SPCX_TW_CHAIN:
+        q = quotes_map.get(item["cnyes"])
+        rev = rev_by_code.get(item["code"])
+        spcx_tw_chain_out.append({
+            **item,
+            "price": q["price"] if q else None,
+            "change_pct": q["change_pct"] if q else None,
+            "rev_billion": rev["rev_billion"] if rev else None,
+            "yoy_pct": rev["yoy_pct"] if rev else None,
+            "mom_pct": rev["mom_pct"] if rev else None,
+        })
+
+    # 4. Taiwan investor conferences (seed + live TWSE/TPEx material disclosures)
+    conferences = list(curated.get("tw_conferences_seed", []))
+    seen_conf_keys = {(c["code"], c["date"]) for c in conferences}
+    for lc in fetch_tw_live_disclosures():
+        key = (lc["code"], lc["date"])
+        if key not in seen_conf_keys and lc["code"]:
+            seen_conf_keys.add(key)
+            conferences.append(lc)
+    conferences.sort(key=lambda c: (c["date"], c.get("time", "14:30")))
+
+    for conf in conferences:
+        rev = rev_by_code.get(conf["code"])
+        if rev:
+            conf["rev_yoy_pct"] = rev["yoy_pct"]
+            conf["rev_billion"] = rev["rev_billion"]
+
+    # 5. Events + rolling windows
+    events = ensure_recurring_future_events(list(curated.get("events", [])), now_tw)
+    windows = build_week_windows(now_tw)
+
+    # 6. Live market news
+    news = fetch_market_news()
+
+    # 7. AI Weekly Brief
+    ai_brief = build_ai_brief(now_tw, market_strip, spcx_quote, tw_revenues, events, windows)
+
+    day_of_month = now_tw.day
+    rev_status = (
+        f"公布進行中（距 {now_tw.month}/10 截止尚餘 {max(0, 10 - day_of_month)} 天）"
+        if day_of_month <= 10
+        else f"本月已全數公布（下輪 {now_tw.month % 12 + 1}/01 起跑）"
+    )
+
+    payload = {
+        "meta": {
+            "title": "台美股 AI 財經週曆",
+            "updated_at": now_tw.strftime("%Y-%m-%d %H:%M UTC+8"),
+            "updated_iso": now_tw.isoformat(),
+            "next_auto_update": compute_next_sunday_0800(now_tw),
+            "schedule_cron": "0 0 * * 0 (每週日 08:00 UTC+8)",
+            "revenue_period": revenue_period,
+            "revenue_window_status": rev_status,
+            "sources": [
+                "鉅亨網 Cnyes Market Quote & Charting API",
+                "TWSE 臺灣證交所 OpenAPI (t187ap05_L / t187ap04_L)",
+                "TPEx 櫃買中心 OpenAPI (mopsfin_t187ap05_O / mopsfin_t187ap04_O)",
+                "鉅亨網 Cnyes 即時財經新聞 API",
+            ],
+        },
+        "windows": windows,
+        "ai_brief": ai_brief,
+        "market_strip": market_strip,
+        "spcx": {
+            "quote": spcx_quote,
+            "peers": spcx_peers_out,
+            "tw_supply_chain": spcx_tw_chain_out,
+            "catalysts": curated.get("spcx_catalysts", []),
+        },
+        "events": events,
+        "tw_conferences": conferences,
+        "tw_revenues": tw_revenues,
+        "news": news,
+    }
+
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(
+        f"[OK] Generated {OUTPUT_PATH} — "
+        f"{len(market_strip)} indices, {len(spcx_peers_out)} SPCX peers, "
+        f"{len(events)} events, {len(conferences)} TW conferences, "
+        f"{len(tw_revenues)} TW revenues, {len(news)} news items."
+    )
+
+
+if __name__ == "__main__":
+    main()
