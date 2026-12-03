@@ -1,9 +1,13 @@
-name: 每日 07:00 自動更新台美股總經、新聞與財經週曆
+name: 每日定時自動更新台美股總經、新聞與財經週曆
 
 on:
   schedule:
-    # 每日 23:00 UTC = 台灣時間每日上午 07:00 (UTC+8)
-    - cron: "0 23 * * *"
+    # 每日 22:42 UTC = 台灣時間每日 06:42 (避開整點佇列延遲，確保 07:00 前完成晨報更新)
+    - cron: "42 22 * * *"
+    # 週一至週五 05:47 UTC = 台灣時間 13:47 (台股 13:30 收盤後更新新聞與收盤資料)
+    - cron: "47 5 * * 1-5"
+    # 週一至週五 13:37 UTC = 台灣時間 21:37 (美股盤前與總經公佈後更新新聞)
+    - cron: "37 13 * * 1-5"
   push:
     branches: ["main"]
   workflow_dispatch:
@@ -19,7 +23,7 @@ concurrency:
 
 jobs:
   update-data:
-    name: 每日更新台美股總經、重大新聞、SPCX 與台股月營收
+    name: 更新台美股總經、重大新聞、SPCX 與台股月營收
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
@@ -44,7 +48,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet data/calendar-data.json; then
             git add data/calendar-data.json
-            TZ=Asia/Taipei git commit -m "chore(data): 每日 07:00 自動更新台美股總經與重大新聞 ($(date '+%Y-%m-%d %H:%M UTC+8'))"
+            TS="$(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M UTC+8')"
+            git commit -m "chore(data): 自動更新台美股總經與重大新聞 (${TS})"
             git push origin HEAD:main
           else
             echo "No changes to data/calendar-data.json"

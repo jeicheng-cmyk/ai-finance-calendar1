@@ -248,6 +248,9 @@
       .map((m) => {
         const dec = m.decimals ?? 2;
         const dirCls = directionClass(m.change_pct);
+        const qtHtml = m.quote_time
+          ? `<div class="macro-card__time">報價 ${escHtml(m.quote_time)} UTC+8</div>`
+          : "";
         return `
           <article class="macro-card">
             <div class="macro-card__top">
@@ -259,6 +262,7 @@
               <span class="macro-card__pct ${dirCls}">${formatSignedPct(m.change_pct)}</span>
               <span class="macro-card__note" title="${escHtml(m.note || "")}">${escHtml(m.note || "")}</span>
             </div>
+            ${qtHtml}
           </article>
         `;
       })
@@ -1015,6 +1019,208 @@
         renderDailyNews();
       });
     }
+
+    // Manual real-time quote refresh button
+    const refreshBtn = $("#btn-refresh-live");
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", () => {
+        refreshLiveQuotes({ silent: false });
+      });
+    }
+  }
+
+  // ========================================================================
+  // 7. Browser-Side Real-Time Cnyes Quote Engine (CORS-enabled direct fetch)
+  // ========================================================================
+  function formatTaipeiQuoteTime(tsSec) {
+    if (!Number.isFinite(tsSec) || tsSec < 1e9) return "";
+    try {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Taipei",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).formatToParts(new Date(tsSec * 1000));
+      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+      return `${map.month}/${map.day} ${map.hour}:${map.minute}`;
+    } catch {
+      return "";
+    }
+  }
+
+  function formatTaipeiNowHms() {
+    try {
+      return new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Taipei",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      }).format(new Date());
+    } catch {
+      return new Date().toTimeString().slice(0, 8);
+    }
+  }
+
+  function rebuildLiveSummaryCards() {
+    const daily = state.data && state.data.daily_brief;
+    if (!daily || !Array.isArray(daily.macro_pulse) || !Array.isArray(daily.summary_cards)) return;
+
+    const bySym = Object.fromEntries(daily.macro_pulse.map((m) => [m.symbol, m]));
+    const fmt = (m, prefix = "") =>
+      `${prefix}${formatNumber(m.price, m.decimals ?? 2)}（${formatSignedPct(m.change_pct)}）`;
+
+    const usParts = [];
+    if (bySym.DJI) usParts.push(`道瓊 ${fmt(bySym.DJI)}`);
+    if (bySym.SPX) usParts.push(`S&P 500 ${fmt(bySym.SPX)}`);
+    if (bySym.IXIC) usParts.push(`那指 ${fmt(bySym.IXIC)}`);
+    if (bySym.SOX) usParts.push(`費半 ${fmt(bySym.SOX)}`);
+
+    const fxParts = [];
+    if (bySym.USDTWD) fxParts.push(`美元／台幣 ${fmt(bySym.USDTWD)}`);
+    if (bySym.DXY) fxParts.push(`美元指數 ${fmt(bySym.DXY)}`);
+    if (bySym.TLT) fxParts.push(`20年美債 ETF（TLT）${fmt(bySym.TLT, "$")}`);
+    if (bySym.TSM) fxParts.push(`台積電 ADR ${fmt(bySym.TSM, "$")}`);
+    if (bySym.TAIEX) fxParts.push(`台股加權 ${fmt(bySym.TAIEX)}`);
+
+    daily.summary_cards.forEach((c) => {
+      if (c.code === "US · CLOSE" && usParts.length) {
+        c.body = usParts.join("、") + "。";
+      } else if (c.code === "TW · FX · BOND" && fxParts.length) {
+        c.body = fxParts.join("；") + "。";
+      }
+    });
+  }
+
+  async function refreshLiveQuotes({ silent = true } = {}) {
+    if (!state.data) return;
+    const lbl = $("#refresh-live-label");
+    const statusEl = $("#market-feed-status");
+    if (!silent && lbl) lbl.textContent = "更新報價中…";
+
+    // Collect all unique Cnyes symbols across strip, macro pulse, SPCX peers & TW chain
+    const symsSet = new Set();
+    (state.data.market_strip || []).forEach((x) => x.cnyes && symsSet.add(x.cnyes));
+    ((state.data.daily_brief && state.data.daily_brief.macro_pulse) || []).forEach((x) => x.cnyes && symsSet.add(x.cnyes));
+    ((state.data.spcx && state.data.spcx.peers) || []).forEach((x) => x.cnyes && symsSet.add(x.cnyes));
+    ((state.data.spcx && state.data.spcx.tw_supply_chain) || []).forEach((x) => x.cnyes && symsSet.add(x.cnyes));
+
+    const syms = Array.from(symsSet);
+    if (!syms.length) return;
+
+    try {
+      const url = `https://ws.api.cnyes.com/ws/api/v1/quote/quotes/${syms.join(",")}`;
+      const resp = await fetch(url, { cache: "no-store" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const json = await resp.json();
+      if (json.statusCode !== 200 || !Array.isArray(json.data)) {
+        throw new Error("Invalid Cnyes quote response");
+      }
+
+      const liveMap = {};
+      json.data.forEach((row) => {
+        if (!row || typeof row !== "object") return;
+        const sym = String(row["0"] || "").trim();
+        if (!sym) return;
+        const rawPrice = row["6"] !== null && row["6"] !== undefined ? Number(row["6"]) : NaN;
+        const rawPrev = row["21"] !== null && row["21"] !== undefined ? Number(row["21"]) : NaN;
+
+        let price, prev, change, changePct;
+        if (Number.isFinite(rawPrice) && rawPrice > 0) {
+          price = rawPrice;
+          prev = Number.isFinite(rawPrev) && rawPrev > 0 ? rawPrev : price;
+          const rawChg = row["11"] !== null && row["11"] !== undefined ? Number(row["11"]) : NaN;
+          const rawPct = row["56"] !== null && row["56"] !== undefined ? Number(row["56"]) : NaN;
+          change = Number.isFinite(rawChg) ? rawChg : price - prev;
+          changePct = Number.isFinite(rawPct) ? rawPct : prev ? (change / prev) * 100 : 0;
+        } else if (Number.isFinite(rawPrev) && rawPrev > 0) {
+          // Pre-open session reset: Cnyes sets field 6 to null; show latest official close cleanly
+          price = rawPrev;
+          prev = rawPrev;
+          change = 0;
+          changePct = 0;
+        } else {
+          return;
+        }
+
+        const rawHigh = row["12"] !== null && row["12"] !== undefined ? Number(row["12"]) : NaN;
+        const rawLow = row["13"] !== null && row["13"] !== undefined ? Number(row["13"]) : NaN;
+        const dayHigh = Number.isFinite(rawHigh) && rawHigh > 0 ? rawHigh : price;
+        const dayLow = Number.isFinite(rawLow) && rawLow > 0 ? rawLow : price;
+        const qTs = Number(row["200007"]) || 0;
+        const prec = sym.includes(":FOREX") ? 3 : 2;
+
+        liveMap[sym] = {
+          price: Number(price.toFixed(prec)),
+          prev_close: Number(prev.toFixed(prec)),
+          change: Number(change.toFixed(prec)),
+          change_pct: Number(changePct.toFixed(2)),
+          day_high: Number(dayHigh.toFixed(prec)),
+          day_low: Number(dayLow.toFixed(prec)),
+          quote_ts: qTs,
+          quote_time: formatTaipeiQuoteTime(qTs),
+        };
+      });
+
+      const applyQuote = (item) => {
+        const q = item && item.cnyes ? liveMap[item.cnyes] : null;
+        if (!q) return;
+        item.price = q.price;
+        item.prev_close = q.prev_close;
+        item.change = q.change;
+        item.change_pct = q.change_pct;
+        item.day_high = q.day_high;
+        item.day_low = q.day_low;
+        item.quote_ts = q.quote_ts;
+        item.quote_time = q.quote_time;
+      };
+
+      (state.data.market_strip || []).forEach(applyQuote);
+      ((state.data.daily_brief && state.data.daily_brief.macro_pulse) || []).forEach(applyQuote);
+      ((state.data.spcx && state.data.spcx.peers) || []).forEach(applyQuote);
+      ((state.data.spcx && state.data.spcx.tw_supply_chain) || []).forEach(applyQuote);
+
+      if (state.data.spcx && state.data.spcx.quote && liveMap["USS:SPCX:STOCK"]) {
+        const sq = liveMap["USS:SPCX:STOCK"];
+        Object.assign(state.data.spcx.quote, sq);
+        if (sq.day_high > state.data.spcx.quote.range_5d_high) {
+          state.data.spcx.quote.range_5d_high = sq.day_high;
+        }
+        if (sq.day_low < state.data.spcx.quote.range_5d_low) {
+          state.data.spcx.quote.range_5d_low = sq.day_low;
+        }
+      }
+
+      rebuildLiveSummaryCards();
+      renderMarketStrip();
+      renderDailyBrief();
+      renderSpcxModule();
+
+      const nowHms = formatTaipeiNowHms();
+      if (statusEl) statusEl.textContent = `LIVE · ${nowHms}`;
+      const meta = state.data.meta || {};
+      const updatedEl = $("#meta-updated");
+      if (updatedEl) {
+        updatedEl.textContent = `即時報價：${nowHms} UTC+8 · 新聞同步：${meta.updated_at || "--"}`;
+      }
+      if (!silent && lbl) {
+        lbl.textContent = `已更新 ${nowHms}`;
+        setTimeout(() => {
+          if (lbl) lbl.textContent = "即時刷新報價";
+        }, 2500);
+      }
+    } catch (err) {
+      console.warn("Live Cnyes quote refresh skipped:", err);
+      if (statusEl) statusEl.textContent = "SNAPSHOT";
+      if (!silent && lbl) {
+        lbl.textContent = "更新失敗，重試";
+        setTimeout(() => {
+          if (lbl) lbl.textContent = "即時刷新報價";
+        }, 2500);
+      }
+    }
   }
 
   async function init() {
@@ -1022,8 +1228,7 @@
     bindEvents();
 
     try {
-      const cacheKey = new Date().toISOString().slice(0, 16);
-      const resp = await fetch(`./data/calendar-data.json?v=${cacheKey}`);
+      const resp = await fetch(`./data/calendar-data.json?v=${Date.now()}`, { cache: "no-store" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       state.data = await resp.json();
 
@@ -1036,6 +1241,14 @@
       renderRevenueTable();
       renderConferences();
       renderNews();
+
+      // Immediately fetch real-time quotes directly from Cnyes in browser, then auto-refresh every 60s
+      refreshLiveQuotes({ silent: true });
+      setInterval(() => {
+        if (!document.hidden) {
+          refreshLiveQuotes({ silent: true });
+        }
+      }, 60000);
     } catch (err) {
       console.error("Failed to load calendar-data.json:", err);
       $("#calendar-container").innerHTML =

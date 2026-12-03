@@ -21,8 +21,8 @@
   <div class="ticker-bar" aria-label="主要市場即時行情">
     <div class="container ticker-bar__inner">
       <div class="ticker-bar__status">
-        <span class="status-indicator" aria-hidden="true"></span>
-        <span class="mono-label">MARKET FEED</span>
+        <span id="live-status-dot" class="status-indicator" aria-hidden="true"></span>
+        <span id="market-feed-status" class="mono-label">LIVE FEED</span>
       </div>
       <div id="market-strip" class="ticker-strip" role="list">
         <div class="ticker-skeleton">載入即時指數與 SPCX 行情中…</div>
@@ -44,7 +44,7 @@
         <div>
           <h1 class="brand-title">台美股 AI 財經週曆 &amp; 每日晨報</h1>
           <p class="brand-subtitle">
-            <span>TW · US DAILY MACRO, NEWS &amp; SPCX TERMINAL</span>
+            <span>TW · US REALTIME QUOTES, MACRO &amp; NEWS</span>
             <span class="dot-sep">·</span>
             <span id="meta-updated">更新時間：載入中…</span>
           </p>
@@ -52,11 +52,21 @@
       </div>
 
       <div class="header-controls">
-        <div class="auto-schedule-chip" title="由 GitHub Actions 每日台灣時間上午 07:00 (UTC 23:00) 自動更新台美股總經、重大新聞與行事曆">
-          <span class="chip-icon" aria-hidden="true">⏱</span>
-          <span>每日 07:00 自動更新</span>
+        <div class="auto-schedule-chip" title="指數與股價由瀏覽器直連即時刷新（每 60 秒自動更新）；新聞與月營收每日 06:42 / 13:47 / 21:37 自動同步">
+          <span class="chip-icon" aria-hidden="true">⚡</span>
+          <span>報價即時 · 每日定時同步新聞</span>
           <span id="meta-next-update" class="mono-dim"></span>
         </div>
+
+        <button
+          id="btn-refresh-live"
+          class="ctrl-btn"
+          type="button"
+          title="立即從鉅亨網即時報價 API 重新抓取所有台美股指數、匯率與個股最新價格"
+        >
+          <span aria-hidden="true">⟳</span>
+          <span id="refresh-live-label">即時刷新報價</span>
+        </button>
 
         <button
           id="btn-color-mode"

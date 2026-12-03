@@ -141,12 +141,29 @@ def fetch_cnyes_batch_quotes(cnyes_symbols: list[str]) -> dict[str, dict[str, An
                     continue
                 sym = str(row.get("0", "")).strip()
                 prec = 3 if ":FOREX" in sym else 2
-                price = safe_float(row.get("6"))
-                prev_close = safe_float(row.get("21"), price)
-                change = safe_float(row.get("11"), price - prev_close)
-                change_pct = safe_float(row.get("56"), (change / prev_close * 100.0) if prev_close else 0.0)
-                day_high = safe_float(row.get("12"), price)
-                day_low = safe_float(row.get("13"), price)
+                prev_close = safe_float(row.get("21"), 0.0)
+                raw_price = safe_float(row.get("6"), 0.0)
+                if raw_price > 0:
+                    price = raw_price
+                    if prev_close <= 0:
+                        prev_close = price
+                    change = safe_float(row.get("11"), price - prev_close)
+                    change_pct = safe_float(row.get("56"), (change / prev_close * 100.0) if prev_close else 0.0)
+                elif prev_close > 0:
+                    # Pre-open session reset: Cnyes sets field 6 to None; display latest official close cleanly
+                    price = prev_close
+                    change = 0.0
+                    change_pct = 0.0
+                else:
+                    continue
+                day_high = safe_float(row.get("12"), price) or price
+                day_low = safe_float(row.get("13"), price) or price
+                q_ts = int(safe_float(row.get("200007"), 0))
+                q_time = (
+                    dt.datetime.fromtimestamp(q_ts, TZ_TAIPEI).strftime("%m/%d %H:%M")
+                    if q_ts > 1_000_000_000
+                    else ""
+                )
                 out[sym] = {
                     "price": round(price, prec),
                     "prev_close": round(prev_close, prec),
@@ -156,6 +173,8 @@ def fetch_cnyes_batch_quotes(cnyes_symbols: list[str]) -> dict[str, dict[str, An
                     "day_low": round(day_low, prec),
                     "range_5d_high": round(day_high, prec),
                     "range_5d_low": round(day_low, prec),
+                    "quote_ts": q_ts,
+                    "quote_time": q_time,
                     "sparkline": [round(prev_close, prec), round(price, prec)],
                 }
             return out
@@ -169,12 +188,28 @@ def fetch_cnyes_batch_quotes(cnyes_symbols: list[str]) -> dict[str, dict[str, An
             if data.get("statusCode") == 200 and data.get("data"):
                 row = data["data"][0]
                 prec = 3 if ":FOREX" in sym else 2
-                price = safe_float(row.get("6"))
-                prev_close = safe_float(row.get("21"), price)
-                change = safe_float(row.get("11"), price - prev_close)
-                change_pct = safe_float(row.get("56"), (change / prev_close * 100.0) if prev_close else 0.0)
-                day_high = safe_float(row.get("12"), price)
-                day_low = safe_float(row.get("13"), price)
+                prev_close = safe_float(row.get("21"), 0.0)
+                raw_price = safe_float(row.get("6"), 0.0)
+                if raw_price > 0:
+                    price = raw_price
+                    if prev_close <= 0:
+                        prev_close = price
+                    change = safe_float(row.get("11"), price - prev_close)
+                    change_pct = safe_float(row.get("56"), (change / prev_close * 100.0) if prev_close else 0.0)
+                elif prev_close > 0:
+                    price = prev_close
+                    change = 0.0
+                    change_pct = 0.0
+                else:
+                    continue
+                day_high = safe_float(row.get("12"), price) or price
+                day_low = safe_float(row.get("13"), price) or price
+                q_ts = int(safe_float(row.get("200007"), 0))
+                q_time = (
+                    dt.datetime.fromtimestamp(q_ts, TZ_TAIPEI).strftime("%m/%d %H:%M")
+                    if q_ts > 1_000_000_000
+                    else ""
+                )
                 out[sym] = {
                     "price": round(price, prec),
                     "prev_close": round(prev_close, prec),
@@ -184,6 +219,8 @@ def fetch_cnyes_batch_quotes(cnyes_symbols: list[str]) -> dict[str, dict[str, An
                     "day_low": round(day_low, prec),
                     "range_5d_high": round(day_high, prec),
                     "range_5d_low": round(day_low, prec),
+                    "quote_ts": q_ts,
+                    "quote_time": q_time,
                     "sparkline": [round(prev_close, prec), round(price, prec)],
                 }
         except Exception as exc:

@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "台美股 AI 財經週曆 & 每日總經晨報",
-    "updated_at": "2026-12-03 08:11 UTC+8",
-    "updated_iso": "2026-12-03T08:11:32.363993+08:00",
+    "updated_at": "2026-12-03 08:16 UTC+8",
+    "updated_iso": "2026-12-03T08:16:05.343845+08:00",
     "next_auto_update": "2026-12-04 07:00 UTC+8",
     "schedule_cron": "0 23 * * * (每日上午 07:00 UTC+8)",
     "revenue_period": "2026年10月（民國115年10月）",
@@ -40,7 +40,7 @@
   "daily_brief": {
     "date_iso": "2026-12-03",
     "date_label": "2026-12-03（週四）每日 07:00 晨報",
-    "updated_at": "2026-12-03 08:11 UTC+8",
+    "updated_at": "2026-12-03 08:16 UTC+8",
     "headline": "每日晨報焦點：巴菲特一生9大關鍵數字！11歲首買股票只花114.75美元 打造1.22兆美元波克夏帝國",
     "today_event_count": 3,
     "macro_pulse": [
@@ -59,6 +59,8 @@
         "day_low": 50952.09,
         "range_5d_high": 51429.33,
         "range_5d_low": 50952.09,
+        "quote_ts": 1796245859,
+        "quote_time": "12/03 05:10",
         "sparkline": [
           50935.33,
           51257.32
@@ -79,6 +81,8 @@
         "day_low": 7381.75,
         "range_5d_high": 7427.36,
         "range_5d_low": 7381.75,
+        "quote_ts": 1796245464,
+        "quote_time": "12/03 05:04",
         "sparkline": [
           7404.2,
           7401.26
@@ -99,6 +103,8 @@
         "day_low": 24551.68,
         "range_5d_high": 24782.67,
         "range_5d_low": 24551.68,
+        "quote_ts": 1796245559,
+        "quote_time": "12/03 05:05",
         "sparkline": [
           24800.05,
           24689.01
@@ -119,6 +125,8 @@
         "day_low": 9498.89,
         "range_5d_high": 9786.01,
         "range_5d_low": 9498.89,
+        "quote_ts": 1796245558,
+        "quote_time": "12/03 05:05",
         "sparkline": [
           9883.18,
           9626.8
@@ -139,6 +147,8 @@
         "day_low": 40884.15,
         "range_5d_high": 42655.36,
         "range_5d_low": 40884.15,
+        "quote_ts": 1796189595,
+        "quote_time": "12/02 13:33",
         "sparkline": [
           41540.04,
           41252.01
@@ -159,6 +169,8 @@
         "day_low": 307.84,
         "range_5d_high": 329.05,
         "range_5d_low": 307.84,
+        "quote_ts": 1796189580,
+        "quote_time": "12/02 13:33",
         "sparkline": [
           317.46,
           310.92
@@ -179,6 +191,8 @@
         "day_low": 365.51,
         "range_5d_high": 375.7,
         "range_5d_low": 365.51,
+        "quote_ts": 1796245204,
+        "quote_time": "12/03 05:00",
         "sparkline": [
           378.32,
           370.61
@@ -199,6 +213,8 @@
         "day_low": 32.93,
         "range_5d_high": 33.05,
         "range_5d_low": 32.93,
+        "quote_ts": 1796198436,
+        "quote_time": "12/02 16:00",
         "sparkline": [
           32.943,
           32.991
@@ -211,17 +227,19 @@
         "group": "MACRO",
         "note": "全球流動性",
         "decimals": 2,
-        "price": 0.0,
+        "price": 104.84,
         "prev_close": 104.84,
-        "change": -104.84,
-        "change_pct": -100.0,
-        "day_high": 0.0,
-        "day_low": 0.0,
-        "range_5d_high": 0.0,
-        "range_5d_low": 0.0,
+        "change": 0.0,
+        "change_pct": 0.0,
+        "day_high": 104.84,
+        "day_low": 104.84,
+        "range_5d_high": 104.84,
+        "range_5d_low": 104.84,
+        "quote_ts": 1796251204,
+        "quote_time": "12/03 06:40",
         "sparkline": [
           104.84,
-          0.0
+          104.84
         ]
       },
       {
@@ -239,6 +257,8 @@
         "day_low": 79.65,
         "range_5d_high": 79.98,
         "range_5d_low": 79.65,
+        "quote_ts": 1796245200,
+        "quote_time": "12/03 05:00",
         "sparkline": [
           79.88,
           79.8
@@ -259,6 +279,8 @@
         "day_low": 333.13,
         "range_5d_high": 336.17,
         "range_5d_low": 333.13,
+        "quote_ts": 1796245200,
+        "quote_time": "12/03 05:00",
         "sparkline": [
           330.62,
           335.41
@@ -279,6 +301,8 @@
         "day_low": 143.6,
         "range_5d_high": 146.56,
         "range_5d_low": 143.6,
+        "quote_ts": 1796245200,
+        "quote_time": "12/03 05:00",
         "sparkline": [
           143.55,
           145.46
@@ -391,7 +415,7 @@
         "code": "TW · FX · BOND",
         "tone": "amber",
         "title": "台股・ADR・匯率債市脈動",
-        "body": "美元／台幣 32.991（+0.15%）；美元指數 0.00（-100.00%）；20年美債 ETF（TLT）$79.80（-0.10%）；台積電 ADR $370.61（-2.04%）；台股加權 41,252.01（-0.69%）。"
+        "body": "美元／台幣 32.991（+0.15%）；美元指數 104.84（+0.00%）；20年美債 ETF（TLT）$79.80（-0.10%）；台積電 ADR $370.61（-2.04%）；台股加權 41,252.01（-0.69%）。"
       },
       {
         "code": "MACRO · NEXT",
@@ -923,6 +947,20 @@
       ],
       "tw": [
         {
+          "id": "6678857",
+          "title": "鉅亨速報 - Factset 最新調查：富邦金(2881-TW)EPS預估下修至10.18元，預估目標價為155.3元",
+          "summary": "",
+          "source": "鉅亨網 · 台股要聞",
+          "bucket": "tw",
+          "market": "TW",
+          "tags": [
+            "台股要聞"
+          ],
+          "published": "12/03 08:11",
+          "ts": 1796256712,
+          "url": "https://news.cnyes.com/news/id/6678857"
+        },
+        {
           "id": "6678855",
           "title": "鉅亨速報 - Factset 最新調查：聚陽(1477-TW)目標價調升至260元，幅度約4%",
           "summary": "",
@@ -1078,20 +1116,6 @@
           "published": "12/02 20:25",
           "ts": 1796214329,
           "url": "https://news.cnyes.com/news/id/6678503"
-        },
-        {
-          "id": "6678478",
-          "title": "鉅亨速報 - Factset 最新調查：台塑化(6505-TW)目標價調降至112.5元，幅度約6.25%",
-          "summary": "",
-          "source": "鉅亨網 · 台股要聞",
-          "bucket": "tw",
-          "market": "TW",
-          "tags": [
-            "台股要聞"
-          ],
-          "published": "12/02 20:10",
-          "ts": 1796213422,
-          "url": "https://news.cnyes.com/news/id/6678478"
         }
       ],
       "all": [
@@ -1448,7 +1472,7 @@
     "ai_semis_focus": "費半最新報 9,626.80（-2.59%）、台股加權 41,252.01（-0.69%）。 關注北美雲端巨頭 AI 資本支出、光通訊／ASIC 財報財測與出口管制政策表態。",
     "tw_focus": "台股進入月營收關鍵驗證期，追蹤榜單年增領先標的：世芯-KY(3661) YoY +515.8%、台光電(2383) YoY +203.1%、聯亞(3081) YoY +183.0%；同步鎖定重點法說會對 2027 產能與毛利率指引。",
     "generated_by": "Quant-Rule AI Brief Engine",
-    "generated_at": "2026-12-03 08:11 UTC+8"
+    "generated_at": "2026-12-03 08:16 UTC+8"
   },
   "market_strip": [
     {
@@ -1466,6 +1490,8 @@
       "day_low": 40884.15,
       "range_5d_high": 42655.36,
       "range_5d_low": 40884.15,
+      "quote_ts": 1796189595,
+      "quote_time": "12/02 13:33",
       "sparkline": [
         41540.04,
         41252.01
@@ -1486,6 +1512,8 @@
       "day_low": 7381.75,
       "range_5d_high": 7427.36,
       "range_5d_low": 7381.75,
+      "quote_ts": 1796245464,
+      "quote_time": "12/03 05:04",
       "sparkline": [
         7404.2,
         7401.26
@@ -1506,6 +1534,8 @@
       "day_low": 24551.68,
       "range_5d_high": 24782.67,
       "range_5d_low": 24551.68,
+      "quote_ts": 1796245559,
+      "quote_time": "12/03 05:05",
       "sparkline": [
         24800.05,
         24689.01
@@ -1526,6 +1556,8 @@
       "day_low": 9498.89,
       "range_5d_high": 9786.01,
       "range_5d_low": 9498.89,
+      "quote_ts": 1796245558,
+      "quote_time": "12/03 05:05",
       "sparkline": [
         9883.18,
         9626.8
@@ -1547,6 +1579,8 @@
       "day_low": 135.25,
       "range_5d_high": 140.41,
       "range_5d_low": 112.93,
+      "quote_ts": 1796245200,
+      "quote_time": "12/03 05:00",
       "sparkline": [
         133.35,
         125.81,
@@ -1572,6 +1606,8 @@
       "day_low": 149.22,
       "range_5d_high": 153.43,
       "range_5d_low": 149.22,
+      "quote_ts": 1796245200,
+      "quote_time": "12/03 05:00",
       "sparkline": [
         156.67,
         151.72
@@ -1592,6 +1628,8 @@
       "day_low": 334.93,
       "range_5d_high": 343.88,
       "range_5d_low": 334.93,
+      "quote_ts": 1796245201,
+      "quote_time": "12/03 05:00",
       "sparkline": [
         341.86,
         340.36
@@ -1612,6 +1650,8 @@
       "day_low": 2280.0,
       "range_5d_high": 2350.0,
       "range_5d_low": 2280.0,
+      "quote_ts": 1796189400,
+      "quote_time": "12/02 13:30",
       "sparkline": [
         2280.0,
         2310.0
@@ -1628,6 +1668,8 @@
       "day_low": 135.25,
       "range_5d_high": 140.41,
       "range_5d_low": 112.93,
+      "quote_ts": 1796245200,
+      "quote_time": "12/03 05:00",
       "sparkline": [
         133.35,
         125.81,
@@ -1653,6 +1695,8 @@
         "day_low": 135.25,
         "range_5d_high": 140.41,
         "range_5d_low": 112.93,
+        "quote_ts": 1796245200,
+        "quote_time": "12/03 05:00",
         "sparkline": [
           133.35,
           125.81,
@@ -1677,6 +1721,8 @@
         "day_low": 415.43,
         "range_5d_high": 427.86,
         "range_5d_low": 415.43,
+        "quote_ts": 1796245200,
+        "quote_time": "12/03 05:00",
         "sparkline": [
           424.46,
           424.59
@@ -1696,6 +1742,8 @@
         "day_low": 56.85,
         "range_5d_high": 59.65,
         "range_5d_low": 56.85,
+        "quote_ts": 1796245200,
+        "quote_time": "12/03 05:00",
         "sparkline": [
           58.19,
           58.56
@@ -1715,6 +1763,8 @@
         "day_low": 28.49,
         "range_5d_high": 30.49,
         "range_5d_low": 28.49,
+        "quote_ts": 1796245201,
+        "quote_time": "12/03 05:00",
         "sparkline": [
           29.55,
           30.13

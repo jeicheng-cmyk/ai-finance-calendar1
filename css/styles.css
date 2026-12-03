@@ -1929,6 +1929,14 @@ body {
   text-overflow: ellipsis;
 }
 
+.macro-card__time {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
 .upcoming-macro-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

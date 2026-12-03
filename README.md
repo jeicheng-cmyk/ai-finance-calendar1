@@ -23,9 +23,10 @@
 - **台股月營收即時榜 & 重點法說會**：
   - 直接串接 **TWSE OpenAPI (`t187ap05_L` / `t187ap04_L`)** 與 **TPEx OpenAPI (`mopsfin_t187ap05_O` / `mopsfin_t187ap04_O`)**，涵蓋 AI 晶片代工、AI 伺服器散熱、SPCX 低軌衛星與 CPO 高速 PCB 族群，支援依 YoY%／MoM%／營收規模排序。
   - 自動彙整近期重點台股法說會與公開資訊觀測站最新重訊公告。
-- **每日上午 07:00 自動更新**：
-  - 透過 [`.github/workflows/weekly-update.yml`](.github/workflows/weekly-update.yml) 排程 `cron: "0 23 * * *"`（UTC 每日 23:00 ＝ 台灣時間每日上午 07:00）執行 [`scripts/update_calendar.py`](scripts/update_calendar.py)，自動更新 [`data/calendar-data.json`](data/calendar-data.json) 並重新發布至 GitHub Pages。
-  - 亦可於 GitHub Actions 頁面點擊 **Run workflow** 隨時手動即時更新。
+- **瀏覽器即時報價 + 每日 3 次自動同步新聞**：
+  - 開啟網頁時由瀏覽器直接向鉅亨網即時報價 API 拉取最新台美股指數、匯率、債市與個股價格（並每 60 秒自動刷新，另附「即時刷新報價」手動按鈕），每張指標卡同步顯示最新報價時間。
+  - 透過 [`.github/workflows/weekly-update.yml`](.github/workflows/weekly-update.yml) 採避開整點佇列延遲的排程，於台灣時間每日 **06:42（確保 07:00 前完成晨報）**、平日 **13:47（台股收盤後）**、**21:37（美股盤前與總經公佈後）** 自動執行 [`scripts/update_calendar.py`](scripts/update_calendar.py) 更新新聞與官方月營收並部署至 GitHub Pages。
+  - 亦可於 GitHub Actions 頁面點擊 **Run workflow** 隨時手動立即同步。
 
 ## 選用：開啟 Gemini AI 盤勢策略總結
 
