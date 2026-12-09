@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "台美股 AI 財經週曆 & 每日總經晨報",
-    "updated_at": "2026-12-09 15:19 UTC+8",
-    "updated_iso": "2026-12-09T15:19:03.617882+08:00",
+    "updated_at": "2026-12-09 23:17 UTC+8",
+    "updated_iso": "2026-12-09T23:17:21.951623+08:00",
     "next_auto_update": "2026-12-10 07:00 UTC+8",
     "schedule_cron": "0 23 * * * (每日上午 07:00 UTC+8)",
     "revenue_period": "2026年10月（民國115年10月）",
@@ -40,7 +40,7 @@
   "daily_brief": {
     "date_iso": "2026-12-09",
     "date_label": "2026-12-09（週三）每日 07:00 晨報",
-    "updated_at": "2026-12-09 15:19 UTC+8",
+    "updated_at": "2026-12-09 23:17 UTC+8",
     "headline": "2026-12-09（週三）台美股總體經濟與重大新聞晨報",
     "today_event_count": 2,
     "macro_pulse": [
@@ -51,19 +51,19 @@
         "group": "US",
         "note": "美股藍籌",
         "decimals": 2,
-        "price": 50738.8,
-        "prev_close": 50420.61,
-        "change": 318.19,
-        "change_pct": 0.63,
-        "day_high": 50771.34,
-        "day_low": 50262.12,
-        "range_5d_high": 50771.34,
-        "range_5d_low": 50262.12,
-        "quote_ts": 1796764260,
-        "quote_time": "12/09 05:11",
+        "price": 50856.68,
+        "prev_close": 50738.8,
+        "change": 117.88,
+        "change_pct": 0.23,
+        "day_high": 50979.72,
+        "day_low": 50575.17,
+        "range_5d_high": 50979.72,
+        "range_5d_low": 50575.17,
+        "quote_ts": 1796828838,
+        "quote_time": "12/09 23:07",
         "sparkline": [
-          50420.61,
-          50738.8
+          50738.8,
+          50856.68
         ]
       },
       {
@@ -73,19 +73,19 @@
         "group": "US",
         "note": "美股大盤",
         "decimals": 2,
-        "price": 7257.08,
-        "prev_close": 7222.54,
-        "change": 34.54,
-        "change_pct": 0.48,
-        "day_high": 7270.1,
-        "day_low": 7204.89,
-        "range_5d_high": 7270.1,
-        "range_5d_low": 7204.89,
-        "quote_ts": 1796763894,
-        "quote_time": "12/09 05:04",
+        "price": 7278.68,
+        "prev_close": 7257.08,
+        "change": 21.6,
+        "change_pct": 0.3,
+        "day_high": 7285.56,
+        "day_low": 7230.92,
+        "range_5d_high": 7285.56,
+        "range_5d_low": 7230.92,
+        "quote_ts": 1796828837,
+        "quote_time": "12/09 23:07",
         "sparkline": [
-          7222.54,
-          7257.08
+          7257.08,
+          7278.68
         ]
       },
       {
@@ -95,19 +95,19 @@
         "group": "US",
         "note": "科技權值",
         "decimals": 2,
-        "price": 24026.1,
-        "prev_close": 23826.04,
-        "change": 200.07,
-        "change_pct": 0.84,
-        "day_high": 24086.85,
-        "day_low": 23804.6,
-        "range_5d_high": 24086.85,
-        "range_5d_low": 23804.6,
-        "quote_ts": 1796763963,
-        "quote_time": "12/09 05:06",
+        "price": 24108.57,
+        "prev_close": 24026.1,
+        "change": 82.46,
+        "change_pct": 0.34,
+        "day_high": 24123.12,
+        "day_low": 23913.51,
+        "range_5d_high": 24123.12,
+        "range_5d_low": 23913.51,
+        "quote_ts": 1796828539,
+        "quote_time": "12/09 23:02",
         "sparkline": [
-          23826.04,
-          24026.1
+          24026.1,
+          24108.57
         ]
       },
       {
@@ -117,19 +117,19 @@
         "group": "US",
         "note": "AI／晶片指標",
         "decimals": 2,
-        "price": 8933.82,
-        "prev_close": 8991.85,
-        "change": -58.02,
-        "change_pct": -0.65,
-        "day_high": 9121.32,
-        "day_low": 8851.35,
-        "range_5d_high": 9121.32,
-        "range_5d_low": 8851.35,
-        "quote_ts": 1796763963,
-        "quote_time": "12/09 05:06",
+        "price": 9107.14,
+        "prev_close": 8933.82,
+        "change": 173.32,
+        "change_pct": 1.94,
+        "day_high": 9138.29,
+        "day_low": 8893.71,
+        "range_5d_high": 9138.29,
+        "range_5d_low": 8893.71,
+        "quote_ts": 1796828539,
+        "quote_time": "12/09 23:02",
         "sparkline": [
-          8991.85,
-          8933.82
+          8933.82,
+          9107.14
         ]
       },
       {
@@ -183,19 +183,19 @@
         "group": "TW",
         "note": "台股開盤風向",
         "decimals": 2,
-        "price": 337.64,
-        "prev_close": 340.8,
-        "change": -3.16,
-        "change_pct": -0.93,
-        "day_high": 347.65,
-        "day_low": 337.42,
-        "range_5d_high": 347.65,
-        "range_5d_low": 337.42,
-        "quote_ts": 1796763604,
-        "quote_time": "12/09 05:00",
+        "price": 339.14,
+        "prev_close": 337.64,
+        "change": 1.5,
+        "change_pct": 0.44,
+        "day_high": 342.3,
+        "day_low": 337.5,
+        "range_5d_high": 342.3,
+        "range_5d_low": 337.5,
+        "quote_ts": 1796828537,
+        "quote_time": "12/09 23:02",
         "sparkline": [
-          340.8,
-          337.64
+          337.64,
+          339.14
         ]
       },
       {
@@ -205,19 +205,19 @@
         "group": "MACRO",
         "note": "外資資金動向",
         "decimals": 3,
-        "price": 33.038,
+        "price": 33.016,
         "prev_close": 32.979,
-        "change": 0.059,
-        "change_pct": 0.18,
-        "day_high": 33.052,
+        "change": 0.037,
+        "change_pct": 0.11,
+        "day_high": 33.056,
         "day_low": 32.977,
-        "range_5d_high": 33.052,
+        "range_5d_high": 33.056,
         "range_5d_low": 32.977,
-        "quote_ts": 1796800676,
-        "quote_time": "12/09 15:17",
+        "quote_ts": 1796803244,
+        "quote_time": "12/09 16:00",
         "sparkline": [
           32.979,
-          33.038
+          33.016
         ]
       },
       {
@@ -227,19 +227,19 @@
         "group": "MACRO",
         "note": "全球流動性",
         "decimals": 2,
-        "price": 104.85,
+        "price": 104.63,
         "prev_close": 104.74,
-        "change": 0.1,
-        "change_pct": 0.1,
+        "change": -0.11,
+        "change_pct": -0.11,
         "day_high": 104.87,
-        "day_low": 104.68,
+        "day_low": 104.57,
         "range_5d_high": 104.87,
-        "range_5d_low": 104.68,
-        "quote_ts": 1796800142,
-        "quote_time": "12/09 15:09",
+        "range_5d_low": 104.57,
+        "quote_ts": 1796828839,
+        "quote_time": "12/09 23:07",
         "sparkline": [
           104.74,
-          104.85
+          104.63
         ]
       },
       {
@@ -249,19 +249,19 @@
         "group": "MACRO",
         "note": "長債價格（反比殖利率）",
         "decimals": 2,
-        "price": 80.38,
-        "prev_close": 80.63,
-        "change": -0.25,
-        "change_pct": -0.31,
-        "day_high": 81.08,
-        "day_low": 80.36,
-        "range_5d_high": 81.08,
-        "range_5d_low": 80.36,
-        "quote_ts": 1796763600,
-        "quote_time": "12/09 05:00",
+        "price": 80.85,
+        "prev_close": 80.38,
+        "change": 0.47,
+        "change_pct": 0.59,
+        "day_high": 80.9,
+        "day_low": 80.64,
+        "range_5d_high": 80.9,
+        "range_5d_low": 80.64,
+        "quote_ts": 1796828529,
+        "quote_time": "12/09 23:02",
         "sparkline": [
-          80.63,
-          80.38
+          80.38,
+          80.85
         ]
       },
       {
@@ -271,19 +271,19 @@
         "group": "MACRO",
         "note": "避險與通膨預期",
         "decimals": 2,
-        "price": 344.61,
-        "prev_close": 346.38,
-        "change": -1.77,
-        "change_pct": -0.51,
-        "day_high": 348.19,
-        "day_low": 344.36,
-        "range_5d_high": 348.19,
-        "range_5d_low": 344.36,
-        "quote_ts": 1796763600,
-        "quote_time": "12/09 05:00",
+        "price": 347.39,
+        "prev_close": 344.61,
+        "change": 2.78,
+        "change_pct": 0.81,
+        "day_high": 347.8,
+        "day_low": 346.44,
+        "range_5d_high": 347.8,
+        "range_5d_low": 346.44,
+        "quote_ts": 1796828538,
+        "quote_time": "12/09 23:02",
         "sparkline": [
-          346.38,
-          344.61
+          344.61,
+          347.39
         ]
       },
       {
@@ -293,19 +293,19 @@
         "group": "MACRO",
         "note": "能源通膨指標",
         "decimals": 2,
-        "price": 137.17,
-        "prev_close": 135.47,
-        "change": 1.7,
-        "change_pct": 1.25,
-        "day_high": 137.42,
-        "day_low": 135.59,
-        "range_5d_high": 137.42,
-        "range_5d_low": 135.59,
-        "quote_ts": 1796763600,
-        "quote_time": "12/09 05:00",
+        "price": 138.52,
+        "prev_close": 137.17,
+        "change": 1.35,
+        "change_pct": 0.98,
+        "day_high": 138.96,
+        "day_low": 137.96,
+        "range_5d_high": 138.96,
+        "range_5d_low": 137.96,
+        "quote_ts": 1796828527,
+        "quote_time": "12/09 23:02",
         "sparkline": [
-          135.47,
-          137.17
+          137.17,
+          138.52
         ]
       }
     ],
@@ -407,13 +407,13 @@
         "code": "US · CLOSE",
         "tone": "cyan",
         "title": "美股隔夜收盤總覽",
-        "body": "道瓊 50,738.80（+0.63%）、S&P 500 7,257.08（+0.48%）、那指 24,026.10（+0.84%）、費半 8,933.82（-0.65%）。"
+        "body": "道瓊 50,856.68（+0.23%）、S&P 500 7,278.68（+0.30%）、那指 24,108.57（+0.34%）、費半 9,107.14（+1.94%）。"
       },
       {
         "code": "TW · FX · BOND",
         "tone": "amber",
         "title": "台股・ADR・匯率債市脈動",
-        "body": "美元／台幣 33.038（+0.18%）；美元指數 104.85（+0.10%）；20年美債 ETF（TLT）$80.38（-0.31%）；台積電 ADR $337.64（-0.93%）；台股加權 38,633.29（-0.88%）。"
+        "body": "美元／台幣 33.016（+0.11%）；美元指數 104.63（-0.11%）；20年美債 ETF（TLT）$80.85（+0.59%）；台積電 ADR $339.14（+0.44%）；台股加權 38,633.29（-0.88%）。"
       },
       {
         "code": "MACRO · NEXT",
@@ -435,11 +435,11 @@
     "risk_level": "高波動警戒",
     "high_impact_count": 4,
     "week_event_count": 7,
-    "spcx_focus": "SpaceX（SPCX）最新報價 $135.12（+5.40%），五日區間 $126.88–$140.76。焦點鎖定 TSLA 合併傳聞窗口與台股低軌衛星鏈（華通 2313、昇達科 3491、台光電 2383）營運兌現。",
-    "ai_semis_focus": "費半最新報 8,933.82（-0.65%）、台股加權 38,633.29（-0.88%）。 關注北美雲端巨頭 AI 資本支出、光通訊／ASIC 財報財測與出口管制政策表態。",
+    "spcx_focus": "SpaceX（SPCX）最新報價 $135.62（+0.37%），五日區間 $126.88–$140.76。焦點鎖定 TSLA 合併傳聞窗口與台股低軌衛星鏈（華通 2313、昇達科 3491、台光電 2383）營運兌現。",
+    "ai_semis_focus": "費半最新報 9,107.14（+1.94%）、台股加權 38,633.29（-0.88%）。 關注北美雲端巨頭 AI 資本支出、光通訊／ASIC 財報財測與出口管制政策表態。",
     "tw_focus": "台股進入月營收關鍵驗證期，追蹤榜單年增領先標的：世芯-KY(3661) YoY +515.8%、台光電(2383) YoY +203.1%、聯亞(3081) YoY +183.0%；同步鎖定重點法說會對 2027 產能與毛利率指引。",
     "generated_by": "Quant-Rule AI Brief Engine",
-    "generated_at": "2026-12-09 15:19 UTC+8"
+    "generated_at": "2026-12-09 23:17 UTC+8"
   },
   "market_strip": [
     {
@@ -471,19 +471,19 @@
       "short": "SPX",
       "market": "US",
       "decimals": 2,
-      "price": 7257.08,
-      "prev_close": 7222.54,
-      "change": 34.54,
-      "change_pct": 0.48,
-      "day_high": 7270.1,
-      "day_low": 7204.89,
-      "range_5d_high": 7270.1,
-      "range_5d_low": 7204.89,
-      "quote_ts": 1796763894,
-      "quote_time": "12/09 05:04",
+      "price": 7278.68,
+      "prev_close": 7257.08,
+      "change": 21.6,
+      "change_pct": 0.3,
+      "day_high": 7285.56,
+      "day_low": 7230.92,
+      "range_5d_high": 7285.56,
+      "range_5d_low": 7230.92,
+      "quote_ts": 1796828837,
+      "quote_time": "12/09 23:07",
       "sparkline": [
-        7222.54,
-        7257.08
+        7257.08,
+        7278.68
       ]
     },
     {
@@ -493,19 +493,19 @@
       "short": "IXIC",
       "market": "US",
       "decimals": 2,
-      "price": 24026.1,
-      "prev_close": 23826.04,
-      "change": 200.07,
-      "change_pct": 0.84,
-      "day_high": 24086.85,
-      "day_low": 23804.6,
-      "range_5d_high": 24086.85,
-      "range_5d_low": 23804.6,
-      "quote_ts": 1796763963,
-      "quote_time": "12/09 05:06",
+      "price": 24108.57,
+      "prev_close": 24026.1,
+      "change": 82.46,
+      "change_pct": 0.34,
+      "day_high": 24123.12,
+      "day_low": 23913.51,
+      "range_5d_high": 24123.12,
+      "range_5d_low": 23913.51,
+      "quote_ts": 1796828539,
+      "quote_time": "12/09 23:02",
       "sparkline": [
-        23826.04,
-        24026.1
+        24026.1,
+        24108.57
       ]
     },
     {
@@ -515,19 +515,19 @@
       "short": "SOX",
       "market": "US",
       "decimals": 2,
-      "price": 8933.82,
-      "prev_close": 8991.85,
-      "change": -58.02,
-      "change_pct": -0.65,
-      "day_high": 9121.32,
-      "day_low": 8851.35,
-      "range_5d_high": 9121.32,
-      "range_5d_low": 8851.35,
-      "quote_ts": 1796763963,
-      "quote_time": "12/09 05:06",
+      "price": 9107.14,
+      "prev_close": 8933.82,
+      "change": 173.32,
+      "change_pct": 1.94,
+      "day_high": 9138.29,
+      "day_low": 8893.71,
+      "range_5d_high": 9138.29,
+      "range_5d_low": 8893.71,
+      "quote_ts": 1796828539,
+      "quote_time": "12/09 23:02",
       "sparkline": [
-        8991.85,
-        8933.82
+        8933.82,
+        9107.14
       ]
     },
     {
@@ -538,24 +538,24 @@
       "market": "SPCX",
       "decimals": 2,
       "highlight": true,
-      "price": 135.12,
-      "prev_close": 128.2,
-      "change": 6.92,
-      "change_pct": 5.4,
-      "day_high": 135.65,
-      "day_low": 127.98,
+      "price": 135.62,
+      "prev_close": 135.12,
+      "change": 0.5,
+      "change_pct": 0.37,
+      "day_high": 135.72,
+      "day_low": 130.78,
       "range_5d_high": 140.76,
       "range_5d_low": 126.88,
-      "quote_ts": 1796763600,
-      "quote_time": "12/09 05:00",
+      "quote_ts": 1796828537,
+      "quote_time": "12/09 23:02",
       "sparkline": [
-        137.92,
         137.5,
         139.87,
         138.74,
         132.01,
         128.2,
-        135.12
+        135.12,
+        135.62
       ]
     },
     {
@@ -565,19 +565,19 @@
       "short": "NVDA",
       "market": "US",
       "decimals": 2,
-      "price": 129.86,
-      "prev_close": 130.87,
-      "change": -1.01,
-      "change_pct": -0.77,
-      "day_high": 132.93,
-      "day_low": 128.75,
-      "range_5d_high": 132.93,
-      "range_5d_low": 128.75,
-      "quote_ts": 1796763600,
-      "quote_time": "12/09 05:00",
+      "price": 131.91,
+      "prev_close": 129.86,
+      "change": 2.05,
+      "change_pct": 1.58,
+      "day_high": 134.39,
+      "day_low": 129.71,
+      "range_5d_high": 134.39,
+      "range_5d_low": 129.71,
+      "quote_ts": 1796828538,
+      "quote_time": "12/09 23:02",
       "sparkline": [
-        130.87,
-        129.86
+        129.86,
+        131.91
       ]
     },
     {
@@ -587,19 +587,19 @@
       "short": "AVGO",
       "market": "US",
       "decimals": 2,
-      "price": 312.04,
-      "prev_close": 310.22,
-      "change": 1.82,
-      "change_pct": 0.59,
-      "day_high": 315.1,
-      "day_low": 305.55,
-      "range_5d_high": 315.1,
-      "range_5d_low": 305.55,
-      "quote_ts": 1796763601,
-      "quote_time": "12/09 05:00",
+      "price": 315.23,
+      "prev_close": 312.04,
+      "change": 3.19,
+      "change_pct": 1.02,
+      "day_high": 318.05,
+      "day_low": 311.0,
+      "range_5d_high": 318.05,
+      "range_5d_low": 311.0,
+      "quote_ts": 1796828537,
+      "quote_time": "12/09 23:02",
       "sparkline": [
-        310.22,
-        312.04
+        312.04,
+        315.23
       ]
     },
     {
@@ -627,24 +627,24 @@
   ],
   "spcx": {
     "quote": {
-      "price": 135.12,
-      "prev_close": 128.2,
-      "change": 6.92,
-      "change_pct": 5.4,
-      "day_high": 135.65,
-      "day_low": 127.98,
+      "price": 135.62,
+      "prev_close": 135.12,
+      "change": 0.5,
+      "change_pct": 0.37,
+      "day_high": 135.72,
+      "day_low": 130.78,
       "range_5d_high": 140.76,
       "range_5d_low": 126.88,
-      "quote_ts": 1796763600,
-      "quote_time": "12/09 05:00",
+      "quote_ts": 1796828537,
+      "quote_time": "12/09 23:02",
       "sparkline": [
-        137.92,
         137.5,
         139.87,
         138.74,
         132.01,
         128.2,
-        135.12
+        135.12,
+        135.62
       ]
     },
     "peers": [
@@ -654,24 +654,24 @@
         "name": "SpaceX",
         "role": "商業航太與星鏈龍頭",
         "market": "US",
-        "price": 135.12,
-        "prev_close": 128.2,
-        "change": 6.92,
-        "change_pct": 5.4,
-        "day_high": 135.65,
-        "day_low": 127.98,
+        "price": 135.62,
+        "prev_close": 135.12,
+        "change": 0.5,
+        "change_pct": 0.37,
+        "day_high": 135.72,
+        "day_low": 130.78,
         "range_5d_high": 140.76,
         "range_5d_low": 126.88,
-        "quote_ts": 1796763600,
-        "quote_time": "12/09 05:00",
+        "quote_ts": 1796828537,
+        "quote_time": "12/09 23:02",
         "sparkline": [
-          137.92,
           137.5,
           139.87,
           138.74,
           132.01,
           128.2,
-          135.12
+          135.12,
+          135.62
         ]
       },
       {
@@ -680,19 +680,19 @@
         "name": "Tesla",
         "role": "馬斯克生態系 / 合併傳聞焦點",
         "market": "US",
-        "price": 364.7,
-        "prev_close": 368.12,
-        "change": -3.42,
-        "change_pct": -0.93,
-        "day_high": 366.54,
-        "day_low": 351.93,
-        "range_5d_high": 366.54,
-        "range_5d_low": 351.93,
-        "quote_ts": 1796763600,
-        "quote_time": "12/09 05:00",
+        "price": 357.6,
+        "prev_close": 364.7,
+        "change": -7.1,
+        "change_pct": -1.95,
+        "day_high": 361.2,
+        "day_low": 356.9,
+        "range_5d_high": 361.2,
+        "range_5d_low": 356.9,
+        "quote_ts": 1796828540,
+        "quote_time": "12/09 23:02",
         "sparkline": [
-          368.12,
-          364.7
+          364.7,
+          357.6
         ]
       },
       {
@@ -701,19 +701,19 @@
         "name": "Rocket Lab",
         "role": "中小型火箭與航太系統",
         "market": "US",
-        "price": 57.14,
-        "prev_close": 54.49,
-        "change": 2.65,
-        "change_pct": 4.86,
-        "day_high": 57.45,
-        "day_low": 53.65,
-        "range_5d_high": 57.45,
-        "range_5d_low": 53.65,
-        "quote_ts": 1796763600,
-        "quote_time": "12/09 05:00",
+        "price": 58.06,
+        "prev_close": 57.14,
+        "change": 0.93,
+        "change_pct": 1.62,
+        "day_high": 59.55,
+        "day_low": 57.06,
+        "range_5d_high": 59.55,
+        "range_5d_low": 57.06,
+        "quote_ts": 1796828537,
+        "quote_time": "12/09 23:02",
         "sparkline": [
-          54.49,
-          57.14
+          57.14,
+          58.06
         ]
       },
       {
@@ -722,19 +722,19 @@
         "name": "AST SpaceMobile",
         "role": "衛星直連手機通訊",
         "market": "US",
-        "price": 27.18,
-        "prev_close": 26.89,
-        "change": 0.29,
-        "change_pct": 1.08,
-        "day_high": 27.25,
-        "day_low": 25.81,
-        "range_5d_high": 27.25,
-        "range_5d_low": 25.81,
-        "quote_ts": 1796763601,
-        "quote_time": "12/09 05:00",
+        "price": 27.15,
+        "prev_close": 27.18,
+        "change": -0.03,
+        "change_pct": -0.11,
+        "day_high": 28.11,
+        "day_low": 26.85,
+        "range_5d_high": 28.11,
+        "range_5d_low": 26.85,
+        "quote_ts": 1796828524,
+        "quote_time": "12/09 23:02",
         "sparkline": [
-          26.89,
-          27.18
+          27.18,
+          27.15
         ]
       }
     ],
