@@ -15,6 +15,91 @@
 
   const WEEKDAY_ZH = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
 
+  const WATCHLIST_STORAGE_KEY = "afc_watchlist_v1";
+  const DEFAULT_WATCHLIST_CODES = ["2330", "0050", "NVDA", "TSLA"];
+  const DAILY_NEWS_COLLAPSED_LIMIT = 8;
+  const WATCHLIST_FALLBACK_NAMES = {
+    "2330": "台積電",
+    "0050": "元大台灣50",
+    "2317": "鴻海",
+    "2454": "聯發科",
+    "2382": "廣達",
+    "2313": "華通",
+    "3491": "昇達科",
+    "00878": "國泰永續高股息",
+    NVDA: "輝達",
+    AAPL: "蘋果",
+    TSLA: "特斯拉",
+    MSFT: "微軟",
+    QQQ: "那指 100 ETF",
+    SPY: "標普 500 ETF",
+    SPCX: "SpaceX",
+    TSM: "台積電 ADR",
+  };
+
+  function normalizeWatchEntry(raw) {
+    const cleaned = String(raw || "")
+      .trim()
+      .toUpperCase()
+      .replace(/^\$/, "")
+      .replace(/\.(TW|TWO)$/, "");
+    if (!cleaned) return null;
+
+    if (/^\d{4,6}[A-Z]?$/.test(cleaned)) {
+      return {
+        code: cleaned,
+        market: "TW",
+        cnyes: `TWS:${cleaned}:STOCK`,
+        name: WATCHLIST_FALLBACK_NAMES[cleaned] || "",
+      };
+    }
+    if (/^[A-Z]{1,5}(\.[A-Z])?$/.test(cleaned)) {
+      return {
+        code: cleaned,
+        market: "US",
+        cnyes: `USS:${cleaned}:STOCK`,
+        name: WATCHLIST_FALLBACK_NAMES[cleaned] || "",
+      };
+    }
+    return null;
+  }
+
+  function loadWatchlist() {
+    try {
+      const saved = localStorage.getItem(WATCHLIST_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          const valid = [];
+          const seen = new Set();
+          parsed.forEach((item) => {
+            const code = typeof item === "string" ? item : item && item.code;
+            const norm = normalizeWatchEntry(code);
+            if (norm && !seen.has(norm.code)) {
+              if (item && typeof item === "object" && item.name) {
+                norm.name = String(item.name);
+              }
+              seen.add(norm.code);
+              valid.push(norm);
+            }
+          });
+          return valid;
+        }
+      }
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+    return DEFAULT_WATCHLIST_CODES.map(normalizeWatchEntry).filter(Boolean);
+  }
+
+  function saveWatchlist(list) {
+    try {
+      localStorage.setItem(WATCHLIST_STORAGE_KEY, JSON.stringify(list));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
   const state = {
     data: null,
     activeWeekId: "w0", // w0 | w1 | w2 | ALL
@@ -26,6 +111,10 @@
     dailyMacroGroup: "ALL", // ALL | US | TW | MACRO
     dailyNewsTab: "all", // all | headline | macro | us | tw
     dailyNewsQuery: "",
+    dailyNewsExpanded: false,
+    watchlist: loadWatchlist(),
+    watchQuotes: {},
+    watchFetchedOnce: false,
     revSector: "ALL",
     revSort: "yoy_desc",
     selectedEvent: null,
@@ -269,6 +358,93 @@
       .join("");
   }
 
+  function formatSignedBn(val) {
+    if (val === null || val === undefined || Number.isNaN(Number(val))) return "--";
+    const num = Number(val);
+    const sign = num > 0 ? "+" : "";
+    return `${sign}${num.toFixed(2)}`;
+  }
+
+  function renderTwInstitutional() {
+    const grid = $("#tw-institutional-grid");
+    const dateLbl = $("#inst-date-label");
+    if (!grid) return;
+
+    const inst =
+      (state.data && state.data.tw_institutional) ||
+      (state.data && state.data.daily_brief && state.data.daily_brief.tw_institutional) ||
+      null;
+
+    if (!inst || (inst.total_bn === undefined && inst.foreign_bn === undefined)) {
+      if (dateLbl) dateLbl.textContent = "TWSE 臺灣證交所每日統計";
+      grid.innerHTML = '<div class="empty-state">三大法人籌碼資料更新中，將於收盤後自動同步。</div>';
+      return;
+    }
+
+    if (dateLbl) {
+      dateLbl.textContent = inst.date
+        ? `統計日期：${inst.date} · ${inst.source || "TWSE 臺灣證券交易所"}`
+        : inst.source || "TWSE 臺灣證券交易所";
+    }
+
+    const cards = [
+      {
+        label: "外資及陸資",
+        tag: "FOREIGN",
+        val: `${formatSignedBn(inst.foreign_bn)} 億`,
+        cls: directionClass(inst.foreign_bn),
+        sub: "含外資自營商淨買賣超",
+      },
+      {
+        label: "投信",
+        tag: "TRUST",
+        val: `${formatSignedBn(inst.trust_bn)} 億`,
+        cls: directionClass(inst.trust_bn),
+        sub: "國內基金與 ETF 籌碼",
+      },
+      {
+        label: "自營商合計",
+        tag: "DEALER",
+        val: `${formatSignedBn(inst.dealer_bn)} 億`,
+        cls: directionClass(inst.dealer_bn),
+        sub: `自行 ${formatSignedBn(inst.dealer_prop_bn)} / 避險 ${formatSignedBn(inst.dealer_hedge_bn)} 億`,
+      },
+      {
+        label: "三大法人合計",
+        tag: "TOTAL",
+        val: `${formatSignedBn(inst.total_bn)} 億`,
+        cls: directionClass(inst.total_bn),
+        sub: "集中市場法人淨流向",
+        isTotal: true,
+      },
+      {
+        label: "集中市場成交值",
+        tag: "TURNOVER",
+        val:
+          inst.turnover_bn !== undefined && inst.turnover_bn !== null
+            ? `${formatNumber(inst.turnover_bn, 1)} 億`
+            : "--",
+        cls: "",
+        sub: inst.turnover_date ? `TWSE 大盤成交 (${inst.turnover_date})` : "TWSE 大盤成交金額",
+      },
+    ];
+
+    grid.innerHTML = cards
+      .map(
+        (c) => `
+          <article class="inst-card ${c.isTotal ? "inst-card--total" : ""}">
+            <div class="inst-card__head">
+              <span class="inst-card__label">${escHtml(c.label)}</span>
+              <span class="inst-card__tag">${escHtml(c.tag)}</span>
+            </div>
+            <div class="inst-card__val ${c.cls}">${escHtml(c.val)}</div>
+            <div class="inst-card__sub" title="${escHtml(c.sub)}">${escHtml(c.sub)}</div>
+          </article>
+        `
+      )
+      .join("");
+  }
+
   function renderDailyNews() {
     const daily = state.data.daily_brief || {};
     const sections = daily.news_sections || {};
@@ -283,13 +459,21 @@
       : list;
 
     const grid = $("#daily-news-grid");
+    const expandWrap = $("#daily-news-expand-wrap");
+    const expandBtn = $("#btn-daily-news-expand");
     if (!grid) return;
+
     if (!filtered.length) {
       grid.innerHTML = '<div class="empty-state">查無符合條件的每日重大新聞，請嘗試切換分類或清除關鍵字。</div>';
+      if (expandWrap) expandWrap.classList.add("hidden");
       return;
     }
 
-    grid.innerHTML = filtered
+    const canCollapse = !q && filtered.length > DAILY_NEWS_COLLAPSED_LIMIT;
+    const visibleItems =
+      canCollapse && !state.dailyNewsExpanded ? filtered.slice(0, DAILY_NEWS_COLLAPSED_LIMIT) : filtered;
+
+    grid.innerHTML = visibleItems
       .map(
         (n) => `
           <a class="daily-news-card" href="${escHtml(n.url)}" target="_blank" rel="noopener noreferrer">
@@ -309,6 +493,17 @@
         `
       )
       .join("");
+
+    if (expandWrap && expandBtn) {
+      if (canCollapse) {
+        expandWrap.classList.remove("hidden");
+        expandBtn.textContent = state.dailyNewsExpanded
+          ? "收合部分新聞 ▲"
+          : `展開全部新聞（共 ${filtered.length} 則）▼`;
+      } else {
+        expandWrap.classList.add("hidden");
+      }
+    }
   }
 
   function renderDailyBrief() {
@@ -394,6 +589,7 @@
 
     renderFearGreed();
     renderMacroPulse();
+    renderTwInstitutional();
     renderDailyNews();
   }
 
@@ -1221,10 +1417,20 @@
     $$("[data-daily-news]").forEach((tab) => {
       tab.addEventListener("click", () => {
         state.dailyNewsTab = tab.dataset.dailyNews;
+        state.dailyNewsExpanded = false;
         $$("[data-daily-news]").forEach((t) => t.classList.toggle("active", t === tab));
         renderDailyNews();
       });
     });
+
+    // Daily 07:00 Major News expand / collapse toggle
+    const expandBtn = $("#btn-daily-news-expand");
+    if (expandBtn) {
+      expandBtn.addEventListener("click", () => {
+        state.dailyNewsExpanded = !state.dailyNewsExpanded;
+        renderDailyNews();
+      });
+    }
 
     // Daily 07:00 Major News search
     const dailySearch = $("#daily-news-search");
@@ -1235,6 +1441,35 @@
       });
     }
 
+    // Custom Interactive Watchlist form & preset chips
+    const watchForm = $("#watchlist-form");
+    const watchInput = $("#watchlist-input");
+    if (watchForm && watchInput) {
+      watchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const raw = watchInput.value.trim();
+        if (!raw) return;
+        const added = addWatchItems(raw);
+        if (added > 0) {
+          watchInput.value = "";
+        } else {
+          watchInput.select();
+        }
+      });
+    }
+
+    $$("[data-watch-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const code = btn.dataset.watchPreset;
+        const exists = state.watchlist.some((w) => w.code === code);
+        if (exists) {
+          removeWatchItem(code);
+        } else {
+          addWatchItems(code);
+        }
+      });
+    });
+
     // Manual real-time quote refresh button
     const refreshBtn = $("#btn-refresh-live");
     if (refreshBtn) {
@@ -1243,6 +1478,159 @@
         refreshLiveFearGreed();
       });
     }
+  }
+
+  // ========================================================================
+  // 6B. Custom Interactive Watchlist & Quick-Nav Scroll-Spy
+  // ========================================================================
+  function addWatchItems(rawInput) {
+    const tokens = String(rawInput || "")
+      .split(/[\s,，、;]+/)
+      .filter(Boolean);
+    const existing = new Set(state.watchlist.map((w) => w.code));
+    let addedCount = 0;
+
+    tokens.forEach((tok) => {
+      const entry = normalizeWatchEntry(tok);
+      if (entry && !existing.has(entry.code)) {
+        state.watchlist.push(entry);
+        existing.add(entry.code);
+        addedCount += 1;
+      }
+    });
+
+    if (addedCount > 0) {
+      saveWatchlist(state.watchlist);
+      renderWatchlist();
+      refreshLiveQuotes({ silent: true });
+    }
+    return addedCount;
+  }
+
+  function removeWatchItem(code) {
+    const target = String(code || "").toUpperCase();
+    state.watchlist = state.watchlist.filter((w) => w.code !== target);
+    saveWatchlist(state.watchlist);
+    renderWatchlist();
+  }
+
+  function renderWatchlist() {
+    const grid = $("#watchlist-grid");
+    const countEl = $("#watchlist-count");
+    if (!grid) return;
+
+    const list = state.watchlist || [];
+    if (countEl) countEl.textContent = `${list.length} 檔`;
+
+    const addedSet = new Set(list.map((w) => w.code));
+    $$("[data-watch-preset]").forEach((btn) => {
+      btn.classList.toggle("is-added", addedSet.has(btn.dataset.watchPreset));
+    });
+
+    if (!list.length) {
+      grid.innerHTML =
+        '<div class="empty-state">尚未加入自選股，請在上方輸入台股代號（如 2330、0050）或美股代號（如 NVDA、AAPL），或點擊快速加入。</div>';
+      return;
+    }
+
+    grid.innerHTML = list
+      .map((item) => {
+        const q = state.watchQuotes[item.cnyes];
+        const displayName = (q && q.name) || item.name || (state.watchFetchedOnce ? "查無此代號報價" : "查詢報價中…");
+        const prefix = item.market === "US" ? "$" : "";
+        const priceHtml = q ? `${prefix}${formatNumber(q.price, 2)}` : "--";
+        const pctHtml = q ? formatSignedPct(q.change_pct) : "--";
+        const dirCls = q ? directionClass(q.change_pct) : "val-flat";
+        const chgPts =
+          q && Number.isFinite(q.change)
+            ? `漲跌 ${q.change > 0 ? "+" : ""}${formatNumber(q.change, 2)}`
+            : item.market === "TW"
+              ? "台股即時報價"
+              : "美股即時報價";
+        const qtText = q && q.quote_time ? `報價 ${q.quote_time}` : state.watchFetchedOnce ? "請確認代號" : "同步中…";
+
+        return `
+          <article class="watch-card">
+            <div class="watch-card__top">
+              <div class="watch-card__id">
+                <span class="badge badge--${escHtml(item.market)}">${escHtml(item.market)}</span>
+                <span class="watch-card__sym">${escHtml(item.code)}</span>
+                <span class="watch-card__name" title="${escHtml(displayName)}">${escHtml(displayName)}</span>
+              </div>
+              <button
+                type="button"
+                class="watch-card__remove"
+                data-watch-remove="${escHtml(item.code)}"
+                title="移除 ${escHtml(item.code)}"
+                aria-label="移除 ${escHtml(item.code)}"
+              >✕</button>
+            </div>
+            <div class="watch-card__price-row">
+              <span class="watch-card__price">${escHtml(priceHtml)}</span>
+              <span class="watch-card__pct ${dirCls}">${escHtml(pctHtml)}</span>
+            </div>
+            <div class="watch-card__foot">
+              <span>${escHtml(chgPts)}</span>
+              <span>${escHtml(qtText)}</span>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    grid.querySelectorAll("[data-watch-remove]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        removeWatchItem(btn.dataset.watchRemove);
+      });
+    });
+  }
+
+  function initQuickNavScrollSpy() {
+    const links = $$(".quick-nav__link[href^='#']");
+    if (!links.length) return;
+
+    const pairs = links
+      .map((link) => {
+        const id = link.getAttribute("href").slice(1);
+        const sec = document.getElementById(id);
+        return sec ? { id, link, sec } : null;
+      })
+      .filter(Boolean);
+
+    if (!pairs.length) return;
+
+    const setActive = (id) => {
+      pairs.forEach((p) => p.link.classList.toggle("active", p.id === id));
+    };
+
+    pairs.forEach((p) => {
+      p.link.addEventListener("click", () => setActive(p.id));
+    });
+
+    let ticking = false;
+    const updateOnScroll = () => {
+      ticking = false;
+      const offset = 128;
+      let current = pairs[0].id;
+      for (const p of pairs) {
+        const top = p.sec.getBoundingClientRect().top;
+        if (top <= offset) {
+          current = p.id;
+        }
+      }
+      setActive(current);
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateOnScroll);
+        }
+      },
+      { passive: true }
+    );
   }
 
   // ========================================================================
@@ -1311,17 +1699,22 @@
   }
 
   async function refreshLiveQuotes({ silent = true } = {}) {
-    if (!state.data) return;
+    if (!state.data && !(state.watchlist && state.watchlist.length)) return;
     const lbl = $("#refresh-live-label");
     const statusEl = $("#market-feed-status");
     if (!silent && lbl) lbl.textContent = "更新報價中…";
 
-    // Collect all unique Cnyes symbols across strip, macro pulse, SPCX peers & TW chain
+    // Collect all unique Cnyes symbols across strip, macro pulse, SPCX peers, TW chain & user watchlist
     const symsSet = new Set();
-    (state.data.market_strip || []).forEach((x) => x.cnyes && symsSet.add(x.cnyes));
-    ((state.data.daily_brief && state.data.daily_brief.macro_pulse) || []).forEach((x) => x.cnyes && symsSet.add(x.cnyes));
-    ((state.data.spcx && state.data.spcx.peers) || []).forEach((x) => x.cnyes && symsSet.add(x.cnyes));
-    ((state.data.spcx && state.data.spcx.tw_supply_chain) || []).forEach((x) => x.cnyes && symsSet.add(x.cnyes));
+    if (state.data) {
+      (state.data.market_strip || []).forEach((x) => x.cnyes && symsSet.add(x.cnyes));
+      ((state.data.daily_brief && state.data.daily_brief.macro_pulse) || []).forEach(
+        (x) => x.cnyes && symsSet.add(x.cnyes)
+      );
+      ((state.data.spcx && state.data.spcx.peers) || []).forEach((x) => x.cnyes && symsSet.add(x.cnyes));
+      ((state.data.spcx && state.data.spcx.tw_supply_chain) || []).forEach((x) => x.cnyes && symsSet.add(x.cnyes));
+    }
+    (state.watchlist || []).forEach((w) => w.cnyes && symsSet.add(w.cnyes));
 
     const syms = Array.from(symsSet);
     if (!syms.length) return;
@@ -1367,8 +1760,10 @@
         const dayLow = Number.isFinite(rawLow) && rawLow > 0 ? rawLow : price;
         const qTs = Number(row["200007"]) || 0;
         const prec = sym.includes(":FOREX") ? 3 : 2;
+        const displayName = String(row["200009"] || "").trim();
 
         liveMap[sym] = {
+          name: displayName,
           price: Number(price.toFixed(prec)),
           prev_close: Number(prev.toFixed(prec)),
           change: Number(change.toFixed(prec)),
@@ -1393,30 +1788,50 @@
         item.quote_time = q.quote_time;
       };
 
-      (state.data.market_strip || []).forEach(applyQuote);
-      ((state.data.daily_brief && state.data.daily_brief.macro_pulse) || []).forEach(applyQuote);
-      ((state.data.spcx && state.data.spcx.peers) || []).forEach(applyQuote);
-      ((state.data.spcx && state.data.spcx.tw_supply_chain) || []).forEach(applyQuote);
-
-      if (state.data.spcx && state.data.spcx.quote && liveMap["USS:SPCX:STOCK"]) {
-        const sq = liveMap["USS:SPCX:STOCK"];
-        Object.assign(state.data.spcx.quote, sq);
-        if (sq.day_high > state.data.spcx.quote.range_5d_high) {
-          state.data.spcx.quote.range_5d_high = sq.day_high;
+      // Update custom watchlist quotes & cache discovered stock names
+      let nameUpdated = false;
+      (state.watchlist || []).forEach((w) => {
+        const q = liveMap[w.cnyes];
+        if (q) {
+          state.watchQuotes[w.cnyes] = q;
+          if (q.name && q.name !== w.name) {
+            w.name = q.name;
+            nameUpdated = true;
+          }
         }
-        if (sq.day_low < state.data.spcx.quote.range_5d_low) {
-          state.data.spcx.quote.range_5d_low = sq.day_low;
-        }
+      });
+      if (nameUpdated) {
+        saveWatchlist(state.watchlist);
       }
+      state.watchFetchedOnce = true;
 
-      rebuildLiveSummaryCards();
-      renderMarketStrip();
-      renderDailyBrief();
-      renderSpcxModule();
+      if (state.data) {
+        (state.data.market_strip || []).forEach(applyQuote);
+        ((state.data.daily_brief && state.data.daily_brief.macro_pulse) || []).forEach(applyQuote);
+        ((state.data.spcx && state.data.spcx.peers) || []).forEach(applyQuote);
+        ((state.data.spcx && state.data.spcx.tw_supply_chain) || []).forEach(applyQuote);
+
+        if (state.data.spcx && state.data.spcx.quote && liveMap["USS:SPCX:STOCK"]) {
+          const sq = liveMap["USS:SPCX:STOCK"];
+          Object.assign(state.data.spcx.quote, sq);
+          if (sq.day_high > state.data.spcx.quote.range_5d_high) {
+            state.data.spcx.quote.range_5d_high = sq.day_high;
+          }
+          if (sq.day_low < state.data.spcx.quote.range_5d_low) {
+            state.data.spcx.quote.range_5d_low = sq.day_low;
+          }
+        }
+
+        rebuildLiveSummaryCards();
+        renderMarketStrip();
+        renderDailyBrief();
+        renderSpcxModule();
+      }
+      renderWatchlist();
 
       const nowHms = formatTaipeiNowHms();
       if (statusEl) statusEl.textContent = `LIVE · ${nowHms}`;
-      const meta = state.data.meta || {};
+      const meta = (state.data && state.data.meta) || {};
       const updatedEl = $("#meta-updated");
       if (updatedEl) {
         updatedEl.textContent = `即時報價：${nowHms} UTC+8 · 新聞同步：${meta.updated_at || "--"}`;
@@ -1429,6 +1844,8 @@
       }
     } catch (err) {
       console.warn("Live Cnyes quote refresh skipped:", err);
+      state.watchFetchedOnce = true;
+      renderWatchlist();
       if (statusEl) statusEl.textContent = "SNAPSHOT";
       if (!silent && lbl) {
         lbl.textContent = "更新失敗，重試";
@@ -1549,6 +1966,8 @@
   async function init() {
     applyColorMode(state.colorMode);
     bindEvents();
+    renderWatchlist();
+    initQuickNavScrollSpy();
 
     try {
       const resp = await fetch(`./data/calendar-data.json?v=${Date.now()}`, { cache: "no-store" });

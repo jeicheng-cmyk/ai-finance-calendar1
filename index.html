@@ -30,6 +30,19 @@
     </div>
   </div>
 
+  <!-- Sticky Section Quick-Navigation Bar -->
+  <nav class="quick-nav" aria-label="快速跳轉導覽">
+    <div class="container quick-nav__inner">
+      <a class="quick-nav__link active" href="#sec-fg">恐懼貪婪</a>
+      <a class="quick-nav__link" href="#sec-macro">總經與三大法人</a>
+      <a class="quick-nav__link" href="#sec-news">重大新聞</a>
+      <a class="quick-nav__link" href="#sec-watchlist">我的自選股</a>
+      <a class="quick-nav__link" href="#sec-calendar">財經週曆</a>
+      <a class="quick-nav__link" href="#sec-spcx">SPCX 雷達</a>
+      <a class="quick-nav__link" href="#sec-tw-data">月營收與法說</a>
+    </div>
+  </nav>
+
   <!-- Main Header / Terminal Control Bar -->
   <header class="terminal-header">
     <div class="container header-grid">
@@ -116,7 +129,7 @@
       </div>
 
       <!-- Daily Fear & Greed Sentiment Dashboard (CNN Stock + Crypto) -->
-      <div class="daily-subblock">
+      <div id="sec-fg" class="daily-subblock anchor-target">
         <div class="daily-subhead">
           <div class="sub-label">美股恐懼與貪婪指數（CNN Fear &amp; Greed Index · 每日自動更新 &amp; 即時同步）</div>
           <span id="fg-updated-label" class="mono-dim">載入市場情緒資料中…</span>
@@ -126,8 +139,8 @@
         </div>
       </div>
 
-      <!-- Cross-Asset Macro Pulse Dashboard -->
-      <div class="daily-subblock">
+      <!-- Cross-Asset Macro Pulse Dashboard & TWSE Three Institutional Investors -->
+      <div id="sec-macro" class="daily-subblock anchor-target">
         <div class="daily-subhead">
           <div class="sub-label">每日台美股總體經濟與跨資產儀表板（隔夜美股・台股 ADR・匯率・美債・黃金原油）</div>
           <div class="filter-group" id="macro-group-filters" role="group" aria-label="總經指標分類">
@@ -139,6 +152,17 @@
         </div>
         <div id="macro-pulse-grid" class="macro-pulse-grid">
           <div class="empty-state">載入總經行情指標中…</div>
+        </div>
+
+        <!-- TWSE Three Institutional Investors Net Buy/Sell Strip -->
+        <div class="inst-subblock">
+          <div class="daily-subhead">
+            <div class="sub-label">台股三大法人買賣超與集中市場成交值（TWSE 官方每日統計）</div>
+            <span id="inst-date-label" class="mono-dim">載入法人籌碼中…</span>
+          </div>
+          <div id="tw-institutional-grid" class="inst-grid">
+            <div class="empty-state">載入三大法人籌碼中…</div>
+          </div>
         </div>
       </div>
 
@@ -152,7 +176,7 @@
       </div>
 
       <!-- Daily Major News Stream -->
-      <div class="daily-subblock">
+      <div id="sec-news" class="daily-subblock anchor-target">
         <div class="daily-news-toolbar">
           <div class="segmented-tabs" id="daily-news-tabs" role="tablist" aria-label="每日重大新聞分類">
             <button class="seg-tab active" type="button" role="tab" data-daily-news="all">
@@ -183,6 +207,44 @@
         <div id="daily-news-grid" class="daily-news-grid">
           <div class="empty-state">載入每日重大新聞中…</div>
         </div>
+        <div id="daily-news-expand-wrap" class="news-expand-wrap hidden">
+          <button id="btn-daily-news-expand" class="ctrl-btn" type="button">展開全部新聞</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Interactive Watchlist (Browser Live Quotes + LocalStorage Persistence) -->
+    <section id="sec-watchlist" class="watchlist-section anchor-target" aria-labelledby="watchlist-heading">
+      <div class="section-toolbar">
+        <div class="section-heading-wrap">
+          <span class="tag-terminal">LIVE WATCHLIST</span>
+          <h2 id="watchlist-heading" class="section-title">我的台美股自選股即時看盤</h2>
+          <span id="watchlist-count" class="mono-badge">0 檔</span>
+        </div>
+        <form id="watchlist-form" class="watchlist-form" autocomplete="off">
+          <input
+            id="watchlist-input"
+            type="text"
+            class="watchlist-input"
+            placeholder="輸入台股代號或美股代號（如 2330, 0050, AAPL, MSFT）"
+            aria-label="新增自選股代號"
+          />
+          <button type="submit" class="ctrl-btn ctrl-btn--primary">＋ 加入自選</button>
+        </form>
+      </div>
+      <div class="watchlist-presets">
+        <span class="filter-label">快速加入</span>
+        <button class="filter-chip" type="button" data-watch-preset="2330">2330 台積電</button>
+        <button class="filter-chip" type="button" data-watch-preset="0050">0050 元大台灣50</button>
+        <button class="filter-chip" type="button" data-watch-preset="2317">2317 鴻海</button>
+        <button class="filter-chip" type="button" data-watch-preset="2454">2454 聯發科</button>
+        <button class="filter-chip" type="button" data-watch-preset="NVDA">NVDA 輝達</button>
+        <button class="filter-chip" type="button" data-watch-preset="AAPL">AAPL 蘋果</button>
+        <button class="filter-chip" type="button" data-watch-preset="TSLA">TSLA 特斯拉</button>
+        <button class="filter-chip" type="button" data-watch-preset="QQQ">QQQ 那指ETF</button>
+      </div>
+      <div id="watchlist-grid" class="watchlist-grid">
+        <div class="empty-state">載入自選股即時報價中…</div>
       </div>
     </section>
 
@@ -227,7 +289,7 @@
     </section>
 
     <!-- Weekly Financial Calendar Core Module -->
-    <section class="calendar-section" aria-labelledby="calendar-heading">
+    <section id="sec-calendar" class="calendar-section anchor-target" aria-labelledby="calendar-heading">
       <div class="section-toolbar">
         <div class="section-heading-wrap">
           <h2 id="calendar-heading" class="section-title">本週台美股財經週曆</h2>
@@ -287,7 +349,7 @@
     </section>
 
     <!-- SPCX SpaceX Spotlight & Taiwan LEO Supply Chain Monitor -->
-    <section class="spcx-section" aria-labelledby="spcx-heading">
+    <section id="sec-spcx" class="spcx-section anchor-target" aria-labelledby="spcx-heading">
       <div class="section-toolbar">
         <div class="section-heading-wrap">
           <span class="tag-terminal tag-terminal--cyan">NASDAQ: SPCX</span>
@@ -345,7 +407,7 @@
           <div class="card-header-inline">
             <div>
               <h3 class="card-title">台股 SpaceX / 低軌衛星供應鏈</h3>
-              <p class="card-subtitle">整合 Yahoo Finance 最新收盤價與 TWSE / TPEx 官方月營收年增率</p>
+              <p class="card-subtitle">整合鉅亨網即時報價與 TWSE / TPEx 官方月營收年增率</p>
             </div>
             <span id="spcx-rev-period" class="mono-badge">--</span>
           </div>
@@ -355,7 +417,7 @@
     </section>
 
     <!-- Taiwan Monthly Revenue & Investor Conferences & Live News Terminal -->
-    <section class="tw-data-section" aria-labelledby="tw-data-heading">
+    <section id="sec-tw-data" class="tw-data-section anchor-target" aria-labelledby="tw-data-heading">
       <div class="section-toolbar">
         <div class="section-heading-wrap">
           <h2 id="tw-data-heading" class="section-title">台股月營收即時榜・重點法說會・財經快訊</h2>

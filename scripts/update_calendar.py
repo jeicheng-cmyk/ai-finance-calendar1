@@ -514,15 +514,107 @@ def us_eastern_to_taipei(us_date: dt.date, hour: int, minute: int) -> tuple[str,
     return tw_dt.strftime("%Y-%m-%d"), tw_dt.strftime("%H:%M"), us_label
 
 
+# Official 2027 Federal Reserve FOMC decision dates (revised schedule published Nov 12, 2026)
+# Format: (decision_date_us_iso, has_sep_dot_plot)
+OFFICIAL_FOMC_DECISIONS: dict[tuple[int, int], tuple[str, bool]] = {
+    (2027, 1): ("2027-01-27", False),
+    (2027, 3): ("2027-03-17", True),
+    (2027, 4): ("2027-04-28", False),
+    (2027, 6): ("2027-06-09", True),
+    (2027, 7): ("2027-07-28", False),
+    (2027, 9): ("2027-09-15", True),
+    (2027, 11): ("2027-11-17", True),
+    (2028, 1): ("2028-01-26", False),
+}
+
+# Official 2027 BLS release dates (all 08:30 America/New_York)
+OFFICIAL_BLS_NFP: dict[tuple[int, int], str] = {
+    (2027, 1): "2027-01-08",
+    (2027, 2): "2027-02-05",
+    (2027, 3): "2027-03-05",
+    (2027, 4): "2027-04-02",
+    (2027, 5): "2027-05-07",
+    (2027, 6): "2027-06-04",
+    (2027, 7): "2027-07-02",
+    (2027, 8): "2027-08-06",
+    (2027, 9): "2027-09-03",
+    (2027, 10): "2027-10-08",
+    (2027, 11): "2027-11-05",
+    (2027, 12): "2027-12-03",
+}
+
+OFFICIAL_BLS_CPI: dict[tuple[int, int], str] = {
+    (2027, 1): "2027-01-13",
+    (2027, 2): "2027-02-11",
+    (2027, 3): "2027-03-10",
+    (2027, 4): "2027-04-13",
+    (2027, 5): "2027-05-12",
+    (2027, 6): "2027-06-10",
+    (2027, 7): "2027-07-14",
+    (2027, 8): "2027-08-11",
+    (2027, 9): "2027-09-14",
+    (2027, 10): "2027-10-14",
+    (2027, 11): "2027-11-10",
+    (2027, 12): "2027-12-10",
+}
+
+OFFICIAL_BLS_PPI: dict[tuple[int, int], str] = {
+    (2027, 1): "2027-01-14",
+    (2027, 2): "2027-02-12",
+    (2027, 3): "2027-03-12",
+    (2027, 4): "2027-04-14",
+    (2027, 5): "2027-05-13",
+    (2027, 6): "2027-06-11",
+    (2027, 7): "2027-07-15",
+    (2027, 8): "2027-08-10",
+    (2027, 9): "2027-09-10",
+    (2027, 10): "2027-10-15",
+    (2027, 11): "2027-11-12",
+    (2027, 12): "2027-12-15",
+}
+
+
+def nth_business_day_us(year: int, month: int, n: int) -> dt.date:
+    """Return the n-th US business day of (year, month), skipping weekends & Jan 1 / Jul 4 / Sep Labor Day."""
+    holidays: set[dt.date] = set()
+    if month == 1:
+        holidays.add(dt.date(year, 1, 1))
+        if dt.date(year, 1, 1).weekday() == 5:
+            holidays.add(dt.date(year, 1, 3))
+        elif dt.date(year, 1, 1).weekday() == 6:
+            holidays.add(dt.date(year, 1, 2))
+    elif month == 7:
+        d4 = dt.date(year, 7, 4)
+        holidays.add(d4)
+        if d4.weekday() == 5:
+            holidays.add(dt.date(year, 7, 3))
+        elif d4.weekday() == 6:
+            holidays.add(dt.date(year, 7, 5))
+    elif month == 9:
+        cal = calendar.monthcalendar(year, 9)
+        first_mon = next(w[calendar.MONDAY] for w in cal if w[calendar.MONDAY] != 0)
+        holidays.add(dt.date(year, 9, first_mon))
+
+    count = 0
+    for day in range(1, 20):
+        cur = dt.date(year, month, day)
+        if cur.weekday() < 5 and cur not in holidays:
+            count += 1
+            if count == n:
+                return cur
+    return dt.date(year, month, n)
+
+
 def compute_us_nfp_date(year: int, month: int) -> dt.date:
-    """Compute BLS Employment Situation (NFP) release date, avoiding US federal holidays."""
+    """Return official BLS Employment Situation (NFP) date when known, else holiday-aware first Friday."""
+    official = OFFICIAL_BLS_NFP.get((year, month))
+    if official:
+        return dt.date.fromisoformat(official)
     cal = calendar.monthcalendar(year, month)
     fridays = [week[calendar.FRIDAY] for week in cal if week[calendar.FRIDAY] != 0]
     first_fri = dt.date(year, month, fridays[0])
-    # If Jan 1 (New Year's Day) is Friday, BLS releases on the 2nd Friday (e.g. Jan 8, 2027)
     if month == 1 and first_fri.day == 1:
         return dt.date(year, month, fridays[1])
-    # If Jul 4 (Independence Day) is Friday, BLS releases on Thursday Jul 3 (or Jul 2 if Jul 3 observed)
     if month == 7 and first_fri.day == 4:
         return dt.date(year, 7, 3)
     if month == 7 and first_fri.day == 3:
@@ -541,29 +633,28 @@ def compute_tw_rev_deadline(year: int, month: int) -> dt.date:
 
 
 def ensure_recurring_future_events(events: list[dict[str, Any]], now_tw: dt.datetime) -> list[dict[str, Any]]:
-    """Ensure current & next month always have core recurring Taiwan monthly revenue & US macro events."""
+    """Ensure current + next 2 months always have full official US macro & Taiwan monthly revenue events."""
     existing_ids = {e["id"] for e in events}
     today = now_tw.date()
 
-    for offset in (0, 1):
+    def add_if_missing(ev: dict[str, Any], dedup_fn) -> None:
+        if ev["id"] in existing_ids or any(dedup_fn(e) for e in events):
+            return
+        events.append(ev)
+        existing_ids.add(ev["id"])
+
+    for offset in (0, 1, 2):
         year = today.year + (today.month - 1 + offset) // 12
         month = (today.month - 1 + offset) % 12 + 1
         prev_month = 12 if month == 1 else month - 1
         ym_prefix = f"{year}-{month:02d}-"
 
+        # 1. Taiwan Monthly Revenue Window Start & Statutory Deadline
         rev_deadline = compute_tw_rev_deadline(year, month)
         rev_end_iso = rev_deadline.isoformat()
-        rev_start_id = f"auto-{year}{month:02d}01-tw-rev-start"
-        rev_end_id = f"auto-{rev_deadline.strftime('%Y%m%d')}-tw-rev-end"
-        has_start = any(e["date"] == f"{year}-{month:02d}-01" and e["category"] == "revenue" for e in events)
-        has_end = any(
-            e["date"].startswith(ym_prefix) and e["category"] == "revenue" and "截止" in e["title"]
-            for e in events
-        )
-
-        if not has_start and rev_start_id not in existing_ids:
-            events.append({
-                "id": rev_start_id,
+        add_if_missing(
+            {
+                "id": f"auto-{year}{month:02d}01-tw-rev-start",
                 "date": f"{year}-{month:02d}-01",
                 "time_tw": "09:00",
                 "market": "TW",
@@ -574,12 +665,14 @@ def ensure_recurring_future_events(events: list[dict[str, Any]], now_tw: dt.date
                 "summary": f"全市場上市櫃公司陸續公告 {prev_month} 月營收，追蹤 AI 伺服器、半導體與 SPCX 低軌衛星供應鏈成長動能。",
                 "consensus": "聚焦月增（MoM）與年增（YoY）雙成長且創同期新高個股",
                 "tw_links": ["2330 台積電", "2317 鴻海", "2382 廣達", "2313 華通", "3491 昇達科"],
-                "ai_note": "每週日系統將自動同步 TWSE／TPEx OpenAPI 最新官方月營收榜單。",
-            })
-        if not has_end and rev_end_id not in existing_ids:
-            ext_note = "（原 10 日遇假日依法順延）" if rev_deadline.day > 10 else ""
-            events.append({
-                "id": rev_end_id,
+                "ai_note": "系統每日自動同步 TWSE／TPEx OpenAPI 最新官方月營收榜單。",
+            },
+            lambda e, y=year, m=month: e["date"] == f"{y}-{m:02d}-01" and e["category"] == "revenue",
+        )
+        ext_note = "（原 10 日遇假日依法順延）" if rev_deadline.day > 10 else ""
+        add_if_missing(
+            {
+                "id": f"auto-{rev_deadline.strftime('%Y%m%d')}-tw-rev-end",
                 "date": rev_end_iso,
                 "time_tw": "17:00",
                 "market": "TW",
@@ -591,31 +684,198 @@ def ensure_recurring_future_events(events: list[dict[str, Any]], now_tw: dt.date
                 "consensus": "權值股台積電、鴻海、聯發科與低軌衛星鏈收官檢驗",
                 "tw_links": ["2330 台積電", "2317 鴻海", "2454 聯發科", "2313 華通", "3491 昇達科"],
                 "ai_note": "營收公布完畢後，業績優於預期之 AI 與太空鏈個股易成主力輪動核心。",
-            })
-
-        nfp_us_date = compute_us_nfp_date(year, month)
-        nfp_tw_date, nfp_tw_time, nfp_us_label = us_eastern_to_taipei(nfp_us_date, 8, 30)
-        has_nfp = any(
-            e["date"].startswith(ym_prefix) and ("非農" in e["title"] or "NFP" in e["title"])
-            for e in events
+            },
+            lambda e, p=ym_prefix: e["date"].startswith(p) and e["category"] == "revenue" and "截止" in e["title"],
         )
-        nfp_id = f"auto-{nfp_us_date.strftime('%Y%m%d')}-nfp"
-        if not has_nfp and nfp_id not in existing_ids:
-            events.append({
-                "id": nfp_id,
-                "date": nfp_tw_date,
-                "time_tw": nfp_tw_time,
-                "time_us": nfp_us_label,
+
+        # 2. US ISM Manufacturing PMI (1st business day, 10:00 AM ET)
+        ism_mfg_us = nth_business_day_us(year, month, 1)
+        im_d, im_t, im_us = us_eastern_to_taipei(ism_mfg_us, 10, 0)
+        add_if_missing(
+            {
+                "id": f"auto-{ism_mfg_us.strftime('%Y%m%d')}-ism-mfg",
+                "date": im_d,
+                "time_tw": im_t,
+                "time_us": im_us,
+                "market": "US",
+                "category": "macro",
+                "impact": 3,
+                "tickers": ["^GSPC", "^SOX"],
+                "title": f"美國 {prev_month} 月 ISM 製造業 PMI",
+                "summary": "美國供應管理協會（ISM）每月首個營業日發布製造業採購經理人指數，檢驗新訂單、庫存與支付價格分項。",
+                "consensus": "榮枯線為 50.0，關注新訂單與價格指數變化對利率預期之影響",
+                "tw_links": ["^TWII 加權指數", "2330 台積電"],
+                "ai_note": "月初第一項重量級景氣指標，牽動景氣循環股與半導體評價。",
+            },
+            lambda e, p=ym_prefix: e["date"].startswith(p) and "ISM 製造業" in e["title"],
+        )
+
+        # 3. US ISM Services PMI (3rd business day, 10:00 AM ET)
+        ism_svc_us = nth_business_day_us(year, month, 3)
+        is_d, is_t, is_us = us_eastern_to_taipei(ism_svc_us, 10, 0)
+        add_if_missing(
+            {
+                "id": f"auto-{ism_svc_us.strftime('%Y%m%d')}-ism-svc",
+                "date": is_d,
+                "time_tw": is_t,
+                "time_us": is_us,
+                "market": "US",
+                "category": "macro",
+                "impact": 3,
+                "tickers": ["^GSPC", "^IXIC", "^SOX"],
+                "title": f"美國 {prev_month} 月 ISM 非製造業（服務業）PMI",
+                "summary": "美國服務業佔 GDP 比重逾七成，ISM 非製造業 PMI 與價格分項是檢驗服務通膨黏性與內需韌性的關鍵指標。",
+                "consensus": "榮枯線為 50.0，聚焦商業活動與支付價格指數",
+                "tw_links": ["^TWII 加權指數", "2330 台積電"],
+                "ai_note": "服務業通膨與景氣數據常引發美債殖利率與科技股盤中急震。",
+            },
+            lambda e, p=ym_prefix: e["date"].startswith(p) and "ISM 非製造業" in e["title"],
+        )
+
+        # 4. US ADP Private Payrolls (Wednesday before NFP, 08:15 AM ET) & Official NFP (08:30 AM ET)
+        nfp_us_date = compute_us_nfp_date(year, month)
+        adp_us_date = nfp_us_date - dt.timedelta(days=2)
+        adp_d, adp_t, adp_us = us_eastern_to_taipei(adp_us_date, 8, 15)
+        add_if_missing(
+            {
+                "id": f"auto-{adp_us_date.strftime('%Y%m%d')}-adp",
+                "date": adp_d,
+                "time_tw": adp_t,
+                "time_us": adp_us,
+                "market": "US",
+                "category": "macro",
+                "impact": 2,
+                "tickers": ["^GSPC", "^IXIC"],
+                "title": f"美國 {prev_month} 月 ADP 小非農就業報告",
+                "summary": "美國民間企業就業新增變化，作為週五官方非農就業報告（NFP）的重要前瞻指標。",
+                "consensus": "關注私營部門就業增幅與薪資年增率變化",
+                "tw_links": ["^TWII 加權指數"],
+                "ai_note": "數據若大幅偏離預期，常在週五非農前引發短線利率預期重定價。",
+            },
+            lambda e, p=ym_prefix: e["date"].startswith(p) and "ADP" in e["title"],
+        )
+
+        nfp_d, nfp_t, nfp_us = us_eastern_to_taipei(nfp_us_date, 8, 30)
+        add_if_missing(
+            {
+                "id": f"auto-{nfp_us_date.strftime('%Y%m%d')}-nfp",
+                "date": nfp_d,
+                "time_tw": nfp_t,
+                "time_us": nfp_us,
                 "market": "US",
                 "category": "macro",
                 "impact": 3,
                 "tickers": ["^GSPC", "^IXIC", "^SOX", "SPCX"],
                 "title": f"美國 {prev_month} 月非農就業人數（NFP）與失業率",
-                "summary": "美國勞工統計局（BLS）發布官方就業報告（美東 08:30，遇聯邦假日順延），牽動美債殖利率與聯準會利率路徑預期。",
-                "consensus": "關注新增就業人數、失業率與平均時薪年增率",
+                "summary": "美國勞工統計局（BLS）發布官方就業報告（美東 08:30），牽動美債殖利率與聯準會利率路徑預期。",
+                "consensus": "關注新增非農就業人數、失業率與平均時薪年增率",
                 "tw_links": ["^TWII 加權指數", "2330 台積電"],
-                "ai_note": "高影響力總經數據，數據發布前後美股期指與費半波動易放大。",
-            })
+                "ai_note": "每月最高影響力總經數據之一，發布前後美股期指與費半波動易放大。",
+            },
+            lambda e, p=ym_prefix: e["date"].startswith(p)
+            and ("NFP" in e["title"] or ("非農" in e["title"] and "ADP" not in e["title"] and "小非農" not in e["title"])),
+        )
+
+        # 5. Official BLS CPI (08:30 AM ET)
+        cpi_iso = OFFICIAL_BLS_CPI.get((year, month))
+        if cpi_iso:
+            cpi_us_date = dt.date.fromisoformat(cpi_iso)
+            cpi_d, cpi_t, cpi_us = us_eastern_to_taipei(cpi_us_date, 8, 30)
+            add_if_missing(
+                {
+                    "id": f"auto-{cpi_us_date.strftime('%Y%m%d')}-cpi",
+                    "date": cpi_d,
+                    "time_tw": cpi_t,
+                    "time_us": cpi_us,
+                    "market": "US",
+                    "category": "macro",
+                    "impact": 3,
+                    "tickers": ["^GSPC", "^IXIC", "^SOX"],
+                    "title": f"美國 {prev_month} 月消費者物價指數（CPI / 核心 CPI）",
+                    "summary": "美國勞工統計局（BLS）發布官方通膨指標，核心 CPI 月增與住房／服務通膨直接左右聯準會政策空間。",
+                    "consensus": "聚焦 CPI 與核心 CPI 年增率／月增率是否符合市場預期",
+                    "tw_links": ["^TWII 加權指數", "2330 台積電"],
+                    "ai_note": "全市場最敏感通膨數據，公佈瞬間常帶動 10 年美債殖利率與那指劇烈波動。",
+                },
+                lambda e, p=ym_prefix: e["date"].startswith(p) and "CPI" in e["title"],
+            )
+
+        # 6. Official BLS PPI (08:30 AM ET)
+        ppi_iso = OFFICIAL_BLS_PPI.get((year, month))
+        if ppi_iso:
+            ppi_us_date = dt.date.fromisoformat(ppi_iso)
+            ppi_d, ppi_t, ppi_us = us_eastern_to_taipei(ppi_us_date, 8, 30)
+            add_if_missing(
+                {
+                    "id": f"auto-{ppi_us_date.strftime('%Y%m%d')}-ppi",
+                    "date": ppi_d,
+                    "time_tw": ppi_t,
+                    "time_us": ppi_us,
+                    "market": "US",
+                    "category": "macro",
+                    "impact": 3,
+                    "tickers": ["^GSPC", "^IXIC", "^SOX"],
+                    "title": f"美國 {prev_month} 月生產者物價指數（PPI / 核心 PPI）",
+                    "summary": "美國勞工統計局（BLS）發布上游批發物價數據，部分服務與醫療細項將直接匯入當月核心 PCE 計算。",
+                    "consensus": "關注月增率、核心 PPI 與 PCE 相關權重項目變動",
+                    "tw_links": ["^TWII 加權指數", "2330 台積電"],
+                    "ai_note": "緊接 CPI 之後的第二道通膨驗證指標。",
+                },
+                lambda e, p=ym_prefix: e["date"].startswith(p) and "PPI" in e["title"],
+            )
+
+        # 7. Official Federal Reserve FOMC Rate Decision (14:00 ET -> next day 02:00 EDT / 03:00 EST TW)
+        fomc_info = OFFICIAL_FOMC_DECISIONS.get((year, month))
+        if fomc_info:
+            fomc_iso, has_sep = fomc_info
+            fomc_us_date = dt.date.fromisoformat(fomc_iso)
+            fomc_d, fomc_t, fomc_us = us_eastern_to_taipei(fomc_us_date, 14, 0)
+            _, press_t, _ = us_eastern_to_taipei(fomc_us_date, 14, 30)
+            sep_label = "、點陣圖（SEP）" if has_sep else ""
+            add_if_missing(
+                {
+                    "id": f"auto-{fomc_us_date.strftime('%Y%m%d')}-fomc",
+                    "date": fomc_d,
+                    "time_tw": fomc_t,
+                    "time_us": f"{fomc_us}（記者會 14:30）",
+                    "market": "US",
+                    "category": "macro",
+                    "impact": 3,
+                    "tickers": ["^GSPC", "^IXIC", "^SOX", "SPCX"],
+                    "title": f"聯準會 FOMC 利率決議{sep_label}與主席記者會（{press_t}）",
+                    "summary": "美國聯準會公布最新基準利率目標區間與會後聲明，並於半小時後召開主席記者會釋出前瞻指引。",
+                    "consensus": "聚焦利率決議、聲明措辭變化及聯準會對通膨與就業的平衡評估",
+                    "tw_links": ["^TWII 加權指數", "2330 台積電", "2881 富邦金", "2882 國泰金"],
+                    "ai_note": "全球股債匯市最高等級風險事件，凌晨記者會前後常出現雙向劇烈掃盤。",
+                },
+                lambda e, d=fomc_d: e["date"] == d and "FOMC" in e["title"],
+            )
+
+        # 8. US Quadruple Witching (3rd Friday of Mar / Jun / Sep / Dec, 09:30 AM ET open)
+        if month in (3, 6, 9, 12):
+            cal = calendar.monthcalendar(year, month)
+            fris = [w[calendar.FRIDAY] for w in cal if w[calendar.FRIDAY] != 0]
+            qw_us_date = dt.date(year, month, fris[2])
+            qw_d, qw_t, qw_us = us_eastern_to_taipei(qw_us_date, 9, 30)
+            q_num = month // 3
+            add_if_missing(
+                {
+                    "id": f"auto-{qw_us_date.strftime('%Y%m%d')}-quad-witching",
+                    "date": qw_d,
+                    "time_tw": qw_t,
+                    "time_us": f"{qw_us} 開盤",
+                    "market": "US",
+                    "category": "macro",
+                    "impact": 3,
+                    "tickers": ["^GSPC", "^IXIC", "SPCX", "NVDA"],
+                    "title": f"美股第 {q_num} 季四巫日（Quadruple Witching）結算",
+                    "summary": "股指期貨、股指選擇權、個股期貨與個股選擇權同日到期結算，成交量與尾盤波動顯著放大。",
+                    "consensus": "留意權值股與高槓桿 ETF 選擇權未平倉集中區間",
+                    "tw_links": ["^TWII 加權指數", "2330 台積電"],
+                    "ai_note": "季底機構再平衡疊加衍生品結算，尾盤易出現急拉或急殺。",
+                },
+                lambda e, p=ym_prefix: e["date"].startswith(p) and "四巫日" in e["title"],
+            )
 
     events.sort(key=lambda e: (e["date"], e.get("time_tw", "99:99")))
     return events
@@ -671,8 +931,27 @@ def build_ai_brief(
         else "SPCX 與低軌衛星供應鏈為本週高波動焦點，追蹤衛星發射排程與台廠訂單能見度。"
     )
 
+    def short_event_label(title: str) -> str:
+        t = title.split("（")[0].split("(")[0].strip()
+        for sep in ["、", "：", " & ", " ＆ "]:
+            if len(t) > 16 and sep in t:
+                t = t.split(sep)[0].strip()
+        if "營收公告法定截止" in t:
+            return t.replace("台股上市櫃 ", "").replace("公告法定截止日", "截止日")
+        if "營收公布期" in t:
+            return t.replace("台股上市櫃 ", "").replace("正式開跑", "公布開跑")
+        if "消費者物價指數" in t:
+            return t.replace("消費者物價指數", "CPI")
+        if "生產者物價指數" in t:
+            return t.replace("生產者物價指數", "PPI")
+        if "非農就業人數" in t:
+            return t.replace("非農就業人數", "非農就業")
+        if "聯準會 FOMC" in t:
+            return "聯準會 FOMC 利率決議"
+        return t
+
     risk_level = "高波動警戒" if len(high_impact) >= 4 else "審慎偏多"
-    key_titles = "、".join(e["title"].split("（")[0][:18] for e in high_impact[:3]) or "美股總經與台股月營收"
+    key_titles = "、".join(short_event_label(e["title"]) for e in high_impact[:3]) or "美股總經與台股月營收"
 
     headline = f"本週（{w0['range_display']}）聚焦 {len(high_impact)} 大高影響力催化：{key_titles}"
     ai_semis_focus = (
@@ -985,6 +1264,68 @@ def fetch_fear_and_greed(fallback: dict[str, Any] | None = None) -> dict[str, An
     return result
 
 
+def fetch_tw_institutional_flows(fallback: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Fetch official TWSE Three Institutional Investors net buy/sell (BFI82U) and daily market turnover (FMTQIK)."""
+    out: dict[str, Any] = dict(fallback) if isinstance(fallback, dict) else {}
+
+    try:
+        bfi = fetch_json("https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json", timeout=12)
+        if bfi.get("stat") == "OK" and isinstance(bfi.get("data"), list) and bfi["data"]:
+            raw_date = str(bfi.get("date") or "").strip()
+            iso_date = f"{raw_date[:4]}-{raw_date[4:6]}-{raw_date[6:8]}" if len(raw_date) == 8 else raw_date
+            foreign_bn = 0.0
+            trust_bn = 0.0
+            dealer_prop_bn = 0.0
+            dealer_hedge_bn = 0.0
+            total_bn = 0.0
+
+            for row in bfi["data"]:
+                if not isinstance(row, list) or len(row) < 4:
+                    continue
+                label = str(row[0]).strip()
+                diff_bn = round(safe_float(row[3]) / 1e8, 2)
+                if "外資" in label:
+                    foreign_bn = round(foreign_bn + diff_bn, 2)
+                elif "投信" in label:
+                    trust_bn = diff_bn
+                elif "自營商(自行買賣)" in label:
+                    dealer_prop_bn = diff_bn
+                elif "自營商(避險)" in label:
+                    dealer_hedge_bn = diff_bn
+                elif "合計" in label:
+                    total_bn = diff_bn
+
+            dealer_total_bn = round(dealer_prop_bn + dealer_hedge_bn, 2)
+            out.update({
+                "date": iso_date,
+                "title": str(bfi.get("title") or "三大法人買賣金額統計表"),
+                "foreign_bn": foreign_bn,
+                "trust_bn": trust_bn,
+                "dealer_bn": dealer_total_bn,
+                "dealer_prop_bn": dealer_prop_bn,
+                "dealer_hedge_bn": dealer_hedge_bn,
+                "total_bn": total_bn,
+                "source": "TWSE 臺灣證券交易所 (BFI82U)",
+            })
+    except Exception as exc:
+        print(f"[WARN] TWSE BFI82U institutional fetch failed: {exc}", file=sys.stderr)
+
+    try:
+        fmt = fetch_json("https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK", timeout=12)
+        if isinstance(fmt, list) and fmt:
+            last = fmt[-1]
+            tv = safe_float(last.get("TradeValue"))
+            if tv > 0:
+                out["turnover_bn"] = round(tv / 1e8, 2)
+                raw_roc = str(last.get("Date") or "").strip()
+                if len(raw_roc) == 7 and raw_roc.isdigit():
+                    out["turnover_date"] = f"{int(raw_roc[:3]) + 1911}-{raw_roc[3:5]}-{raw_roc[5:7]}"
+    except Exception as exc:
+        print(f"[WARN] TWSE FMTQIK turnover fetch failed: {exc}", file=sys.stderr)
+
+    return out
+
+
 def main() -> None:
     now_tw = dt.datetime.now(TZ_TAIPEI)
     print(f"[INFO] Updating TW-US Daily Macro, News & AI Finance Calendar at {now_tw.isoformat()}")
@@ -1071,12 +1412,14 @@ def main() -> None:
     news = fetch_market_news()
     daily_news = fetch_daily_briefing_news()
 
-    # 7. CNN US Stock & Crypto Fear & Greed Index
+    # 7. CNN US Stock & Crypto Fear & Greed Index + TWSE Three Institutional Investors
     fear_greed = fetch_fear_and_greed(prev_payload.get("fear_greed"))
+    tw_institutional = fetch_tw_institutional_flows(prev_payload.get("tw_institutional"))
 
     # 8. Daily 07:00 Morning Brief + AI Weekly Brief
     daily_brief = build_daily_morning_brief(now_tw, macro_pulse, events, daily_news)
     daily_brief["fear_greed"] = fear_greed
+    daily_brief["tw_institutional"] = tw_institutional
     ai_brief = build_ai_brief(now_tw, market_strip, spcx_quote, tw_revenues, events, windows)
 
     day_of_month = now_tw.day
@@ -1097,14 +1440,15 @@ def main() -> None:
             "revenue_window_status": rev_status,
             "sources": [
                 "CNN Business Fear & Greed Index / Alternative.me Crypto F&G",
+                "TWSE 臺灣證交所 三大法人買賣超 (BFI82U) & OpenAPI",
                 "鉅亨網 Cnyes Market Quote & Charting API (股市／外匯／美債黃金原油)",
                 "鉅亨網 Cnyes 即時新聞 API (頭條／國際總經／台灣總經／美股／台股／匯率債市)",
-                "TWSE 臺灣證交所 OpenAPI (t187ap05_L / t187ap04_L)",
                 "TPEx 櫃買中心 OpenAPI (mopsfin_t187ap05_O / mopsfin_t187ap04_O)",
             ],
         },
         "windows": windows,
         "fear_greed": fear_greed,
+        "tw_institutional": tw_institutional,
         "daily_brief": daily_brief,
         "ai_brief": ai_brief,
         "market_strip": market_strip,
@@ -1126,10 +1470,9 @@ def main() -> None:
     print(
         f"[OK] Generated {OUTPUT_PATH} — "
         f"CNN F&G={cnn_fg.get('score')} ({cnn_fg.get('rating_zh')}), "
+        f"TW Inst total={tw_institutional.get('total_bn')}億 ({tw_institutional.get('date')}), "
         f"{len(macro_pulse)} macro indicators, {len(daily_news.get('all', []))} daily news, "
-        f"{len(market_strip)} indices, {len(spcx_peers_out)} SPCX peers, "
-        f"{len(events)} events, {len(conferences)} TW conferences, "
-        f"{len(tw_revenues)} TW revenues."
+        f"{len(events)} events, {len(conferences)} TW conferences, {len(tw_revenues)} TW revenues."
     )
 
 

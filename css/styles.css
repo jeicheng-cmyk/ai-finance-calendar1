@@ -2289,6 +2289,330 @@ body {
 }
 
 /* ==========================================================================
+   Sticky Quick-Navigation Anchor Bar
+   ========================================================================== */
+.quick-nav {
+  position: sticky;
+  top: 44px;
+  z-index: 35;
+  background: rgba(8, 11, 16, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.quick-nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.quick-nav__inner::-webkit-scrollbar {
+  display: none;
+}
+
+.quick-nav__link {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: color 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+}
+
+.quick-nav__link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.quick-nav__link.active {
+  color: var(--accent-cyan);
+  background: var(--accent-cyan-bg);
+  border-color: rgba(56, 189, 248, 0.34);
+}
+
+.anchor-target {
+  scroll-margin-top: 96px;
+}
+
+/* ==========================================================================
+   TWSE Three Institutional Investors Strip
+   ========================================================================== */
+.inst-subblock {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inst-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.inst-card {
+  background: rgba(8, 11, 16, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.inst-card:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-surface-hover);
+}
+
+.inst-card--total {
+  border-color: rgba(56, 189, 248, 0.28);
+  background: rgba(13, 21, 32, 0.78);
+}
+
+.inst-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.inst-card__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.inst-card__tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+}
+
+.inst-card__val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.inst-card__sub {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Daily News Expand Button */
+.news-expand-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   Custom Interactive Watchlist (Browser Live Quotes + LocalStorage)
+   ========================================================================== */
+.watchlist-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top-color: var(--border-top-highlight);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.watchlist-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.watchlist-input {
+  height: 34px;
+  width: 310px;
+  max-width: 100%;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.watchlist-input::placeholder {
+  font-family: var(--font-sans);
+  color: var(--text-muted);
+}
+
+.watchlist-input:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+}
+
+.watchlist-presets {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.watchlist-presets .filter-chip.is-added {
+  border-color: rgba(56, 189, 248, 0.42);
+  color: var(--accent-cyan);
+  background: var(--accent-cyan-bg);
+}
+
+.watchlist-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.watch-card {
+  position: relative;
+  background: rgba(8, 11, 16, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.watch-card:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: var(--bg-surface-hover);
+}
+
+.watch-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.watch-card__id {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.watch-card__sym {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+.watch-card__name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.watch-card__remove {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.watch-card__remove:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
+.watch-card__price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.watch-card__price {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.watch-card__pct {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.watch-card__pct.val-up {
+  background: var(--up-bg);
+}
+
+.watch-card__pct.val-down {
+  background: var(--down-bg);
+}
+
+.watch-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1180px) {
@@ -2297,6 +2621,12 @@ body {
   }
   .macro-pulse-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .inst-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .watchlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .upcoming-macro-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2313,7 +2643,8 @@ body {
 }
 
 @media (max-width: 860px) {
-  .daily-section {
+  .daily-section,
+  .watchlist-section {
     padding: 16px;
   }
   .fg-history-grid {
@@ -2323,8 +2654,17 @@ body {
     grid-template-columns: 108px 1fr 36px 64px;
     gap: 6px;
   }
-  .macro-pulse-grid {
+  .macro-pulse-grid,
+  .inst-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .watchlist-grid {
+    grid-template-columns: 1fr;
+  }
+  .watchlist-input {
+    width: 100%;
+    flex: 1;
+    min-width: 200px;
   }
   .upcoming-macro-strip,
   .daily-news-grid {
