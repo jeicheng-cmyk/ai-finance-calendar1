@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "台美股 AI 財經週曆 & 每日總經晨報",
-    "updated_at": "2026-12-10 10:40 UTC+8",
-    "updated_iso": "2026-12-10T10:40:40.053549+08:00",
+    "updated_at": "2026-12-10 10:43 UTC+8",
+    "updated_iso": "2026-12-10T10:43:26.868321+08:00",
     "next_auto_update": "2026-12-11 07:00 UTC+8",
     "schedule_cron": "42 22 * * * / 47 5 * * 1-5 / 37 13 * * 1-5 (每日 06:42 / 13:47 / 21:37 UTC+8)",
     "revenue_period": "2026年10月（民國115年10月）",
@@ -256,7 +256,7 @@
   "daily_brief": {
     "date_iso": "2026-12-10",
     "date_label": "2026-12-10（週四）每日 07:00 晨報",
-    "updated_at": "2026-12-10 10:40 UTC+8",
+    "updated_at": "2026-12-10 10:43 UTC+8",
     "headline": "每日晨報焦點：連兩年！ChatGPT再成美國下載量最高免費iPhone應用程式　Gemini躍居第二、TikTok排第三",
     "today_event_count": 4,
     "macro_pulse": [
@@ -355,19 +355,19 @@
         "group": "TW",
         "note": "集中市場",
         "decimals": 2,
-        "price": 38990.83,
+        "price": 39037.62,
         "prev_close": 38633.29,
-        "change": 357.54,
-        "change_pct": 0.93,
+        "change": 404.33,
+        "change_pct": 1.05,
         "day_high": 39600.83,
         "day_low": 38738.29,
         "range_5d_high": 39600.83,
         "range_5d_low": 38738.29,
-        "quote_ts": 1796870435,
-        "quote_time": "12/10 10:40",
+        "quote_ts": 1796870605,
+        "quote_time": "12/10 10:43",
         "sparkline": [
           38633.29,
-          38990.83
+          39037.62
         ]
       },
       {
@@ -377,19 +377,19 @@
         "group": "TW",
         "note": "內資中小型",
         "decimals": 2,
-        "price": 311.51,
+        "price": 311.85,
         "prev_close": 302.13,
-        "change": 9.38,
-        "change_pct": 3.1,
+        "change": 9.72,
+        "change_pct": 3.22,
         "day_high": 313.83,
         "day_low": 305.22,
         "range_5d_high": 313.83,
         "range_5d_low": 305.22,
-        "quote_ts": 1796870400,
-        "quote_time": "12/10 10:40",
+        "quote_ts": 1796870580,
+        "quote_time": "12/10 10:43",
         "sparkline": [
           302.13,
-          311.51
+          311.85
         ]
       },
       {
@@ -443,19 +443,19 @@
         "group": "MACRO",
         "note": "全球流動性",
         "decimals": 2,
-        "price": 104.69,
+        "price": 104.68,
         "prev_close": 104.65,
-        "change": 0.04,
-        "change_pct": 0.04,
+        "change": 0.02,
+        "change_pct": 0.02,
         "day_high": 104.72,
         "day_low": 104.56,
         "range_5d_high": 104.72,
         "range_5d_low": 104.56,
-        "quote_ts": 1796869836,
-        "quote_time": "12/10 10:30",
+        "quote_ts": 1796870004,
+        "quote_time": "12/10 10:33",
         "sparkline": [
           104.65,
-          104.69
+          104.68
         ]
       },
       {
@@ -629,7 +629,7 @@
         "code": "TW · FX · BOND",
         "tone": "amber",
         "title": "台股・ADR・匯率債市脈動",
-        "body": "美元／台幣 33.015（-0.00%）；美元指數 104.69（+0.04%）；20年美債 ETF（TLT）$81.07（+0.86%）；台積電 ADR $341.43（+1.12%）；台股加權 38,990.83（+0.93%）。"
+        "body": "美元／台幣 33.015（-0.00%）；美元指數 104.68（+0.02%）；20年美債 ETF（TLT）$81.07（+0.86%）；台積電 ADR $341.43（+1.12%）；台股加權 39,037.62（+1.05%）。"
       },
       {
         "code": "MACRO · NEXT",
@@ -1921,10 +1921,10 @@
     "high_impact_count": 4,
     "week_event_count": 7,
     "spcx_focus": "SpaceX（SPCX）最新報價 $137.98（+2.11%），五日區間 $126.88–$140.76。焦點鎖定 TSLA 合併傳聞窗口與台股低軌衛星鏈（華通 2313、昇達科 3491、台光電 2383）營運兌現。",
-    "ai_semis_focus": "費半最新報 9,228.14（+3.29%）、台股加權 38,990.83（+0.93%）。 關注北美雲端巨頭 AI 資本支出、光通訊／ASIC 財報財測與出口管制政策表態。",
+    "ai_semis_focus": "費半最新報 9,228.14（+3.29%）、台股加權 39,037.62（+1.05%）。 關注北美雲端巨頭 AI 資本支出、光通訊／ASIC 財報財測與出口管制政策表態。",
     "tw_focus": "台股進入月營收關鍵驗證期，追蹤榜單年增領先標的：世芯-KY(3661) YoY +515.8%、台光電(2383) YoY +203.1%、聯亞(3081) YoY +183.0%；同步鎖定重點法說會對 2027 產能與毛利率指引。",
     "generated_by": "Quant-Rule AI Brief Engine",
-    "generated_at": "2026-12-10 10:40 UTC+8"
+    "generated_at": "2026-12-10 10:43 UTC+8"
   },
   "market_strip": [
     {
@@ -1934,19 +1934,19 @@
       "short": "TAIEX",
       "market": "TW",
       "decimals": 2,
-      "price": 38990.83,
+      "price": 39037.62,
       "prev_close": 38633.29,
-      "change": 357.54,
-      "change_pct": 0.93,
+      "change": 404.33,
+      "change_pct": 1.05,
       "day_high": 39600.83,
       "day_low": 38738.29,
       "range_5d_high": 39600.83,
       "range_5d_low": 38738.29,
-      "quote_ts": 1796870435,
-      "quote_time": "12/10 10:40",
+      "quote_ts": 1796870605,
+      "quote_time": "12/10 10:43",
       "sparkline": [
         38633.29,
-        38990.83
+        39037.62
       ]
     },
     {
@@ -2094,19 +2094,19 @@
       "short": "2330",
       "market": "TW",
       "decimals": 0,
-      "price": 2115.0,
+      "price": 2120.0,
       "prev_close": 2120.0,
-      "change": 0.0,
-      "change_pct": 0.0,
+      "change": 5.0,
+      "change_pct": 0.24,
       "day_high": 2160.0,
       "day_low": 2110.0,
       "range_5d_high": 2160.0,
       "range_5d_low": 2110.0,
-      "quote_ts": 1796870437,
-      "quote_time": "12/10 10:40",
+      "quote_ts": 1796870594,
+      "quote_time": "12/10 10:43",
       "sparkline": [
         2120.0,
-        2115.0
+        2120.0
       ]
     }
   ],
@@ -2242,8 +2242,8 @@
         "name": "昇達科",
         "role": "低軌衛星微波／毫米波關鍵元件",
         "exchange": "TPEx",
-        "price": 1570.0,
-        "change_pct": 1.29,
+        "price": 1575.0,
+        "change_pct": 1.61,
         "rev_billion": 2.75,
         "yoy_pct": 20.05,
         "mom_pct": -5.81
@@ -2266,8 +2266,8 @@
         "name": "啟碁",
         "role": "Starlink 地面接收路由器與網通設備",
         "exchange": "TWSE",
-        "price": 211.5,
-        "change_pct": 7.09,
+        "price": 212.0,
+        "change_pct": 7.34,
         "rev_billion": 168.58,
         "yoy_pct": 77.78,
         "mom_pct": 4.85
@@ -2290,8 +2290,8 @@
         "name": "金像電",
         "role": "高速交換器與資料中心／衛星用多層板",
         "exchange": "TWSE",
-        "price": 736.0,
-        "change_pct": -1.08,
+        "price": 738.0,
+        "change_pct": -0.81,
         "rev_billion": 99.13,
         "yoy_pct": 76.18,
         "mom_pct": 6.36
