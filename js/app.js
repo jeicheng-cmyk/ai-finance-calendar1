@@ -392,8 +392,223 @@
       }
     }
 
+    renderFearGreed();
     renderMacroPulse();
     renderDailyNews();
+  }
+
+  function fgMetaByScore(score) {
+    const s = Number(score);
+    if (!Number.isFinite(s)) return { cls: "neutral", color: "#eab308", zh: "中性" };
+    if (s < 25) return { cls: "extreme-fear", color: "#ef4444", zh: "極度恐懼" };
+    if (s < 45) return { cls: "fear", color: "#f97316", zh: "恐懼" };
+    if (s <= 55) return { cls: "neutral", color: "#eab308", zh: "中性" };
+    if (s <= 75) return { cls: "greed", color: "#22c55e", zh: "貪婪" };
+    return { cls: "extreme-greed", color: "#10b981", zh: "極度貪婪" };
+  }
+
+  function renderFgGaugeSvg(score) {
+    const clamped = Math.max(0, Math.min(100, Number(score) || 0));
+    const cx = 105;
+    const cy = 100;
+    const r = 78;
+
+    const polar = (val, rad = r) => {
+      const angleRad = Math.PI * (1 - val / 100);
+      return [cx + rad * Math.cos(angleRad), cy - rad * Math.sin(angleRad)];
+    };
+
+    const arcPath = (v1, v2) => {
+      const [x1, y1] = polar(v1);
+      const [x2, y2] = polar(v2);
+      return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    };
+
+    const segments = [
+      { from: 0, to: 24.5, color: "#ef4444" },
+      { from: 25.5, to: 44.5, color: "#f97316" },
+      { from: 45.5, to: 54.5, color: "#eab308" },
+      { from: 55.5, to: 74.5, color: "#22c55e" },
+      { from: 75.5, to: 100, color: "#10b981" },
+    ];
+
+    const [nx, ny] = polar(clamped, r - 12);
+    const meta = fgMetaByScore(clamped);
+
+    return `
+      <svg class="fg-dial-svg" viewBox="0 0 210 116" aria-label="恐懼與貪婪儀表板 ${clamped.toFixed(1)}">
+        ${segments
+          .map(
+            (seg) =>
+              `<path d="${arcPath(seg.from, seg.to)}" fill="none" stroke="${seg.color}" stroke-width="14" stroke-linecap="butt" opacity="0.88" />`
+          )
+          .join("")}
+        <text x="16" y="114" fill="#66758a" font-size="10" font-family="JetBrains Mono, monospace">0</text>
+        <text x="98" y="14" fill="#66758a" font-size="10" font-family="JetBrains Mono, monospace">50</text>
+        <text x="180" y="114" fill="#66758a" font-size="10" font-family="JetBrains Mono, monospace">100</text>
+        <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#edf2f7" stroke-width="3" stroke-linecap="round" />
+        <circle cx="${cx}" cy="${cy}" r="6" fill="${meta.color}" stroke="#edf2f7" stroke-width="2" />
+      </svg>
+    `;
+  }
+
+  function renderFgSparklineSvg(history) {
+    if (!Array.isArray(history) || history.length < 2) return "";
+    const pts = history.map((h) => Number(h.score ?? h)).filter(Number.isFinite);
+    if (pts.length < 2) return "";
+    const w = 188;
+    const h = 58;
+    const padX = 4;
+    const padY = 6;
+    const innerW = w - padX * 2;
+    const innerH = h - padY * 2;
+
+    const coords = pts.map((v, idx) => {
+      const x = padX + (idx / (pts.length - 1)) * innerW;
+      const y = padY + innerH - (Math.max(0, Math.min(100, v)) / 100) * innerH;
+      return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+    });
+
+    const lastVal = pts[pts.length - 1];
+    const strokeColor = fgMetaByScore(lastVal).color;
+    const midY = (padY + innerH * 0.5).toFixed(1);
+    const poly = coords.map(([x, y]) => `${x},${y}`).join(" ");
+    const area =
+      `M ${coords[0][0]} ${h - padY} ` +
+      coords.map(([x, y]) => `L ${x} ${y}`).join(" ") +
+      ` L ${coords[coords.length - 1][0]} ${h - padY} Z`;
+    const last = coords[coords.length - 1];
+
+    return `
+      <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" aria-hidden="true">
+        <line x1="${padX}" y1="${midY}" x2="${w - padX}" y2="${midY}" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 3" />
+        <path d="${area}" fill="${strokeColor}" opacity="0.14" />
+        <polyline points="${poly}" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="${last[0]}" cy="${last[1]}" r="3" fill="${strokeColor}" />
+      </svg>
+    `;
+  }
+
+  function renderFearGreed() {
+    const panel = $("#fear-greed-panel");
+    const updLbl = $("#fg-updated-label");
+    if (!panel) return;
+
+    const fg = state.data.fear_greed || (state.data.daily_brief && state.data.daily_brief.fear_greed) || {};
+    const cnn = fg.cnn_stock;
+    const crypto = fg.crypto;
+
+    if (!cnn) {
+      panel.innerHTML = '<div class="empty-state">暫無恐懼與貪婪指數資料，請稍後點擊「即時刷新報價」重試。</div>';
+      return;
+    }
+
+    if (updLbl) {
+      updLbl.textContent = cnn.updated_tw ? `CNN 最新更新：${cnn.updated_tw}` : "CNN Business 即時市場情緒";
+    }
+
+    const meta = fgMetaByScore(cnn.score);
+    const delta = Number(cnn.delta_1d || 0);
+    const deltaSign = delta > 0 ? "+" : "";
+    const hist30 = cnn.history_30d || [];
+    const rangeTxt =
+      hist30.length >= 2 ? `${hist30[0].date} – ${hist30[hist30.length - 1].date}` : "近 30 日";
+
+    const histRows = [
+      { label: "前日收盤", val: cnn.previous_close },
+      { label: "一週前", val: cnn.previous_1_week },
+      { label: "一個月前", val: cnn.previous_1_month },
+      { label: "一年前", val: cnn.previous_1_year },
+    ];
+
+    const subs = cnn.sub_indicators || [];
+    const subsHtml = subs.length
+      ? subs
+          .map((sub) => {
+            const sm = fgMetaByScore(sub.score);
+            const pctW = Math.max(4, Math.min(100, Number(sub.score) || 0));
+            return `
+              <div class="fg-sub-row" title="${escHtml(sub.desc || sub.name)}">
+                <span class="fg-sub-name">${escHtml(sub.name)}</span>
+                <div class="fg-bar-track">
+                  <div class="fg-bar-fill" style="width:${pctW.toFixed(0)}%;background:${sm.color}"></div>
+                </div>
+                <span class="fg-sub-score">${formatNumber(sub.score, 1)}</span>
+                <span class="fg-pill fg-pill--${sm.cls}">${escHtml(sub.rating_zh || sm.zh)}</span>
+              </div>
+            `;
+          })
+          .join("")
+      : '<div class="mono-dim">子指標資料更新中</div>';
+
+    let cryptoHtml = "";
+    if (crypto && Number.isFinite(Number(crypto.score))) {
+      const cm = fgMetaByScore(crypto.score);
+      const cd = Number(crypto.delta_1d || 0);
+      const cdSign = cd > 0 ? "+" : "";
+      cryptoHtml = `
+        <div class="fg-crypto-bar">
+          <div class="fg-crypto-left">
+            <span class="col-code col-code--neutral">CRYPTO F&amp;G</span>
+            <span class="fg-crypto-label">加密市場風險情緒</span>
+            <span class="fg-crypto-score">${formatNumber(crypto.score, 0)}</span>
+            <span class="fg-pill fg-pill--${cm.cls}">${escHtml(crypto.rating_zh || cm.zh)}</span>
+            <span class="mono-dim">日變動 ${cdSign}${cd.toFixed(0)}</span>
+          </div>
+          <a class="fg-subs-link" href="${escHtml(crypto.url || "https://alternative.me/crypto/fear-and-greed-index/")}" target="_blank" rel="noopener noreferrer">
+            Alternative.me ↗
+          </a>
+        </div>
+      `;
+    }
+
+    panel.innerHTML = `
+      <div class="fg-card">
+        <div class="fg-gauge-wrap">
+          <div class="fg-dial-box">
+            ${renderFgGaugeSvg(cnn.score)}
+            <div class="fg-score-row">
+              <span class="fg-score-val">${formatNumber(cnn.score, 1)}</span>
+              <span class="fg-pill fg-pill--${meta.cls}">${escHtml(cnn.rating_zh || meta.zh)}</span>
+              <span class="fg-score-delta">日變動 ${deltaSign}${delta.toFixed(1)}</span>
+            </div>
+          </div>
+          <div class="fg-trend-box">
+            <div class="fg-trend-head">
+              <span>近 30 日情緒走勢</span>
+              <span class="mono-dim">${escHtml(rangeTxt)}</span>
+            </div>
+            ${renderFgSparklineSvg(hist30)}
+          </div>
+        </div>
+
+        <div class="fg-history-grid">
+          ${histRows
+            .map((h) => {
+              const hm = fgMetaByScore(h.val);
+              return `
+                <div class="fg-hist-item">
+                  <span class="fg-hist-label">${escHtml(h.label)}</span>
+                  <span class="fg-hist-val" style="color:${hm.color}">${formatNumber(h.val, 1)}</span>
+                  <span class="mono-dim">${escHtml(hm.zh)}</span>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+
+      <div class="fg-card">
+        <div class="fg-subs-head">
+          <span class="fg-subs-title">CNN 七大市場情緒子指標（0 極度恐懼 — 100 極度貪婪）</span>
+          <a class="fg-subs-link" href="${escHtml(cnn.url || "https://edition.cnn.com/markets/fear-and-greed")}" target="_blank" rel="noopener noreferrer">
+            CNN 官方來源 ↗
+          </a>
+        </div>
+        <div class="fg-subs-list">${subsHtml}</div>
+        ${cryptoHtml}
+      </div>
+    `;
   }
 
   // ========================================================================
@@ -1025,6 +1240,7 @@
     if (refreshBtn) {
       refreshBtn.addEventListener("click", () => {
         refreshLiveQuotes({ silent: false });
+        refreshLiveFearGreed();
       });
     }
   }
@@ -1223,6 +1439,113 @@
     }
   }
 
+  const CNN_SUB_LABELS = [
+    ["market_momentum_sp500", "標普 500 動能", "S&P 500 相對 125 日均線"],
+    ["stock_price_strength", "股價強度", "NYSE 52 週新高／新低比"],
+    ["stock_price_breadth", "股價廣度", "麥克連成交量廣度指標"],
+    ["put_call_options", "選擇權 Put/Call", "5 日賣權／買權避險比"],
+    ["market_volatility_vix", "市場波動率 VIX", "VIX 與 50 日均線乖離"],
+    ["junk_bond_demand", "垃圾債需求", "高收益債與投資級債利差"],
+    ["safe_haven_demand", "避險需求", "股債近 20 日報酬差"],
+  ];
+
+  async function refreshLiveFearGreed() {
+    if (!state.data) return;
+    if (!state.data.fear_greed) state.data.fear_greed = {};
+    let updated = false;
+
+    try {
+      const resp = await fetch("https://production.dataviz.cnn.io/index/fearandgreed/graphdata", {
+        cache: "no-store",
+      });
+      if (resp.ok) {
+        const cnn = await resp.json();
+        const fg = cnn && cnn.fear_and_greed;
+        const score = fg ? Number(fg.score) : NaN;
+        if (Number.isFinite(score) && score >= 0) {
+          const prevClose = Number.isFinite(Number(fg.previous_close)) ? Number(fg.previous_close) : score;
+          const tsMs = fg.timestamp ? Date.parse(fg.timestamp) : NaN;
+          let updTw = "";
+          if (Number.isFinite(tsMs)) {
+            const qt = formatTaipeiQuoteTime(tsMs / 1000);
+            const yr = new Date(tsMs).getUTCFullYear();
+            updTw = qt ? `${yr}-${qt.replace("/", "-")} UTC+8` : "";
+          }
+          const subIndicators = CNN_SUB_LABELS.map(([key, name, desc]) => {
+            const sub = cnn[key];
+            if (!sub || sub.score === undefined || sub.score === null) return null;
+            const s = Number(Number(sub.score).toFixed(1));
+            const sm = fgMetaByScore(s);
+            return { key, name, desc, score: s, rating: sub.rating || sm.cls, rating_zh: sm.zh };
+          }).filter(Boolean);
+
+          const histRaw = (cnn.fear_and_greed_historical && cnn.fear_and_greed_historical.data) || [];
+          const history30d = histRaw.slice(-30).map((pt) => {
+            const qt = formatTaipeiQuoteTime(Number(pt.x) / 1000);
+            return {
+              date: qt ? qt.slice(0, 5) : "",
+              score: Number(Number(pt.y).toFixed(1)),
+            };
+          });
+
+          const m = fgMetaByScore(score);
+          state.data.fear_greed.cnn_stock = {
+            score: Number(score.toFixed(1)),
+            rating: fg.rating || m.cls,
+            rating_zh: m.zh,
+            delta_1d: Number((score - prevClose).toFixed(1)),
+            previous_close: Number(prevClose.toFixed(1)),
+            previous_1_week: Number(Number(fg.previous_1_week ?? score).toFixed(1)),
+            previous_1_month: Number(Number(fg.previous_1_month ?? score).toFixed(1)),
+            previous_1_year: Number(Number(fg.previous_1_year ?? score).toFixed(1)),
+            timestamp_iso: fg.timestamp || "",
+            updated_tw: updTw,
+            sub_indicators: subIndicators,
+            history_30d: history30d,
+            source: "CNN Business Fear & Greed Index",
+            url: "https://edition.cnn.com/markets/fear-and-greed",
+          };
+          updated = true;
+        }
+      }
+    } catch (err) {
+      console.warn("Live CNN Fear & Greed refresh skipped:", err);
+    }
+
+    try {
+      const resp = await fetch("https://api.alternative.me/fng/?limit=7", { cache: "no-store" });
+      if (resp.ok) {
+        const alt = await resp.json();
+        const rows = (alt && alt.data) || [];
+        if (rows.length) {
+          const val = Number(rows[0].value);
+          const prev = rows.length > 1 ? Number(rows[1].value) : val;
+          if (Number.isFinite(val)) {
+            const cm = fgMetaByScore(val);
+            state.data.fear_greed.crypto = {
+              score: val,
+              rating: rows[0].value_classification || cm.cls,
+              rating_zh: cm.zh,
+              delta_1d: Number((val - prev).toFixed(1)),
+              previous_close: prev,
+              updated_tw: formatTaipeiQuoteTime(Number(rows[0].timestamp)),
+              history_7d: rows.map((r) => Number(r.value)).reverse(),
+              source: "Alternative.me Crypto Fear & Greed",
+              url: "https://alternative.me/crypto/fear-and-greed-index/",
+            };
+            updated = true;
+          }
+        }
+      }
+    } catch (err) {
+      console.warn("Live Crypto Fear & Greed refresh skipped:", err);
+    }
+
+    if (updated) {
+      renderFearGreed();
+    }
+  }
+
   async function init() {
     applyColorMode(state.colorMode);
     bindEvents();
@@ -1242,8 +1565,9 @@
       renderConferences();
       renderNews();
 
-      // Immediately fetch real-time quotes directly from Cnyes in browser, then auto-refresh every 60s
+      // Immediately fetch real-time quotes & Fear & Greed directly in browser, then auto-refresh every 60s
       refreshLiveQuotes({ silent: true });
+      refreshLiveFearGreed();
       setInterval(() => {
         if (!document.hidden) {
           refreshLiveQuotes({ silent: true });

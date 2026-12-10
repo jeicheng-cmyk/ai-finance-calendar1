@@ -2038,9 +2038,263 @@ body {
 }
 
 /* ==========================================================================
+   Fear & Greed Index Sentiment Dashboard (CNN Stock + Crypto)
+   ========================================================================== */
+.fg-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.05fr) minmax(0, 1.35fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.fg-card {
+  background: rgba(8, 11, 16, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fg-gauge-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.fg-dial-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 196px;
+  flex: 1;
+}
+
+.fg-dial-svg {
+  width: 210px;
+  height: 118px;
+  overflow: visible;
+}
+
+.fg-score-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: -10px;
+}
+
+.fg-score-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.fg-score-delta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.fg-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  letter-spacing: 0.02em;
+}
+
+.fg-pill--extreme-fear {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.fg-pill--fear {
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.18);
+  border: 1px solid rgba(249, 115, 22, 0.34);
+}
+
+.fg-pill--neutral {
+  color: #fde047;
+  background: rgba(234, 179, 8, 0.16);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+.fg-pill--greed {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.32);
+}
+
+.fg-pill--extreme-greed {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(16, 185, 129, 0.38);
+}
+
+.fg-trend-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 170px;
+  flex: 1;
+}
+
+.fg-trend-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.fg-history-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.fg-hist-item {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fg-hist-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.fg-hist-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.fg-subs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fg-subs-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.fg-subs-link {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-cyan);
+  text-decoration: none;
+}
+
+.fg-subs-link:hover {
+  text-decoration: underline;
+}
+
+.fg-subs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fg-sub-row {
+  display: grid;
+  grid-template-columns: 124px 1fr 42px 68px;
+  align-items: center;
+  gap: 10px;
+}
+
+.fg-sub-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fg-bar-track {
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.fg-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+
+.fg-sub-score {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+  color: var(--text-primary);
+}
+
+.fg-crypto-bar {
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fg-crypto-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fg-crypto-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.fg-crypto-score {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1180px) {
+  .fg-layout {
+    grid-template-columns: 1fr;
+  }
   .macro-pulse-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -2061,6 +2315,13 @@ body {
 @media (max-width: 860px) {
   .daily-section {
     padding: 16px;
+  }
+  .fg-history-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fg-sub-row {
+    grid-template-columns: 108px 1fr 36px 64px;
+    gap: 6px;
   }
   .macro-pulse-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

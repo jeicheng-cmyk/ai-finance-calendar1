@@ -837,11 +837,165 @@ def build_daily_morning_brief(
     return morning_brief
 
 
+CNN_FG_SUB_LABELS = [
+    ("market_momentum_sp500", "標普 500 動能", "S&P 500 相對 125 日均線"),
+    ("stock_price_strength", "股價強度", "NYSE 52 週新高／新低比"),
+    ("stock_price_breadth", "股價廣度", "麥克連成交量廣度指標"),
+    ("put_call_options", "選擇權 Put/Call", "5 日賣權／買權避險比"),
+    ("market_volatility_vix", "市場波動率 VIX", "VIX 與 50 日均線乖離"),
+    ("junk_bond_demand", "垃圾債需求", "高收益債與投資級債利差"),
+    ("safe_haven_demand", "避險需求", "股債近 20 日報酬差"),
+]
+
+
+def rating_to_zh(rating: str) -> str:
+    r = str(rating or "").strip().lower()
+    mapping = {
+        "extreme fear": "極度恐懼",
+        "fear": "恐懼",
+        "neutral": "中性",
+        "greed": "貪婪",
+        "extreme greed": "極度貪婪",
+    }
+    return mapping.get(r, rating or "中性")
+
+
+def score_to_rating_en(score: float) -> str:
+    if score < 25:
+        return "extreme fear"
+    if score < 45:
+        return "fear"
+    if score <= 55:
+        return "neutral"
+    if score <= 75:
+        return "greed"
+    return "extreme greed"
+
+
+def fetch_fear_and_greed(fallback: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Fetch CNN US Stock Fear & Greed Index (with 7 sub-indicators + 30d history) & Crypto F&G."""
+    result: dict[str, Any] = dict(fallback) if isinstance(fallback, dict) else {}
+
+    # 1. CNN Business Fear & Greed Index (US Stock Market)
+    try:
+        cnn_data = fetch_json(
+            "https://production.dataviz.cnn.io/index/fearandgreed/graphdata",
+            timeout=12,
+            extra_headers={
+                "Accept-Language": "en-US,en;q=0.9",
+                "Referer": "https://www.cnn.com/markets/fear-and-greed",
+            },
+        )
+        fg = cnn_data.get("fear_and_greed") or {}
+        score = safe_float(fg.get("score"), -1.0)
+        if score >= 0:
+            rating_en = str(fg.get("rating") or score_to_rating_en(score)).strip().lower()
+            prev_close = round(safe_float(fg.get("previous_close"), score), 1)
+            prev_1w = round(safe_float(fg.get("previous_1_week"), score), 1)
+            prev_1m = round(safe_float(fg.get("previous_1_month"), score), 1)
+            prev_1y = round(safe_float(fg.get("previous_1_year"), score), 1)
+            ts_raw = str(fg.get("timestamp") or "")
+            updated_tw = ""
+            if ts_raw:
+                try:
+                    parsed = dt.datetime.fromisoformat(ts_raw.replace("Z", "+00:00"))
+                    updated_tw = parsed.astimezone(TZ_TAIPEI).strftime("%Y-%m-%d %H:%M UTC+8")
+                except ValueError:
+                    updated_tw = ts_raw
+
+            sub_indicators = []
+            for key, zh_name, desc in CNN_FG_SUB_LABELS:
+                sub = cnn_data.get(key)
+                if isinstance(sub, dict) and sub.get("score") is not None:
+                    sub_score = round(safe_float(sub.get("score")), 1)
+                    sub_rating = str(sub.get("rating") or score_to_rating_en(sub_score)).strip().lower()
+                    sub_indicators.append({
+                        "key": key,
+                        "name": zh_name,
+                        "desc": desc,
+                        "score": sub_score,
+                        "rating": sub_rating,
+                        "rating_zh": rating_to_zh(sub_rating),
+                    })
+
+            hist_raw = (cnn_data.get("fear_and_greed_historical") or {}).get("data") or []
+            history_30d = []
+            for pt in hist_raw[-30:]:
+                if isinstance(pt, dict) and pt.get("y") is not None:
+                    x_ms = safe_float(pt.get("x"), 0)
+                    d_str = (
+                        dt.datetime.fromtimestamp(x_ms / 1000.0, TZ_TAIPEI).strftime("%m/%d")
+                        if x_ms > 1e11
+                        else ""
+                    )
+                    history_30d.append({
+                        "date": d_str,
+                        "score": round(safe_float(pt.get("y")), 1),
+                    })
+
+            result["cnn_stock"] = {
+                "score": round(score, 1),
+                "rating": rating_en,
+                "rating_zh": rating_to_zh(rating_en),
+                "delta_1d": round(score - prev_close, 1),
+                "previous_close": prev_close,
+                "previous_1_week": prev_1w,
+                "previous_1_month": prev_1m,
+                "previous_1_year": prev_1y,
+                "timestamp_iso": ts_raw,
+                "updated_tw": updated_tw,
+                "sub_indicators": sub_indicators,
+                "history_30d": history_30d,
+                "source": "CNN Business Fear & Greed Index",
+                "url": "https://edition.cnn.com/markets/fear-and-greed",
+            }
+    except Exception as exc:
+        print(f"[WARN] CNN Fear & Greed fetch failed: {exc}", file=sys.stderr)
+
+    # 2. Alternative.me Crypto Fear & Greed Index (Cross-market risk sentiment)
+    try:
+        alt_data = fetch_json("https://api.alternative.me/fng/?limit=7", timeout=10)
+        rows = alt_data.get("data") or []
+        if rows and isinstance(rows[0], dict):
+            cur = rows[0]
+            val = round(safe_float(cur.get("value")), 1)
+            cls_en = str(cur.get("value_classification") or score_to_rating_en(val)).strip().lower()
+            prev_val = round(safe_float(rows[1].get("value"), val), 1) if len(rows) > 1 else val
+            ts_sec = int(safe_float(cur.get("timestamp"), 0))
+            upd_tw = (
+                dt.datetime.fromtimestamp(ts_sec, TZ_TAIPEI).strftime("%Y-%m-%d %H:%M UTC+8")
+                if ts_sec > 1_000_000_000
+                else ""
+            )
+            hist_7d = [round(safe_float(r.get("value")), 1) for r in reversed(rows)]
+            result["crypto"] = {
+                "score": val,
+                "rating": cls_en,
+                "rating_zh": rating_to_zh(cls_en),
+                "delta_1d": round(val - prev_val, 1),
+                "previous_close": prev_val,
+                "updated_tw": upd_tw,
+                "history_7d": hist_7d,
+                "source": "Alternative.me Crypto Fear & Greed",
+                "url": "https://alternative.me/crypto/fear-and-greed-index/",
+            }
+    except Exception as exc:
+        print(f"[WARN] Crypto Fear & Greed fetch failed: {exc}", file=sys.stderr)
+
+    return result
+
+
 def main() -> None:
     now_tw = dt.datetime.now(TZ_TAIPEI)
     print(f"[INFO] Updating TW-US Daily Macro, News & AI Finance Calendar at {now_tw.isoformat()}")
 
     curated = json.loads(CURATED_PATH.read_text(encoding="utf-8"))
+    prev_payload: dict[str, Any] = {}
+    if OUTPUT_PATH.exists():
+        try:
+            prev_payload = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            prev_payload = {}
 
     # 1. Batch-fetch all US, TW & Macro quotes in one reliable Cnyes API call
     all_cnyes_syms = (
@@ -917,8 +1071,12 @@ def main() -> None:
     news = fetch_market_news()
     daily_news = fetch_daily_briefing_news()
 
-    # 7. Daily 07:00 Morning Brief + AI Weekly Brief
+    # 7. CNN US Stock & Crypto Fear & Greed Index
+    fear_greed = fetch_fear_and_greed(prev_payload.get("fear_greed"))
+
+    # 8. Daily 07:00 Morning Brief + AI Weekly Brief
     daily_brief = build_daily_morning_brief(now_tw, macro_pulse, events, daily_news)
+    daily_brief["fear_greed"] = fear_greed
     ai_brief = build_ai_brief(now_tw, market_strip, spcx_quote, tw_revenues, events, windows)
 
     day_of_month = now_tw.day
@@ -934,10 +1092,11 @@ def main() -> None:
             "updated_at": now_tw.strftime("%Y-%m-%d %H:%M UTC+8"),
             "updated_iso": now_tw.isoformat(),
             "next_auto_update": compute_next_daily_0700(now_tw),
-            "schedule_cron": "0 23 * * * (每日上午 07:00 UTC+8)",
+            "schedule_cron": "42 22 * * * / 47 5 * * 1-5 / 37 13 * * 1-5 (每日 06:42 / 13:47 / 21:37 UTC+8)",
             "revenue_period": revenue_period,
             "revenue_window_status": rev_status,
             "sources": [
+                "CNN Business Fear & Greed Index / Alternative.me Crypto F&G",
                 "鉅亨網 Cnyes Market Quote & Charting API (股市／外匯／美債黃金原油)",
                 "鉅亨網 Cnyes 即時新聞 API (頭條／國際總經／台灣總經／美股／台股／匯率債市)",
                 "TWSE 臺灣證交所 OpenAPI (t187ap05_L / t187ap04_L)",
@@ -945,6 +1104,7 @@ def main() -> None:
             ],
         },
         "windows": windows,
+        "fear_greed": fear_greed,
         "daily_brief": daily_brief,
         "ai_brief": ai_brief,
         "market_strip": market_strip,
@@ -962,8 +1122,10 @@ def main() -> None:
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    cnn_fg = fear_greed.get("cnn_stock") or {}
     print(
         f"[OK] Generated {OUTPUT_PATH} — "
+        f"CNN F&G={cnn_fg.get('score')} ({cnn_fg.get('rating_zh')}), "
         f"{len(macro_pulse)} macro indicators, {len(daily_news.get('all', []))} daily news, "
         f"{len(market_strip)} indices, {len(spcx_peers_out)} SPCX peers, "
         f"{len(events)} events, {len(conferences)} TW conferences, "
