@@ -704,12 +704,6 @@ body {
   font-weight: 600;
 }
 
-.filter-chip--spcx.active {
-  background: var(--accent-cyan-bg);
-  border-color: rgba(56, 189, 248, 0.4);
-  color: var(--accent-cyan);
-}
-
 .filter-right {
   display: flex;
   align-items: center;
@@ -862,16 +856,8 @@ body {
   transform: translateY(-1px);
 }
 
-.event-card--spcx {
-  border-left: 3px solid var(--accent-cyan);
-}
-
 .event-card--high {
   border-left: 3px solid var(--accent-amber);
-}
-
-.event-card--spcx.event-card--high {
-  border-left: 3px solid var(--accent-cyan);
 }
 
 .event-card__top {
@@ -912,11 +898,6 @@ body {
 .badge--TW {
   background: rgba(16, 185, 129, 0.14);
   color: #6ee7b7;
-}
-
-.badge--SPCX {
-  background: var(--accent-cyan-bg);
-  color: var(--accent-cyan);
 }
 
 .badge--cat {
@@ -1004,10 +985,6 @@ body {
   border-color: var(--border-strong);
 }
 
-.timeline-row--spcx {
-  border-left: 3px solid var(--accent-cyan);
-}
-
 .timeline-row--high {
   border-left: 3px solid var(--accent-amber);
 }
@@ -1022,143 +999,6 @@ body {
   color: var(--text-muted);
 }
 
-/* ==========================================================================
-   SPCX SpaceX Radar & Taiwan LEO Supply Chain
-   ========================================================================== */
-.spcx-layout {
-  display: grid;
-  grid-template-columns: 1.05fr 1.25fr;
-  gap: 16px;
-}
-
-.spcx-hero-card,
-.spcx-chain-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-top-color: var(--border-top-highlight);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  box-shadow: var(--shadow-card);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.spcx-quote-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.spcx-ticker-line {
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
-  flex-wrap: wrap;
-}
-
-.spcx-symbol {
-  font-family: var(--font-mono);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--accent-cyan);
-  letter-spacing: 0.02em;
-}
-
-.spcx-exchange {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.spcx-price-row {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-top: 6px;
-}
-
-.spcx-price {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.spcx-change {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 5px;
-}
-
-.spcx-change.val-up {
-  background: var(--up-bg);
-}
-
-.spcx-change.val-down {
-  background: var(--down-bg);
-}
-
-.spcx-sparkline {
-  width: 150px;
-  height: 54px;
-  flex-shrink: 0;
-}
-
-.spcx-range-row {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  background: rgba(8, 11, 16, 0.55);
-  border: 1px solid var(--border-subtle);
-}
-
-.range-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.range-stat--right {
-  text-align: right;
-}
-
-.stat-label {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.stat-val {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.range-bar-track {
-  position: relative;
-  height: 6px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.range-bar-marker {
-  position: absolute;
-  top: 50%;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent-cyan);
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 8px rgba(56, 189, 248, 0.65);
-}
-
 .sub-label {
   font-size: 11.5px;
   font-weight: 700;
@@ -1166,178 +1006,6 @@ body {
   color: var(--text-muted);
   text-transform: uppercase;
   margin-bottom: 8px;
-}
-
-.peers-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
-
-.peer-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 9px 11px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface-2);
-  border: 1px solid var(--border-subtle);
-}
-
-.peer-sym {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.peer-role {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.peer-price-box {
-  text-align: right;
-}
-
-.peer-price {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.peer-pct {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
-}
-
-.catalysts-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.catalyst-item {
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  background: rgba(8, 11, 16, 0.55);
-  border: 1px solid var(--border-subtle);
-}
-
-.catalyst-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-
-.catalyst-date {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--accent-cyan);
-  font-weight: 600;
-}
-
-.catalyst-status {
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: var(--accent-amber-bg);
-  color: var(--accent-amber);
-}
-
-.catalyst-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 3px;
-}
-
-.catalyst-detail {
-  font-size: 12px;
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
-/* Taiwan Supply Chain Cards */
-.card-header-inline {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.card-title {
-  margin: 0;
-  font-size: 15.5px;
-  font-weight: 700;
-}
-
-.card-subtitle {
-  margin: 3px 0 0;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.tw-chain-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.chain-item {
-  background: var(--bg-surface-2);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 13px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  transition: border-color 0.15s ease, background 0.15s ease;
-}
-
-.chain-item:hover {
-  border-color: rgba(56, 189, 248, 0.35);
-  background: var(--bg-surface-hover);
-}
-
-.chain-item__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.chain-code {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--accent-cyan);
-}
-
-.chain-name {
-  font-size: 14.5px;
-  font-weight: 700;
-  margin-left: 5px;
-}
-
-.chain-role {
-  font-size: 12px;
-  color: var(--text-secondary);
-  line-height: 1.45;
-}
-
-.chain-metrics {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 8px;
-  border-top: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
-  font-size: 12px;
 }
 
 /* ==========================================================================
@@ -1459,11 +1127,6 @@ body {
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-secondary);
   white-space: nowrap;
-}
-
-.sector-pill--spcx {
-  background: var(--accent-cyan-bg);
-  color: var(--accent-cyan);
 }
 
 .yoy-cell {
@@ -2634,9 +2297,6 @@ body {
   .calendar-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .spcx-layout {
-    grid-template-columns: 1fr;
-  }
   .conferences-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2683,7 +2343,6 @@ body {
     grid-template-columns: 1fr;
     gap: 6px;
   }
-  .tw-chain-grid,
   .conferences-grid,
   .news-grid {
     grid-template-columns: 1fr;

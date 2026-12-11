@@ -33,7 +33,6 @@
     MSFT: "微軟",
     QQQ: "那指 100 ETF",
     SPY: "標普 500 ETF",
-    SPCX: "SpaceX",
     TSM: "台積電 ADR",
   };
 
@@ -297,7 +296,7 @@
     $("#brief-heading").textContent = brief.headline || "本週台美股重點事件總覽";
     $("#brief-risk").textContent = `盤勢節奏：${brief.risk_level || "正常"}${brief.vix_reading ? ` · VIX ${brief.vix_reading}` : ""}`;
     $("#brief-events-count").textContent = `本週 ${brief.week_event_count ?? 0} 事件 / ${brief.high_impact_count ?? 0} 高影響`;
-    $("#brief-spcx").textContent = brief.spcx_focus || "—";
+    $("#brief-macro").textContent = brief.macro_focus || "—";
     $("#brief-ai").textContent = brief.ai_semis_focus || "—";
     $("#brief-tw").textContent = brief.tw_focus || "—";
 
@@ -311,7 +310,6 @@
 
     $("#rev-window-badge").textContent = meta.revenue_window_status || "月營收追蹤";
     $("#rev-period-label").textContent = meta.revenue_period || "--";
-    $("#spcx-rev-period").textContent = `營收期別：${(meta.revenue_period || "--").split("（")[0]}`;
   }
 
   // ========================================================================
@@ -847,17 +845,8 @@
       if (activeWin) {
         if (ev.date < activeWin.start || ev.date > activeWin.end) return false;
       }
-      if (state.filterMarket !== "ALL") {
-        if (state.filterMarket === "SPCX") {
-          const isSpcx =
-            ev.market === "SPCX" ||
-            (ev.tickers || []).some((t) => ["SPCX", "TSLA", "2313", "3491"].includes(t)) ||
-            (ev.title + ev.summary).toUpperCase().includes("SPCX") ||
-            (ev.title + ev.summary).includes("低軌衛星");
-          if (!isSpcx) return false;
-        } else if (ev.market !== state.filterMarket) {
-          return false;
-        }
+      if (state.filterMarket !== "ALL" && ev.market !== state.filterMarket) {
+        return false;
       }
       if (state.filterCat !== "ALL" && ev.category !== state.filterCat) {
         return false;
@@ -883,7 +872,6 @@
   }
 
   function buildEventCardHtml(ev) {
-    const spcxCls = ev.market === "SPCX" || (ev.tickers || []).includes("SPCX") ? "event-card--spcx" : "";
     const highCls = ev.impact >= 3 ? "event-card--high" : "";
     const tickersHtml = (ev.tickers || [])
       .slice(0, 4)
@@ -894,7 +882,7 @@
       : "台北時間 UTC+8";
 
     return `
-      <button type="button" class="event-card ${spcxCls} ${highCls}" data-event-id="${escHtml(ev.id)}">
+      <button type="button" class="event-card ${highCls}" data-event-id="${escHtml(ev.id)}">
         <div class="event-card__top">
           <span class="event-time" title="${escHtml(timeTitle)}">${escHtml(ev.time_tw || "全天")}</span>
           <div class="event-badges">
@@ -934,11 +922,10 @@
       container.innerHTML = events
         .map((ev) => {
           const wd = getWeekdayZh(ev.date);
-          const spcxCls = ev.market === "SPCX" ? "timeline-row--spcx" : "";
           const hiCls = ev.impact >= 3 ? "timeline-row--high" : "";
           const usSub = ev.time_us ? `<div class="mono-dim">${escHtml(ev.time_us)}</div>` : "";
           return `
-            <button type="button" class="timeline-row ${spcxCls} ${hiCls}" data-event-id="${escHtml(ev.id)}">
+            <button type="button" class="timeline-row ${hiCls}" data-event-id="${escHtml(ev.id)}">
               <div class="mono">
                 <strong>${escHtml(formatMmDd(ev.date))}</strong> <span class="mono-dim">${wd}</span>
                 <div class="mono-dim">${escHtml(ev.time_tw || "全天")} (UTC+8)</div>
@@ -1000,101 +987,7 @@
   }
 
   // ========================================================================
-  // 3. Render SPCX Spotlight & Taiwan Supply Chain
-  // ========================================================================
-  function renderSpcxModule() {
-    const spcx = state.data.spcx || {};
-    const q = spcx.quote;
-
-    if (q) {
-      $("#spcx-price").textContent = `$${formatNumber(q.price, 2)}`;
-      const chgEl = $("#spcx-change");
-      const sign = q.change >= 0 ? "+" : "";
-      chgEl.textContent = `${sign}${formatNumber(q.change, 2)} (${formatSignedPct(q.change_pct)})`;
-      chgEl.className = `spcx-change ${directionClass(q.change_pct)}`;
-
-      $("#spcx-sparkline").innerHTML = renderSparklineSvg(q.sparkline, q.change_pct, 150, 54);
-      $("#spcx-low").textContent = `$${formatNumber(q.range_5d_low, 2)}`;
-      $("#spcx-high").textContent = `$${formatNumber(q.range_5d_high, 2)}`;
-
-      const span = q.range_5d_high - q.range_5d_low;
-      const pctPos = span > 0 ? Math.max(4, Math.min(96, ((q.price - q.range_5d_low) / span) * 100)) : 50;
-      $("#spcx-range-marker").style.left = `${pctPos}%`;
-    }
-
-    // Peers
-    const peers = spcx.peers || [];
-    $("#spcx-peers").innerHTML = peers
-      .map(
-        (p) => `
-        <div class="peer-card">
-          <div>
-            <div class="peer-sym">${escHtml(p.symbol)}</div>
-            <div class="peer-role">${escHtml(p.role)}</div>
-          </div>
-          <div class="peer-price-box">
-            <div class="peer-price">$${formatNumber(p.price, 2)}</div>
-            <div class="peer-pct ${directionClass(p.change_pct)}">${formatSignedPct(p.change_pct)}</div>
-          </div>
-        </div>
-      `
-      )
-      .join("");
-
-    // Catalysts
-    const cats = spcx.catalysts || [];
-    $("#spcx-catalysts").innerHTML = cats
-      .map(
-        (c) => `
-        <div class="catalyst-item">
-          <div class="catalyst-top">
-            <span class="catalyst-date">${escHtml(c.date)}</span>
-            <span class="catalyst-status">${escHtml(c.status)}</span>
-          </div>
-          <div class="catalyst-title">${escHtml(c.title)}</div>
-          <div class="catalyst-detail">${escHtml(c.detail)}</div>
-        </div>
-      `
-      )
-      .join("");
-
-    // Taiwan Supply Chain
-    const chain = spcx.tw_supply_chain || [];
-    $("#spcx-tw-chain").innerHTML = chain
-      .map((item) => {
-        const priceHtml =
-          item.price !== null && item.price !== undefined
-            ? `<div class="peer-price-box">
-                 <div class="peer-price">${formatNumber(item.price, 1)}</div>
-                 <div class="peer-pct ${directionClass(item.change_pct)}">${formatSignedPct(item.change_pct)}</div>
-               </div>`
-            : `<span class="mono-dim">收盤待更新</span>`;
-
-        const revHtml =
-          item.yoy_pct !== null && item.yoy_pct !== undefined
-            ? `<span>月營收 ${formatNumber(item.rev_billion, 2)} 億</span>
-               <span class="${directionClass(item.yoy_pct)}">YoY ${formatSignedPct(item.yoy_pct)}</span>`
-            : `<span class="mono-dim">月營收待申報</span>`;
-
-        return `
-          <article class="chain-item">
-            <div class="chain-item__top">
-              <div>
-                <span class="chain-code">${escHtml(item.code)}</span>
-                <span class="chain-name">${escHtml(item.name)}</span>
-              </div>
-              ${priceHtml}
-            </div>
-            <div class="chain-role">${escHtml(item.role)}</div>
-            <div class="chain-metrics">${revHtml}</div>
-          </article>
-        `;
-      })
-      .join("");
-  }
-
-  // ========================================================================
-  // 4. Render Taiwan Monthly Revenues, Investor Conferences, and Live News
+  // 3. Render Taiwan Monthly Revenues, Investor Conferences, and Live News
   // ========================================================================
   function renderRevenueTable() {
     const rows = (state.data.tw_revenues || []).filter((r) => {
@@ -1127,7 +1020,6 @@
 
     tbody.innerHTML = sorted
       .map((r) => {
-        const spcxCls = r.sector === "SPCX低軌衛星" ? "sector-pill--spcx" : "";
         const barWidth = Math.min(100, Math.max(6, (Math.abs(r.yoy_pct) / maxAbsYoy) * 100));
         const barDir = r.yoy_pct >= 0 ? "yoy-bar-fill--up" : "yoy-bar-fill--down";
         return `
@@ -1139,7 +1031,7 @@
               </div>
             </td>
             <td>
-              <span class="sector-pill ${spcxCls}">${escHtml(r.tag || r.sector)}</span>
+              <span class="sector-pill">${escHtml(r.tag || r.sector)}</span>
             </td>
             <td class="num"><strong>${formatNumber(r.rev_billion, 2)}</strong></td>
             <td class="num ${directionClass(r.mom_pct)}">${formatSignedPct(r.mom_pct)}</td>
@@ -1318,7 +1210,6 @@
   function bindEvents() {
     $("#btn-color-mode").addEventListener("click", () => {
       applyColorMode(state.colorMode === "tw" ? "us" : "tw");
-      renderSpcxModule(); // Refresh sparkline stroke colors if needed
     });
 
     $("#btn-export-ics").addEventListener("click", () => {
@@ -1704,15 +1595,13 @@
     const statusEl = $("#market-feed-status");
     if (!silent && lbl) lbl.textContent = "更新報價中…";
 
-    // Collect all unique Cnyes symbols across strip, macro pulse, SPCX peers, TW chain & user watchlist
+    // Collect all unique Cnyes symbols across strip, macro pulse & user watchlist
     const symsSet = new Set();
     if (state.data) {
       (state.data.market_strip || []).forEach((x) => x.cnyes && symsSet.add(x.cnyes));
       ((state.data.daily_brief && state.data.daily_brief.macro_pulse) || []).forEach(
         (x) => x.cnyes && symsSet.add(x.cnyes)
       );
-      ((state.data.spcx && state.data.spcx.peers) || []).forEach((x) => x.cnyes && symsSet.add(x.cnyes));
-      ((state.data.spcx && state.data.spcx.tw_supply_chain) || []).forEach((x) => x.cnyes && symsSet.add(x.cnyes));
     }
     (state.watchlist || []).forEach((w) => w.cnyes && symsSet.add(w.cnyes));
 
@@ -1808,24 +1697,10 @@
       if (state.data) {
         (state.data.market_strip || []).forEach(applyQuote);
         ((state.data.daily_brief && state.data.daily_brief.macro_pulse) || []).forEach(applyQuote);
-        ((state.data.spcx && state.data.spcx.peers) || []).forEach(applyQuote);
-        ((state.data.spcx && state.data.spcx.tw_supply_chain) || []).forEach(applyQuote);
-
-        if (state.data.spcx && state.data.spcx.quote && liveMap["USS:SPCX:STOCK"]) {
-          const sq = liveMap["USS:SPCX:STOCK"];
-          Object.assign(state.data.spcx.quote, sq);
-          if (sq.day_high > state.data.spcx.quote.range_5d_high) {
-            state.data.spcx.quote.range_5d_high = sq.day_high;
-          }
-          if (sq.day_low < state.data.spcx.quote.range_5d_low) {
-            state.data.spcx.quote.range_5d_low = sq.day_low;
-          }
-        }
 
         rebuildLiveSummaryCards();
         renderMarketStrip();
         renderDailyBrief();
-        renderSpcxModule();
       }
       renderWatchlist();
 
@@ -1979,7 +1854,6 @@
       renderDailyBrief();
       renderWeekTabs();
       renderCalendar();
-      renderSpcxModule();
       renderRevenueTable();
       renderConferences();
       renderNews();

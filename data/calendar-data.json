@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "台美股 AI 財經週曆 & 每日總經晨報",
-    "updated_at": "2026-12-11 15:15 UTC+8",
-    "updated_iso": "2026-12-11T15:15:43.698160+08:00",
+    "updated_at": "2026-12-11 15:25 UTC+8",
+    "updated_iso": "2026-12-11T15:25:05.267946+08:00",
     "next_auto_update": "2026-12-12 07:00 UTC+8",
     "schedule_cron": "42 22 * * * / 47 5 * * 1-5 / 37 13 * * 1-5 (每日 06:42 / 13:47 / 21:37 UTC+8)",
     "revenue_period": "2026年10月（民國115年10月）",
@@ -10,7 +10,7 @@
     "sources": [
       "CNN Business Fear & Greed Index / Alternative.me Crypto F&G",
       "TWSE 臺灣證交所 三大法人買賣超 (BFI82U) & OpenAPI",
-      "鉅亨網 Cnyes Market Quote & Charting API (股市／外匯／美債黃金原油)",
+      "鉅亨網 Cnyes Market Quote API (台美股指數／外匯／美債黃金原油)",
       "鉅亨網 Cnyes 即時新聞 API (頭條／國際總經／台灣總經／美股／台股／匯率債市)",
       "TPEx 櫃買中心 OpenAPI (mopsfin_t187ap05_O / mopsfin_t187ap04_O)"
     ]
@@ -269,7 +269,7 @@
   "daily_brief": {
     "date_iso": "2026-12-11",
     "date_label": "2026-12-11（週五）每日 07:00 晨報",
-    "updated_at": "2026-12-11 15:15 UTC+8",
+    "updated_at": "2026-12-11 15:25 UTC+8",
     "headline": "每日晨報焦點：《紐時》佛里曼：以色列「邪惡政府」下台了",
     "today_event_count": 1,
     "macro_pulse": [
@@ -434,19 +434,19 @@
         "group": "MACRO",
         "note": "外資資金動向",
         "decimals": 3,
-        "price": 33.116,
+        "price": 33.12,
         "prev_close": 33.008,
-        "change": 0.108,
-        "change_pct": 0.33,
+        "change": 0.112,
+        "change_pct": 0.34,
         "day_high": 33.13,
         "day_low": 33.03,
         "range_5d_high": 33.13,
         "range_5d_low": 33.03,
-        "quote_ts": 1796973319,
-        "quote_time": "12/11 15:15",
+        "quote_ts": 1796973898,
+        "quote_time": "12/11 15:24",
         "sparkline": [
           33.008,
-          33.116
+          33.12
         ]
       },
       {
@@ -456,19 +456,19 @@
         "group": "MACRO",
         "note": "全球流動性",
         "decimals": 2,
-        "price": 105.57,
+        "price": 105.47,
         "prev_close": 105.67,
-        "change": -0.1,
-        "change_pct": -0.09,
+        "change": -0.2,
+        "change_pct": -0.18,
         "day_high": 105.69,
-        "day_low": 105.55,
+        "day_low": 105.47,
         "range_5d_high": 105.69,
-        "range_5d_low": 105.55,
-        "quote_ts": 1796972741,
-        "quote_time": "12/11 15:05",
+        "range_5d_low": 105.47,
+        "quote_ts": 1796973302,
+        "quote_time": "12/11 15:15",
         "sparkline": [
           105.67,
-          105.57
+          105.47
         ]
       },
       {
@@ -594,12 +594,12 @@
         "tickers": [
           "^GSPC",
           "^IXIC",
-          "SPCX",
-          "NVDA"
+          "NVDA",
+          "TSLA"
         ],
         "title": "美股第四季四巫日（Quadruple Witching）結算",
         "summary": "股指期貨、股指選擇權、個股期貨與個股選擇權同日到期結算，成交量與尾盤波動顯著放大。",
-        "consensus": "留意 SPCX、NVDA、TSLA 高槓桿 ETF 與選擇權未平倉量集中區間",
+        "consensus": "留意 NVDA、TSLA、QQQ 權值股與選擇權未平倉量集中區間",
         "tw_links": [
           "^TWII 加權指數",
           "2330 台積電"
@@ -640,7 +640,7 @@
         "code": "TW · FX · BOND",
         "tone": "amber",
         "title": "台股・ADR・匯率債市脈動",
-        "body": "美元／台幣 33.116（+0.33%）；美元指數 105.57（-0.09%）；20年美債 ETF（TLT）$81.55（+0.59%）；台積電 ADR $324.26（-4.73%）；台股加權 36,814.39（-5.31%）。"
+        "body": "美元／台幣 33.120（+0.34%）；美元指數 105.47（-0.18%）；20年美債 ETF（TLT）$81.55（+0.59%）；台積電 ADR $324.26（-4.73%）；台股加權 36,814.39（-5.31%）。"
       },
       {
         "code": "MACRO · NEXT",
@@ -743,10 +743,9 @@
           "summary": "AI融資疑慮升溫，Nscale暫緩西維吉尼亞州資料中心，並傳出凍結招聘、延後付款。&#10;聯準會周三升息1碼至4%至4.25%，點陣圖暗示明年可能再升息2碼。&#10;美國11月核心CPI年增2.9%創2025年9月…",
           "source": "鉅亨網 · 頭條焦點",
           "bucket": "headline",
-          "market": "SPCX",
+          "market": "GLOBAL",
           "tags": [
-            "頭條焦點",
-            "SPCX"
+            "頭條焦點"
           ],
           "published": "12/11 13:30",
           "ts": 1796967023,
@@ -1034,10 +1033,9 @@
           "summary": "AI融資疑慮升溫，Nscale暫緩西維吉尼亞州資料中心，並傳出凍結招聘、延後付款。&#10;聯準會周三升息1碼至4%至4.25%，點陣圖暗示明年可能再升息2碼。&#10;美國11月核心CPI年增2.9%創2025年9月…",
           "source": "鉅亨網 · 美股要聞",
           "bucket": "us",
-          "market": "SPCX",
+          "market": "US",
           "tags": [
-            "美股要聞",
-            "SPCX"
+            "美股要聞"
           ],
           "published": "12/11 13:30",
           "ts": 1796967023,
@@ -1138,11 +1136,10 @@
           "summary": "馬斯克稱AI資料中心融資難度升高，缺乏投資級評等或主要收入來源的新型雲端業者更艱困。&#10;他指Meta舉債都困難，並直言AI基礎建設債務危機「已經來了」，先前也警告業者恐難營運。&#10;SpaceX與輝達合作開發…",
           "source": "鉅亨網 · 美股要聞",
           "bucket": "us",
-          "market": "SPCX",
+          "market": "US",
           "tags": [
             "美股要聞",
-            "AI",
-            "SPCX"
+            "AI"
           ],
           "published": "12/11 11:00",
           "ts": 1796958050,
@@ -1449,10 +1446,9 @@
           "summary": "AI融資疑慮升溫，Nscale暫緩西維吉尼亞州資料中心，並傳出凍結招聘、延後付款。&#10;聯準會周三升息1碼至4%至4.25%，點陣圖暗示明年可能再升息2碼。&#10;美國11月核心CPI年增2.9%創2025年9月…",
           "source": "鉅亨網 · 頭條焦點",
           "bucket": "headline",
-          "market": "SPCX",
+          "market": "GLOBAL",
           "tags": [
-            "頭條焦點",
-            "SPCX"
+            "頭條焦點"
           ],
           "published": "12/11 13:30",
           "ts": 1796967023,
@@ -1938,11 +1934,11 @@
     "risk_level": "高波動警戒",
     "high_impact_count": 4,
     "week_event_count": 7,
-    "spcx_focus": "SpaceX（SPCX）最新報價 $139.22（+0.90%），五日區間 $126.88–$143.29。焦點鎖定 TSLA 合併傳聞窗口與台股低軌衛星鏈（華通 2313、昇達科 3491、台光電 2383）營運兌現。",
+    "macro_focus": "S&P 500 最新報 7,046.57（-2.91%）、20 年美債 ETF（TLT）$81.55（+0.59%）。本週美國總經核心聚焦 聯準會 FOMC 利率決議、美國 11 月CPI，留意利率定價與美元／美債殖利率對科技股估值之牽動。",
     "ai_semis_focus": "費半最新報 8,794.94（-4.69%）、台股加權 36,814.39（-5.31%）。 關注北美雲端巨頭 AI 資本支出、光通訊／ASIC 財報財測與出口管制政策表態。",
     "tw_focus": "台股進入月營收關鍵驗證期，追蹤榜單年增領先標的：世芯-KY(3661) YoY +515.8%、台光電(2383) YoY +203.1%、聯亞(3081) YoY +202.4%；同步鎖定重點法說會對 2027 產能與毛利率指引。",
     "generated_by": "Quant-Rule AI Brief Engine",
-    "generated_at": "2026-12-11 15:15 UTC+8"
+    "generated_at": "2026-12-11 15:25 UTC+8"
   },
   "market_strip": [
     {
@@ -2034,31 +2030,26 @@
       ]
     },
     {
-      "symbol": "SPCX",
-      "cnyes": "USS:SPCX:STOCK",
-      "display": "SpaceX",
-      "short": "SPCX",
-      "market": "SPCX",
+      "symbol": "TSM",
+      "cnyes": "USS:TSM:STOCK",
+      "display": "台積電 ADR",
+      "short": "TSM",
+      "market": "US",
       "decimals": 2,
       "highlight": true,
-      "price": 139.22,
-      "prev_close": 137.98,
-      "change": 1.24,
-      "change_pct": 0.9,
-      "day_high": 143.29,
-      "day_low": 137.38,
-      "range_5d_high": 143.29,
-      "range_5d_low": 126.88,
-      "quote_ts": 1796936400,
+      "price": 324.26,
+      "prev_close": 341.43,
+      "change": -16.11,
+      "change_pct": -4.73,
+      "day_high": 340.58,
+      "day_low": 323.66,
+      "range_5d_high": 340.58,
+      "range_5d_low": 323.66,
+      "quote_ts": 1796936403,
       "quote_time": "12/11 05:00",
       "sparkline": [
-        139.87,
-        138.74,
-        132.01,
-        128.2,
-        135.12,
-        137.98,
-        139.22
+        341.43,
+        324.26
       ]
     },
     {
@@ -2128,214 +2119,6 @@
       ]
     }
   ],
-  "spcx": {
-    "quote": {
-      "price": 139.22,
-      "prev_close": 137.98,
-      "change": 1.24,
-      "change_pct": 0.9,
-      "day_high": 143.29,
-      "day_low": 137.38,
-      "range_5d_high": 143.29,
-      "range_5d_low": 126.88,
-      "quote_ts": 1796936400,
-      "quote_time": "12/11 05:00",
-      "sparkline": [
-        139.87,
-        138.74,
-        132.01,
-        128.2,
-        135.12,
-        137.98,
-        139.22
-      ]
-    },
-    "peers": [
-      {
-        "symbol": "SPCX",
-        "cnyes": "USS:SPCX:STOCK",
-        "name": "SpaceX",
-        "role": "商業航太與星鏈龍頭",
-        "market": "US",
-        "price": 139.22,
-        "prev_close": 137.98,
-        "change": 1.24,
-        "change_pct": 0.9,
-        "day_high": 143.29,
-        "day_low": 137.38,
-        "range_5d_high": 143.29,
-        "range_5d_low": 126.88,
-        "quote_ts": 1796936400,
-        "quote_time": "12/11 05:00",
-        "sparkline": [
-          139.87,
-          138.74,
-          132.01,
-          128.2,
-          135.12,
-          137.98,
-          139.22
-        ]
-      },
-      {
-        "symbol": "TSLA",
-        "cnyes": "USS:TSLA:STOCK",
-        "name": "Tesla",
-        "role": "馬斯克生態系 / 合併傳聞焦點",
-        "market": "US",
-        "price": 347.87,
-        "prev_close": 349.02,
-        "change": -1.15,
-        "change_pct": -0.33,
-        "day_high": 362.45,
-        "day_low": 345.75,
-        "range_5d_high": 362.45,
-        "range_5d_low": 345.75,
-        "quote_ts": 1796936400,
-        "quote_time": "12/11 05:00",
-        "sparkline": [
-          349.02,
-          347.87
-        ]
-      },
-      {
-        "symbol": "RKLB",
-        "cnyes": "USS:RKLB:STOCK",
-        "name": "Rocket Lab",
-        "role": "中小型火箭與航太系統",
-        "market": "US",
-        "price": 56.67,
-        "prev_close": 58.06,
-        "change": -1.39,
-        "change_pct": -2.39,
-        "day_high": 59.82,
-        "day_low": 56.03,
-        "range_5d_high": 59.82,
-        "range_5d_low": 56.03,
-        "quote_ts": 1796936400,
-        "quote_time": "12/11 05:00",
-        "sparkline": [
-          58.06,
-          56.67
-        ]
-      },
-      {
-        "symbol": "ASTS",
-        "cnyes": "USS:ASTS:STOCK",
-        "name": "AST SpaceMobile",
-        "role": "衛星直連手機通訊",
-        "market": "US",
-        "price": 24.93,
-        "prev_close": 26.92,
-        "change": -1.99,
-        "change_pct": -7.39,
-        "day_high": 27.47,
-        "day_low": 24.41,
-        "range_5d_high": 27.47,
-        "range_5d_low": 24.41,
-        "quote_ts": 1796936401,
-        "quote_time": "12/11 05:00",
-        "sparkline": [
-          26.92,
-          24.93
-        ]
-      }
-    ],
-    "tw_supply_chain": [
-      {
-        "code": "2313",
-        "cnyes": "TWS:2313:STOCK",
-        "name": "華通",
-        "role": "太空衛星本體 HDI 板主力供應商",
-        "exchange": "TWSE",
-        "price": 203.5,
-        "change_pct": -9.96,
-        "rev_billion": 87.83,
-        "yoy_pct": 24.74,
-        "mom_pct": 1.92
-      },
-      {
-        "code": "3491",
-        "cnyes": "TWS:3491:STOCK",
-        "name": "昇達科",
-        "role": "低軌衛星微波／毫米波關鍵元件",
-        "exchange": "TPEx",
-        "price": 1410.0,
-        "change_pct": -9.32,
-        "rev_billion": 3.47,
-        "yoy_pct": 21.82,
-        "mom_pct": 26.5
-      },
-      {
-        "code": "2383",
-        "cnyes": "TWS:2383:STOCK",
-        "name": "台光電",
-        "role": "衛星板與 AI 伺服器高階銅箔基板",
-        "exchange": "TWSE",
-        "price": 3590.0,
-        "change_pct": -9.57,
-        "rev_billion": 244.73,
-        "yoy_pct": 203.08,
-        "mom_pct": 13.66
-      },
-      {
-        "code": "6285",
-        "cnyes": "TWS:6285:STOCK",
-        "name": "啟碁",
-        "role": "Starlink 地面接收路由器與網通設備",
-        "exchange": "TWSE",
-        "price": 198.0,
-        "change_pct": -6.16,
-        "rev_billion": 168.58,
-        "yoy_pct": 77.78,
-        "mom_pct": 4.85
-      },
-      {
-        "code": "3105",
-        "cnyes": "TWS:3105:STOCK",
-        "name": "穩懋",
-        "role": "低軌衛星高頻化合物半導體 PA 代工",
-        "exchange": "TPEx",
-        "price": 509.0,
-        "change_pct": -9.91,
-        "rev_billion": 21.04,
-        "yoy_pct": 29.85,
-        "mom_pct": 2.33
-      },
-      {
-        "code": "2368",
-        "cnyes": "TWS:2368:STOCK",
-        "name": "金像電",
-        "role": "高速交換器與資料中心／衛星用多層板",
-        "exchange": "TWSE",
-        "price": 648.0,
-        "change_pct": -9.87,
-        "rev_billion": 99.13,
-        "yoy_pct": 76.18,
-        "mom_pct": 6.36
-      }
-    ],
-    "catalysts": [
-      {
-        "date": "2026-12-04",
-        "title": "TSLA 股東會登場：市場緊盯 SpaceX (SPCX) 全股票合併傳聞表態",
-        "status": "核心催化",
-        "detail": "華爾街日報報導 SpaceX 與 Tesla 正洽談全股票合併架構，市場關注管理層於美中時間 12/3 15:00（台灣時間 12/4 05:00）股東會是否釋出換股比例與國防合約切割方向。"
-      },
-      {
-        "date": "2026-12-10",
-        "title": "台股低軌衛星供應鏈 11 月營收總檢驗截止日",
-        "status": "業績驗證",
-        "detail": "華通 (2313)、昇達科 (3491)、台光電 (2383)、啟碁 (6285) 陸續公告 11 月營收，檢驗 SpaceX 新一代衛星部署與星艦發射節奏是否持續轉化為實質拉貨動能。"
-      },
-      {
-        "date": "2026-12-18",
-        "title": "美股四巫日暨 SPCX 槓桿 ETF（SPCH / LOFF）季底換倉波動窗口",
-        "status": "籌碼焦點",
-        "detail": "SPCX 自 2026 年 6 月掛牌 NASDAQ 以來單股槓桿 ETF 交易熱絡，四巫日疊加年底指數與期權結算，短線隱含波動率易放大。"
-      }
-    ]
-  },
   "events": [
     {
       "id": "evt-20261130-gtc",
@@ -2390,20 +2173,20 @@
       "tickers": [
         "2330",
         "2317",
-        "2313",
+        "2382",
         "2383"
       ],
       "title": "台股上市櫃 11 月營收公布期正式開跑（12/01–12/10）",
-      "summary": "AI 伺服器、高速 PCB／玻纖布、CPO 光通訊與低軌衛星供應鏈營收動能進入年底驗證期。",
-      "consensus": "市場看好 AI 伺服器組裝、ASIC、CCL 與 SpaceX 供應鏈維持高年增",
+      "summary": "AI 伺服器、先進製程、高速 PCB／玻纖布與 CPO 光通訊供應鏈營收動能進入年底驗證期。",
+      "consensus": "市場看好 AI 伺服器組裝、ASIC、高階 CCL 與半導體供應鏈維持高年增",
       "tw_links": [
         "2330 台積電",
         "2317 鴻海",
         "2382 廣達",
-        "2313 華通",
-        "3491 昇達科"
+        "2383 台光電",
+        "3017 奇鋐"
       ],
-      "ai_note": "法定申報截止日為 12/10，高成長且月增延續的 AI 與低軌衛星族群將主導年底投信作帳資金流向。"
+      "ai_note": "法定申報截止日為 12/10，高成長且月增延續的 AI 與半導體族群將主導年底投信作帳資金流向。"
     },
     {
       "id": "evt-20261201-3518-conf",
@@ -2599,28 +2382,25 @@
       "ai_note": "若服務業擴張與支付價格指數雙雙高於預期，將進一步推升美債殖利率並強化鷹派利率定價。"
     },
     {
-      "id": "evt-20261204-tsla-spcx",
+      "id": "evt-20261204-tsla-agm",
       "date": "2026-12-04",
       "time_tw": "05:00",
       "time_us": "美中 12/03 15:00 CST",
-      "market": "SPCX",
+      "market": "US",
       "category": "tech",
-      "impact": 3,
+      "impact": 2,
       "tickers": [
-        "SPCX",
         "TSLA"
       ],
-      "title": "特斯拉（TSLA）股東會登場：聚焦 SpaceX（SPCX）合併案風向",
-      "summary": "雖正式三項議案未納入合併表決，但市場聚焦馬斯克是否就 SpaceX 全股票收購 TSLA、換股溢價及國防合約／中國業務切割釋出線索。",
-      "consensus": "SPCX 連三日收紅報 $137.92（+3.24%），外媒指最快 12 月至 2027 初揭曉架構",
+      "title": "特斯拉（TSLA）年度股東會登場",
+      "summary": "市場聚焦馬斯克針對 AI 算力、自駕車隊（Robotaxi）、人形機器人量產進度及集團資本配置方向之說明。",
+      "consensus": "關注管理層 2027 年交車與毛利率展望",
       "tw_links": [
-        "2313 華通",
-        "3491 昇達科",
-        "2383 台光電",
-        "6285 啟碁",
-        "3105 穩懋"
+        "2317 鴻海",
+        "2308 台達電",
+        "3023 信邦"
       ],
-      "ai_note": "SPCX 與低軌衛星供應鏈為近期台股人氣最強主線（華通連強攻漲停），須留意事件落地前後的利多出盡與波動風險。"
+      "ai_note": "留意股東會後美股科技股與電動車／實體 AI 供應鏈短線波動。"
     },
     {
       "id": "evt-20261204-nfp",
@@ -2633,8 +2413,7 @@
       "tickers": [
         "^GSPC",
         "^IXIC",
-        "^SOX",
-        "SPCX"
+        "^SOX"
       ],
       "title": "美國 11 月非農就業人數（NFP）與失業率",
       "summary": "FOMC 12 月會議前最重要勞動市場報告，將直接左右聯準會升息決策與美債殖利率走勢。",
@@ -2699,8 +2478,7 @@
       "tickers": [
         "^GSPC",
         "^IXIC",
-        "^SOX",
-        "SPCX"
+        "^SOX"
       ],
       "title": "聯準會 FOMC 利率決議、點陣圖與主席記者會（03:30）",
       "summary": "2026 年最後一次利率決議與經濟預測（SEP），市場高度關注升息 1 碼後對 2027 年利率終點路徑的指引。",
@@ -2748,19 +2526,18 @@
         "2330",
         "2317",
         "2454",
-        "2313",
-        "3491"
+        "2382",
+        "2383"
       ],
       "title": "台股上市櫃 11 月營收公告法定截止日（台積電等權值股收官）",
-      "summary": "全市場上市櫃公司完成 11 月營收揭露，AI 伺服器、先進製程、CPO 與 SPCX 低軌衛星供應鏈業績總體檢。",
-      "consensus": "重點檢視台積電、鴻海、廣達、緯穎、華通、昇達科 11 月營收是否續創同期新高",
+      "summary": "全市場上市櫃公司完成 11 月營收揭露，AI 伺服器、先進製程、CPO 與高速 PCB 供應鏈業績總體檢。",
+      "consensus": "重點檢視台積電、鴻海、廣達、緯穎、台光電 11 月營收是否續創同期新高",
       "tw_links": [
         "2330 台積電",
         "2317 鴻海",
         "2382 廣達",
         "6669 緯穎",
-        "2313 華通",
-        "3491 昇達科"
+        "2383 台光電"
       ],
       "ai_note": "營收全數公布後，市場將快速進行 Q4 財報模型修正與 2027 成長股換股輪動。"
     },
@@ -2947,12 +2724,12 @@
       "tickers": [
         "^GSPC",
         "^IXIC",
-        "SPCX",
-        "NVDA"
+        "NVDA",
+        "TSLA"
       ],
       "title": "美股第四季四巫日（Quadruple Witching）結算",
       "summary": "股指期貨、股指選擇權、個股期貨與個股選擇權同日到期結算，成交量與尾盤波動顯著放大。",
-      "consensus": "留意 SPCX、NVDA、TSLA 高槓桿 ETF 與選擇權未平倉量集中區間",
+      "consensus": "留意 NVDA、TSLA、QQQ 權值股與選擇權未平倉量集中區間",
       "tw_links": [
         "^TWII 加權指數",
         "2330 台積電"
@@ -2991,18 +2768,18 @@
       "tickers": [
         "2330",
         "2317",
-        "2313",
+        "2382",
         "2383"
       ],
       "title": "台股上市櫃 12 月營收公布期啟動（1/01–1/11）",
-      "summary": "全市場上市櫃公司陸續公告 12 月營收，追蹤 AI 伺服器、半導體與 SPCX 低軌衛星供應鏈成長動能。",
+      "summary": "全市場上市櫃公司陸續公告 12 月營收，追蹤 AI 伺服器、先進製程與半導體供應鏈成長動能。",
       "consensus": "聚焦月增（MoM）與年增（YoY）雙成長且創同期新高個股",
       "tw_links": [
         "2330 台積電",
         "2317 鴻海",
         "2382 廣達",
-        "2313 華通",
-        "3491 昇達科"
+        "2383 台光電",
+        "3017 奇鋐"
       ],
       "ai_note": "系統每日自動同步 TWSE／TPEx OpenAPI 最新官方月營收榜單。"
     },
@@ -3080,8 +2857,7 @@
       "tickers": [
         "^GSPC",
         "^IXIC",
-        "^SOX",
-        "SPCX"
+        "^SOX"
       ],
       "title": "美國 12 月非農就業人數（NFP）與失業率",
       "summary": "美國勞工統計局（BLS）發布官方就業報告（美東 08:30），牽動美債殖利率與聯準會利率路徑預期。",
@@ -3103,20 +2879,20 @@
         "2330",
         "2317",
         "2454",
-        "2313",
-        "3491"
+        "2382",
+        "2383"
       ],
       "title": "台股上市櫃 12 月營收公告法定截止日（原 10 日遇假日依法順延）",
       "summary": "12 月營收全數揭露截止，法人依最新營收調整單季 EPS 與目標價模型。",
-      "consensus": "權值股台積電、鴻海、聯發科與低軌衛星鏈收官檢驗",
+      "consensus": "權值股台積電、鴻海、聯發科與 AI 供應鏈收官檢驗",
       "tw_links": [
         "2330 台積電",
         "2317 鴻海",
         "2454 聯發科",
-        "2313 華通",
-        "3491 昇達科"
+        "2382 廣達",
+        "2383 台光電"
       ],
-      "ai_note": "營收公布完畢後，業績優於預期之 AI 與太空鏈個股易成主力輪動核心。"
+      "ai_note": "營收公布完畢後，業績優於預期之 AI 與半導體個股易成主力輪動核心。"
     },
     {
       "id": "auto-20270113-cpi",
@@ -3173,8 +2949,7 @@
       "tickers": [
         "^GSPC",
         "^IXIC",
-        "^SOX",
-        "SPCX"
+        "^SOX"
       ],
       "title": "聯準會 FOMC 利率決議與主席記者會（03:30）",
       "summary": "美國聯準會公布最新基準利率目標區間與會後聲明，並於半小時後召開主席記者會釋出前瞻指引。",
@@ -3197,18 +2972,18 @@
       "tickers": [
         "2330",
         "2317",
-        "2313",
+        "2382",
         "2383"
       ],
       "title": "台股上市櫃 1 月營收公布期啟動（2/01–2/10）",
-      "summary": "全市場上市櫃公司陸續公告 1 月營收，追蹤 AI 伺服器、半導體與 SPCX 低軌衛星供應鏈成長動能。",
+      "summary": "全市場上市櫃公司陸續公告 1 月營收，追蹤 AI 伺服器、先進製程與半導體供應鏈成長動能。",
       "consensus": "聚焦月增（MoM）與年增（YoY）雙成長且創同期新高個股",
       "tw_links": [
         "2330 台積電",
         "2317 鴻海",
         "2382 廣達",
-        "2313 華通",
-        "3491 昇達科"
+        "2383 台光電",
+        "3017 奇鋐"
       ],
       "ai_note": "系統每日自動同步 TWSE／TPEx OpenAPI 最新官方月營收榜單。"
     },
@@ -3286,8 +3061,7 @@
       "tickers": [
         "^GSPC",
         "^IXIC",
-        "^SOX",
-        "SPCX"
+        "^SOX"
       ],
       "title": "美國 1 月非農就業人數（NFP）與失業率",
       "summary": "美國勞工統計局（BLS）發布官方就業報告（美東 08:30），牽動美債殖利率與聯準會利率路徑預期。",
@@ -3309,20 +3083,20 @@
         "2330",
         "2317",
         "2454",
-        "2313",
-        "3491"
+        "2382",
+        "2383"
       ],
       "title": "台股上市櫃 1 月營收公告法定截止日",
       "summary": "1 月營收全數揭露截止，法人依最新營收調整單季 EPS 與目標價模型。",
-      "consensus": "權值股台積電、鴻海、聯發科與低軌衛星鏈收官檢驗",
+      "consensus": "權值股台積電、鴻海、聯發科與 AI 供應鏈收官檢驗",
       "tw_links": [
         "2330 台積電",
         "2317 鴻海",
         "2454 聯發科",
-        "2313 華通",
-        "3491 昇達科"
+        "2382 廣達",
+        "2383 台光電"
       ],
-      "ai_note": "營收公布完畢後，業績優於預期之 AI 與太空鏈個股易成主力輪動核心。"
+      "ai_note": "營收公布完畢後，業績優於預期之 AI 與半導體個股易成主力輪動核心。"
     },
     {
       "id": "auto-20270211-cpi",
@@ -3941,8 +3715,8 @@
       "ytd_billion": 1341.49,
       "ytd_yoy_pct": 44.69,
       "remark": "客戶需求增加",
-      "sector": "SPCX低軌衛星",
-      "tag": "Starlink 地面設備"
+      "sector": "網通與高頻元件",
+      "tag": "高速網通設備"
     },
     {
       "code": "2368",
@@ -4111,8 +3885,8 @@
       "ytd_billion": 198.67,
       "ytd_yoy_pct": 32.24,
       "remark": "",
-      "sector": "SPCX低軌衛星",
-      "tag": "高頻衛星 PA 代工"
+      "sector": "網通與高頻元件",
+      "tag": "化合物半導體 PA 代工"
     },
     {
       "code": "2449",
@@ -4145,8 +3919,8 @@
       "ytd_billion": 709.08,
       "ytd_yoy_pct": 14.33,
       "remark": "",
-      "sector": "SPCX低軌衛星",
-      "tag": "SPCX 衛星板 + 光模組"
+      "sector": "網通與高頻元件",
+      "tag": "高階 HDI + 光模組"
     },
     {
       "code": "3491",
@@ -4162,8 +3936,8 @@
       "ytd_billion": 33.87,
       "ytd_yoy_pct": 58.9,
       "remark": "由於低軌衛星產業需求增長，營收較去年同期大幅提升。",
-      "sector": "SPCX低軌衛星",
-      "tag": "LEO 衛星毫米波元件"
+      "sector": "網通與高頻元件",
+      "tag": "微波／毫米波元件"
     },
     {
       "code": "2454",
@@ -4185,51 +3959,28 @@
   ],
   "news": [
     {
-      "title": "全球股市為何殺成一片？三大利空齊發 馬斯克直言「危機已經來了」",
-      "source": "鉅亨網 · 美股",
-      "market": "SPCX",
+      "title": "大東電鎖定美國半導體及AIDC市場 拚明年海外營收比重達10%",
+      "source": "鉅亨網 · 台股",
+      "market": "TW",
       "tags": [
-        "SPCX"
+        "AI",
+        "焦點"
       ],
-      "published": "12/11 13:30",
-      "ts": 1796967023,
-      "url": "https://news.cnyes.com/news/id/6690364"
+      "published": "12/11 12:49",
+      "ts": 1796964550,
+      "url": "https://news.cnyes.com/news/id/6684548"
     },
     {
-      "title": "馬斯克示警AI債務危機「已到來」！新雲業者難籌資料中心建設資金",
-      "source": "鉅亨網 · 美股",
-      "market": "SPCX",
+      "title": "聯準會1月升息機率衝上8成 態度更偏鷹 台積電又陷2000元保衛戰",
+      "source": "鉅亨網 · 台股",
+      "market": "TW",
       "tags": [
-        "SPCX",
-        "AI"
+        "AI",
+        "焦點"
       ],
-      "published": "12/11 11:00",
-      "ts": 1796958050,
-      "url": "https://news.cnyes.com/news/id/6690108"
-    },
-    {
-      "title": "AI基建燒錢潮遇逆風！馬斯克：連Meta都不好借錢 中小玩家希望渺茫",
-      "source": "鉅亨網 · 美股",
-      "market": "SPCX",
-      "tags": [
-        "SPCX",
-        "AI"
-      ],
-      "published": "12/11 10:00",
-      "ts": 1796954404,
-      "url": "https://news.cnyes.com/news/id/6690093"
-    },
-    {
-      "title": "二度示警！馬斯克：連Meta發債融資都變難　AI資料中心債務危機已經到來",
-      "source": "鉅亨網 · 美股",
-      "market": "SPCX",
-      "tags": [
-        "SPCX",
-        "AI"
-      ],
-      "published": "12/11 09:00",
-      "ts": 1796950812,
-      "url": "https://news.cnyes.com/news/id/6689990"
+      "published": "12/11 11:27",
+      "ts": 1796959664,
+      "url": "https://news.cnyes.com/news/id/6690336"
     },
     {
       "title": "好市多財報報喜、關稅退款回饋降價！囤貨潮帶動計劃外消費 連1,300美元按摩椅都賣得更好",
@@ -4263,18 +4014,6 @@
       "published": "12/11 12:50",
       "ts": 1796964604,
       "url": "https://news.cnyes.com/news/id/6690282"
-    },
-    {
-      "title": "大東電鎖定美國半導體及AIDC市場 拚明年海外營收比重達10%",
-      "source": "鉅亨網 · 台股",
-      "market": "TW",
-      "tags": [
-        "AI",
-        "焦點"
-      ],
-      "published": "12/11 12:49",
-      "ts": 1796964550,
-      "url": "https://news.cnyes.com/news/id/6684548"
     },
     {
       "title": "〈焦點股〉凱撒衛11月營收達年月雙增 股價連2日逆勢上揚",
@@ -4332,16 +4071,15 @@
       "url": "https://news.cnyes.com/news/id/6690319"
     },
     {
-      "title": "聯準會1月升息機率衝上8成 態度更偏鷹 台積電又陷2000元保衛戰",
-      "source": "鉅亨網 · 台股",
-      "market": "TW",
+      "title": "馬斯克示警AI債務危機「已到來」！新雲業者難籌資料中心建設資金",
+      "source": "鉅亨網 · 美股",
+      "market": "US",
       "tags": [
-        "AI",
-        "焦點"
+        "AI"
       ],
-      "published": "12/11 11:27",
-      "ts": 1796959664,
-      "url": "https://news.cnyes.com/news/id/6690336"
+      "published": "12/11 11:00",
+      "ts": 1796958050,
+      "url": "https://news.cnyes.com/news/id/6690108"
     },
     {
       "title": "AI融資警報撞上鷹派Fed！美股三大指數重挫逾3% 資料中心投資模式遭質疑",
@@ -4364,6 +4102,39 @@
       "published": "12/11 10:30",
       "ts": 1796956215,
       "url": "https://news.cnyes.com/news/id/6690094"
+    },
+    {
+      "title": "AI基建燒錢潮遇逆風！馬斯克：連Meta都不好借錢 中小玩家希望渺茫",
+      "source": "鉅亨網 · 美股",
+      "market": "US",
+      "tags": [
+        "AI"
+      ],
+      "published": "12/11 10:00",
+      "ts": 1796954404,
+      "url": "https://news.cnyes.com/news/id/6690093"
+    },
+    {
+      "title": "台股崩跌逾2000點 近10檔千金股跌停 AI熱門股一片慘綠",
+      "source": "鉅亨網 · 台股",
+      "market": "TW",
+      "tags": [
+        "AI"
+      ],
+      "published": "12/11 09:52",
+      "ts": 1796953956,
+      "url": "https://news.cnyes.com/news/id/6690151"
+    },
+    {
+      "title": "〈台股開盤〉AI投資疑慮及Fed升息陰影夾擊 台股早盤大跌逾1800點",
+      "source": "鉅亨網 · 台股",
+      "market": "TW",
+      "tags": [
+        "AI"
+      ],
+      "published": "12/11 09:38",
+      "ts": 1796953080,
+      "url": "https://news.cnyes.com/news/id/6684488"
     }
   ]
 }

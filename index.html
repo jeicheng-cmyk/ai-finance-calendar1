@@ -6,7 +6,7 @@
   <title>台美股 AI 財經週曆 &amp; 每日 07:00 總經新聞晨報</title>
   <meta
     name="description"
-    content="專為台美股投資人打造的深色看盤終端：每日上午 07:00 自動更新台美股總體經濟指標與重大新聞、追蹤 SpaceX (SPCX) 與台灣低軌衛星供應鏈、美國總經與 AI 財報、台股法說會與 TWSE/TPEx 官方月營收。"
+    content="專為台美股投資人打造的深色看盤終端：每日上午 07:00 自動更新台美股總體經濟指標、恐懼貪婪指數、台股三大法人籌碼與重大新聞、自選股即時看盤、美國總經與 AI 財報、台股法說會與 TWSE/TPEx 官方月營收。"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,7 +25,7 @@
         <span id="market-feed-status" class="mono-label">LIVE FEED</span>
       </div>
       <div id="market-strip" class="ticker-strip" role="list">
-        <div class="ticker-skeleton">載入即時指數與 SPCX 行情中…</div>
+        <div class="ticker-skeleton">載入即時台美股指數與權值股行情中…</div>
       </div>
     </div>
   </div>
@@ -38,7 +38,6 @@
       <a class="quick-nav__link" href="#sec-news">重大新聞</a>
       <a class="quick-nav__link" href="#sec-watchlist">我的自選股</a>
       <a class="quick-nav__link" href="#sec-calendar">財經週曆</a>
-      <a class="quick-nav__link" href="#sec-spcx">SPCX 雷達</a>
       <a class="quick-nav__link" href="#sec-tw-data">月營收與法說</a>
     </div>
   </nav>
@@ -266,10 +265,10 @@
       <div class="brief-columns">
         <article class="brief-col">
           <div class="brief-col__head">
-            <span class="col-code col-code--cyan">SPCX · LEO</span>
-            <span>太空與低軌衛星主線</span>
+            <span class="col-code col-code--cyan">US · MACRO</span>
+            <span>美國總經與利率主線</span>
           </div>
-          <p id="brief-spcx" class="brief-col__body">—</p>
+          <p id="brief-macro" class="brief-col__body">—</p>
         </article>
         <article class="brief-col">
           <div class="brief-col__head">
@@ -313,7 +312,6 @@
           <button class="filter-chip active" type="button" data-filter-market="ALL">全部</button>
           <button class="filter-chip" type="button" data-filter-market="US">美股 US</button>
           <button class="filter-chip" type="button" data-filter-market="TW">台股 TW</button>
-          <button class="filter-chip filter-chip--spcx" type="button" data-filter-market="SPCX">SPCX 太空鏈</button>
         </div>
 
         <div class="filter-group" role="group" aria-label="類別篩選">
@@ -335,7 +333,7 @@
             <input
               id="event-search"
               type="search"
-              placeholder="搜尋代號、公司或關鍵字 (SPCX, 2330, 非農…)"
+              placeholder="搜尋代號、公司或關鍵字 (NVDA, 2330, 非農, FOMC…)"
               aria-label="搜尋財經事件"
             />
           </div>
@@ -345,74 +343,6 @@
       <!-- Calendar Output Container -->
       <div id="calendar-container" class="calendar-grid" aria-live="polite">
         <div class="empty-state">載入財經週曆事件中…</div>
-      </div>
-    </section>
-
-    <!-- SPCX SpaceX Spotlight & Taiwan LEO Supply Chain Monitor -->
-    <section id="sec-spcx" class="spcx-section anchor-target" aria-labelledby="spcx-heading">
-      <div class="section-toolbar">
-        <div class="section-heading-wrap">
-          <span class="tag-terminal tag-terminal--cyan">NASDAQ: SPCX</span>
-          <h2 id="spcx-heading" class="section-title">SpaceX（SPCX）看盤雷達與台股低軌衛星鏈</h2>
-        </div>
-        <span class="mono-dim">五日走勢 · 生態系連動 · 台廠月營收即時對照</span>
-      </div>
-
-      <div class="spcx-layout">
-        <!-- Left: SPCX Hero Quote + Sparkline + Catalysts -->
-        <div class="spcx-hero-card">
-          <div class="spcx-quote-head">
-            <div>
-              <div class="spcx-ticker-line">
-                <span class="spcx-symbol">SPCX</span>
-                <span class="spcx-exchange">NASDAQ · Space Exploration Technologies Corp.</span>
-              </div>
-              <div class="spcx-price-row">
-                <span id="spcx-price" class="spcx-price">--</span>
-                <span id="spcx-change" class="spcx-change">--</span>
-              </div>
-            </div>
-            <div id="spcx-sparkline" class="spcx-sparkline" aria-label="SPCX 近五日收盤走勢"></div>
-          </div>
-
-          <div class="spcx-range-row">
-            <div class="range-stat">
-              <span class="stat-label">五日區間低點</span>
-              <span id="spcx-low" class="stat-val mono">--</span>
-            </div>
-            <div class="range-bar-wrap" aria-hidden="true">
-              <div class="range-bar-track">
-                <div id="spcx-range-marker" class="range-bar-marker"></div>
-              </div>
-            </div>
-            <div class="range-stat range-stat--right">
-              <span class="stat-label">五日區間高點</span>
-              <span id="spcx-high" class="stat-val mono">--</span>
-            </div>
-          </div>
-
-          <div class="spcx-peers-wrap">
-            <div class="sub-label">美股航太與馬斯克生態系對照</div>
-            <div id="spcx-peers" class="peers-grid"></div>
-          </div>
-
-          <div class="spcx-catalysts-wrap">
-            <div class="sub-label">SPCX 近期關鍵催化時程</div>
-            <div id="spcx-catalysts" class="catalysts-list"></div>
-          </div>
-        </div>
-
-        <!-- Right: Taiwan LEO / SpaceX Supply Chain Live Matrix -->
-        <div class="spcx-chain-card">
-          <div class="card-header-inline">
-            <div>
-              <h3 class="card-title">台股 SpaceX / 低軌衛星供應鏈</h3>
-              <p class="card-subtitle">整合鉅亨網即時報價與 TWSE / TPEx 官方月營收年增率</p>
-            </div>
-            <span id="spcx-rev-period" class="mono-badge">--</span>
-          </div>
-          <div id="spcx-tw-chain" class="tw-chain-grid"></div>
-        </div>
       </div>
     </section>
 
@@ -432,7 +362,7 @@
             台股法說會 <span id="count-conferences" class="tab-count">0</span>
           </button>
           <button class="seg-tab" type="button" role="tab" aria-selected="false" data-panel="panel-news">
-            即時 AI / SPCX 快訊 <span id="count-news" class="tab-count">0</span>
+            即時 AI / 半導體快訊 <span id="count-news" class="tab-count">0</span>
           </button>
         </div>
       </div>
@@ -445,7 +375,7 @@
             <button class="filter-chip active" type="button" data-rev-sector="ALL">全部重點股</button>
             <button class="filter-chip" type="button" data-rev-sector="AI晶片與代工">AI 晶片與代工</button>
             <button class="filter-chip" type="button" data-rev-sector="AI伺服器與散熱">AI 伺服器與散熱</button>
-            <button class="filter-chip filter-chip--spcx" type="button" data-rev-sector="SPCX低軌衛星">SPCX 低軌衛星</button>
+            <button class="filter-chip" type="button" data-rev-sector="網通與高頻元件">網通與高頻元件</button>
             <button class="filter-chip" type="button" data-rev-sector="CPO與高速PCB">CPO 與高速 PCB</button>
           </div>
           <div class="panel-sort">
@@ -464,7 +394,7 @@
             <thead>
               <tr>
                 <th>代號 / 名稱</th>
-                <th>AI / 太空題材</th>
+                <th>AI / 產業題材</th>
                 <th class="num">當月營收 (億)</th>
                 <th class="num">月增 MoM</th>
                 <th class="num">年增 YoY</th>

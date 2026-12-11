@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   update-data:
-    name: 更新台美股總經、重大新聞、SPCX 與台股月營收
+    name: 更新台美股總經、重大新聞與台股月營收
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
