@@ -1,9 +1,9 @@
 {
   "meta": {
     "title": "台美股 AI 財經週曆 & 每日總經晨報",
-    "updated_at": "2026-12-25 22:18 UTC+8",
-    "updated_iso": "2026-12-25T22:18:21.695415+08:00",
-    "next_auto_update": "2026-12-26 07:00 UTC+8",
+    "updated_at": "2026-12-26 07:11 UTC+8",
+    "updated_iso": "2026-12-26T07:11:34.832233+08:00",
+    "next_auto_update": "2026-12-27 07:00 UTC+8",
     "schedule_cron": "42 22 * * * / 47 5 * * 1-5 / 37 13 * * 1-5 (每日 06:42 / 13:47 / 21:37 UTC+8)",
     "revenue_period": "2026年11月（民國115年11月）",
     "revenue_window_status": "本月已全數公布（下輪 1/01 起跑）",
@@ -267,10 +267,10 @@
     "turnover_date": "2026-12-24"
   },
   "daily_brief": {
-    "date_iso": "2026-12-25",
-    "date_label": "2026-12-25（週五）每日 07:00 晨報",
-    "updated_at": "2026-12-25 22:18 UTC+8",
-    "headline": "每日晨報焦點：台積電還能再擴張？龔明鑫曝魏哲家「吃光桌上食物」超狂策略：對手永遠追不上",
+    "date_iso": "2026-12-26",
+    "date_label": "2026-12-26（週六）每日 07:00 晨報",
+    "updated_at": "2026-12-26 07:11 UTC+8",
+    "headline": "每日晨報焦點：Anthropic證明更強模型也能更省錢？新模型Opus 5.6單項任務成本大降88%",
     "today_event_count": 0,
     "macro_pulse": [
       {
@@ -648,6 +648,20 @@
     "news_sections": {
       "headline": [
         {
+          "id": "6704415",
+          "title": "Anthropic證明更強模型也能更省錢？新模型Opus 5.6單項任務成本大降88%",
+          "summary": "Anthropic推Claude Opus 5.6，GDPx 33.7%奪冠，AA指數65分勝GPT-6.3 Astra&#10;較Opus 5.5，單項任務成本降約88%，維持每百萬輸入Token 4美元定價&#10…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/26 07:10",
+          "ts": 1798240203,
+          "url": "https://news.cnyes.com/news/id/6704415"
+        },
+        {
           "id": "6705051",
           "title": "台積電還能再擴張？龔明鑫曝魏哲家「吃光桌上食物」超狂策略：對手永遠追不上",
           "summary": "龔明鑫稱魏哲家曾說要把桌上食物吃光，靠大量訂單訓練先進製程良率，不留練兵機會給對手。&#10;台灣今年前三季經濟成長率14.22%，全年有望衝上13.54%，主因是AI革命與非紅供應鏈布局。&#10;台積電最先進技術、…",
@@ -805,20 +819,6 @@
           "published": "12/25 12:14",
           "ts": 1798172051,
           "url": "https://news.cnyes.com/news/id/6704802"
-        },
-        {
-          "id": "6704416",
-          "title": "環球晶明年展望超預期、外銷訂單連22紅、台灣11月失業率3.31% 本周大事回顧",
-          "summary": "",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "TW",
-          "tags": [
-            "頭條焦點"
-          ],
-          "published": "12/25 12:10",
-          "ts": 1798171803,
-          "url": "https://news.cnyes.com/news/id/6704416"
         }
       ],
       "macro": [
@@ -994,6 +994,20 @@
       ],
       "us": [
         {
+          "id": "6704415",
+          "title": "Anthropic證明更強模型也能更省錢？新模型Opus 5.6單項任務成本大降88%",
+          "summary": "Anthropic推Claude Opus 5.6，GDPx 33.7%奪冠，AA指數65分勝GPT-6.3 Astra&#10;較Opus 5.5，單項任務成本降約88%，維持每百萬輸入Token 4美元定價&#10…",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞"
+          ],
+          "published": "12/26 07:10",
+          "ts": 1798240203,
+          "url": "https://news.cnyes.com/news/id/6704415"
+        },
+        {
           "id": "6704881",
           "title": "川普改口將簽署晶片限制法案！收緊中國AI晶片取得管道、曾憂引發美中貿易戰",
           "summary": "川普稱將簽署國會全票通過、限制中國取得美國先進AI晶片的法案，改變先前保留態度。&#10;國會紀錄顯示，眾院12月21日、參院前一天通過；川普最遲須於明年1月1日前決定。&#10;川普稱應限制輝達Blackwell等頂…",
@@ -1153,20 +1167,6 @@
           "published": "12/25 08:31",
           "ts": 1798158709,
           "url": "https://news.cnyes.com/news/id/6704640"
-        },
-        {
-          "id": "6703388",
-          "title": "2027年美股還能漲？專家：別掉進「漲多就該跌」的賭徒謬誤",
-          "summary": "Hulbert依1793年以來資料稱，美股歷年上漲率74.1%，前期走勢強弱與隔年上漲機率相近。&#10;標普500過去15年年化報酬率14.5%；他警告別因連漲多年就預期2027年更易下跌。&#10;他認為歷史漲跌已…",
-          "source": "鉅亨網 · 美股要聞",
-          "bucket": "us",
-          "market": "US",
-          "tags": [
-            "美股要聞"
-          ],
-          "published": "12/25 08:30",
-          "ts": 1798158612,
-          "url": "https://news.cnyes.com/news/id/6703388"
         }
       ],
       "tw": [
@@ -1343,6 +1343,20 @@
       ],
       "all": [
         {
+          "id": "6704415",
+          "title": "Anthropic證明更強模型也能更省錢？新模型Opus 5.6單項任務成本大降88%",
+          "summary": "Anthropic推Claude Opus 5.6，GDPx 33.7%奪冠，AA指數65分勝GPT-6.3 Astra&#10;較Opus 5.5，單項任務成本降約88%，維持每百萬輸入Token 4美元定價&#10…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/26 07:10",
+          "ts": 1798240203,
+          "url": "https://news.cnyes.com/news/id/6704415"
+        },
+        {
           "id": "6705051",
           "title": "台積電還能再擴張？龔明鑫曝魏哲家「吃光桌上食物」超狂策略：對手永遠追不上",
           "summary": "龔明鑫稱魏哲家曾說要把桌上食物吃光，靠大量訂單訓練先進製程良率，不留練兵機會給對手。&#10;台灣今年前三季經濟成長率14.22%，全年有望衝上13.54%，主因是AI革命與非紅供應鏈布局。&#10;台積電最先進技術、…",
@@ -1500,20 +1514,6 @@
           "published": "12/25 12:14",
           "ts": 1798172051,
           "url": "https://news.cnyes.com/news/id/6704802"
-        },
-        {
-          "id": "6704416",
-          "title": "環球晶明年展望超預期、外銷訂單連22紅、台灣11月失業率3.31% 本周大事回顧",
-          "summary": "",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "TW",
-          "tags": [
-            "頭條焦點"
-          ],
-          "published": "12/25 12:10",
-          "ts": 1798171803,
-          "url": "https://news.cnyes.com/news/id/6704416"
         },
         {
           "id": "6704637",
@@ -1924,7 +1924,7 @@
     "ai_semis_focus": "費半最新報 9,743.25（-0.90%）、台股加權 38,040.02（+2.06%）。 關注北美雲端巨頭 AI 資本支出、光通訊／ASIC 財報財測與出口管制政策表態。",
     "tw_focus": "台股進入月營收關鍵驗證期，追蹤榜單年增領先標的：世芯-KY(3661) YoY +520.9%、台光電(2383) YoY +226.1%、聯亞(3081) YoY +202.4%；同步鎖定重點法說會對 2027 產能與毛利率指引。",
     "generated_by": "Quant-Rule AI Brief Engine",
-    "generated_at": "2026-12-25 22:18 UTC+8"
+    "generated_at": "2026-12-26 07:11 UTC+8"
   },
   "market_strip": [
     {
@@ -3201,123 +3201,6 @@
       "recent": "2026 前 3 季累計 EPS -0.46 元",
       "rev_yoy_pct": 0.0,
       "rev_billion": 0.0
-    },
-    {
-      "date": "2026-12-24",
-      "time": "13:44",
-      "code": "8103",
-      "name": "瀚荃",
-      "theme": "TWSE 公開觀測站重訊",
-      "focus": "本公司受邀參加群益金鼎證券舉辦之法人說明會",
-      "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-24 公告",
-      "source": "TWSE",
-      "rev_yoy_pct": 24.22,
-      "rev_billion": 3.67
-    },
-    {
-      "date": "2026-12-24",
-      "time": "13:47",
-      "code": "1805",
-      "name": "寶徠",
-      "theme": "TWSE 公開觀測站重訊",
-      "focus": "公告本公司將於115年12月29日召開法人說明會。",
-      "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-24 公告",
-      "source": "TWSE",
-      "rev_yoy_pct": 1.75,
-      "rev_billion": 0.0
-    },
-    {
-      "date": "2026-12-24",
-      "time": "14:05",
-      "code": "5288",
-      "name": "豐祥-KY",
-      "theme": "TWSE 公開觀測站重訊",
-      "focus": "本公司受邀參加德信綜合證券舉辦之法人說明會",
-      "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-24 公告",
-      "source": "TWSE",
-      "rev_yoy_pct": 66.27,
-      "rev_billion": 9.13
-    },
-    {
-      "date": "2026-12-24",
-      "time": "15:25",
-      "code": "1560",
-      "name": "中砂",
-      "theme": "TWSE 公開觀測站重訊",
-      "focus": "本公司受邀參加富邦證券舉辦之法人說明會",
-      "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-24 公告",
-      "source": "TWSE",
-      "rev_yoy_pct": 30.69,
-      "rev_billion": 9.5
-    },
-    {
-      "date": "2026-12-24",
-      "time": "15:52",
-      "code": "2330",
-      "name": "台積電",
-      "theme": "TWSE 公開觀測站重訊",
-      "focus": "公告本公司115年第四季法人說明會將於116年1月14日召開",
-      "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-24 公告",
-      "source": "TWSE",
-      "rev_yoy_pct": 63.53,
-      "rev_billion": 5619.07
-    },
-    {
-      "date": "2026-12-24",
-      "time": "16:03",
-      "code": "2258",
-      "name": "鴻華先進-創",
-      "theme": "TWSE 公開觀測站重訊",
-      "focus": "本公司受邀參加福邦證券舉辦之法說會",
-      "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-24 公告",
-      "source": "TWSE",
-      "rev_yoy_pct": 414.48,
-      "rev_billion": 13.76
-    },
-    {
-      "date": "2026-12-24",
-      "time": "16:25",
-      "code": "6550",
-      "name": "北極星藥業-KY",
-      "theme": "TWSE 公開觀測站重訊",
-      "focus": "本公司受邀參加國泰綜合證券舉辦之線上法人說明會說明本公司營運概況",
-      "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-24 公告",
-      "source": "TWSE",
-      "rev_yoy_pct": -25.79,
-      "rev_billion": 0.02
-    },
-    {
-      "date": "2026-12-24",
-      "time": "16:54",
-      "code": "1474",
-      "name": "弘裕",
-      "theme": "TWSE 公開觀測站重訊",
-      "focus": "公告本公司召開法人說明會相關資訊",
-      "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-24 公告",
-      "source": "TWSE",
-      "rev_yoy_pct": -4.75,
-      "rev_billion": 2.38
-    },
-    {
-      "date": "2026-12-24",
-      "time": "16:58",
-      "code": "3027",
-      "name": "盛達",
-      "theme": "TWSE 公開觀測站重訊",
-      "focus": "公告本公司召開線上法人說明會",
-      "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-24 公告",
-      "source": "TWSE",
-      "rev_yoy_pct": 14.91,
-      "rev_billion": 1.02
     }
   ],
   "tw_revenues": [
@@ -3863,15 +3746,15 @@
       "url": "https://news.cnyes.com/news/id/6704431"
     },
     {
-      "title": "美中晶片戰燒向光通訊！？威爾1,150億美元收購案恐遭中國拖延 券商估成交率僅55%",
+      "title": "Anthropic證明更強模型也能更省錢？新模型Opus 5.6單項任務成本大降88%",
       "source": "鉅亨網 · 美股",
       "market": "US",
       "tags": [
-        "AI"
+        "美股"
       ],
-      "published": "12/24 21:30",
-      "ts": 1798119004,
-      "url": "https://news.cnyes.com/news/id/6703401"
+      "published": "12/26 07:10",
+      "ts": 1798240203,
+      "url": "https://news.cnyes.com/news/id/6704415"
     }
   ]
 }
