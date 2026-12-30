@@ -1,9 +1,9 @@
 {
   "meta": {
     "title": "台美股 AI 財經週曆 & 每日總經晨報",
-    "updated_at": "2026-12-30 22:24 UTC+8",
-    "updated_iso": "2026-12-30T22:24:47.131707+08:00",
-    "next_auto_update": "2026-12-31 07:00 UTC+8",
+    "updated_at": "2026-12-31 07:13 UTC+8",
+    "updated_iso": "2026-12-31T07:13:35.771077+08:00",
+    "next_auto_update": "2027-01-01 07:00 UTC+8",
     "schedule_cron": "42 22 * * * / 47 5 * * 1-5 / 37 13 * * 1-5 (每日 06:42 / 13:47 / 21:37 UTC+8)",
     "revenue_period": "2026年11月（民國115年11月）",
     "revenue_window_status": "本月已全數公布（下輪 1/01 起跑）",
@@ -40,22 +40,22 @@
   ],
   "fear_greed": {
     "cnn_stock": {
-      "score": 51.5,
-      "rating": "neutral",
-      "rating_zh": "中性",
-      "delta_1d": 2.3,
+      "score": 44.4,
+      "rating": "fear",
+      "rating_zh": "恐懼",
+      "delta_1d": -4.8,
       "previous_close": 49.2,
       "previous_1_week": 51.7,
       "previous_1_month": 30.0,
       "previous_1_year": 46.1,
-      "timestamp_iso": "2026-12-30T14:08:20+00:00",
-      "updated_tw": "2026-12-30 22:08 UTC+8",
+      "timestamp_iso": "2026-12-30T22:54:19+00:00",
+      "updated_tw": "2026-12-31 06:54 UTC+8",
       "sub_indicators": [
         {
           "key": "market_momentum_sp500",
           "name": "標普 500 動能",
           "desc": "S&P 500 相對 125 日均線",
-          "score": 17.6,
+          "score": 15.0,
           "rating": "extreme fear",
           "rating_zh": "極度恐懼"
         },
@@ -63,7 +63,7 @@
           "key": "stock_price_strength",
           "name": "股價強度",
           "desc": "NYSE 52 週新高／新低比",
-          "score": 52.2,
+          "score": 51.2,
           "rating": "neutral",
           "rating_zh": "中性"
         },
@@ -71,7 +71,7 @@
           "key": "stock_price_breadth",
           "name": "股價廣度",
           "desc": "麥克連成交量廣度指標",
-          "score": 73.6,
+          "score": 74.0,
           "rating": "greed",
           "rating_zh": "貪婪"
         },
@@ -79,9 +79,9 @@
           "key": "put_call_options",
           "name": "選擇權 Put/Call",
           "desc": "5 日賣權／買權避險比",
-          "score": 99.8,
-          "rating": "extreme greed",
-          "rating_zh": "極度貪婪"
+          "score": 67.4,
+          "rating": "greed",
+          "rating_zh": "貪婪"
         },
         {
           "key": "market_volatility_vix",
@@ -95,7 +95,7 @@
           "key": "junk_bond_demand",
           "name": "垃圾債需求",
           "desc": "高收益債與投資級債利差",
-          "score": 16.4,
+          "score": 13.2,
           "rating": "extreme fear",
           "rating_zh": "極度恐懼"
         },
@@ -103,9 +103,9 @@
           "key": "safe_haven_demand",
           "name": "避險需求",
           "desc": "股債近 20 日報酬差",
-          "score": 50.6,
-          "rating": "neutral",
-          "rating_zh": "中性"
+          "score": 40.2,
+          "rating": "fear",
+          "rating_zh": "恐懼"
         }
       ],
       "history_30d": [
@@ -219,15 +219,15 @@
         },
         {
           "date": "12/29",
-          "score": 51.5
+          "score": 51.3
         },
         {
           "date": "12/30",
-          "score": 51.5
+          "score": 44.4
         },
         {
-          "date": "12/30",
-          "score": 51.5
+          "date": "12/31",
+          "score": 44.4
         }
       ],
       "source": "CNN Business Fear & Greed Index",
@@ -263,14 +263,14 @@
     "dealer_hedge_bn": -2.11,
     "total_bn": -80.76,
     "source": "TWSE 臺灣證券交易所 (BFI82U)",
-    "turnover_bn": 5451.98,
-    "turnover_date": "2026-12-29"
+    "turnover_bn": 4750.19,
+    "turnover_date": "2026-12-30"
   },
   "daily_brief": {
-    "date_iso": "2026-12-30",
-    "date_label": "2026-12-30（週三）每日 07:00 晨報",
-    "updated_at": "2026-12-30 22:24 UTC+8",
-    "headline": "每日晨報焦點：馬斯克光環失靈？特斯拉上市16年只有2年收黑！今年重挫15%恐再添一筆",
+    "date_iso": "2026-12-31",
+    "date_label": "2026-12-31（週四）每日 07:00 晨報",
+    "updated_at": "2026-12-31 07:13 UTC+8",
+    "headline": "每日晨報焦點：蘋果也吞了！傳同意三星行動DRAM漲價30% 明年Q1記憶體市況兩極化",
     "today_event_count": 0,
     "macro_pulse": [
       {
@@ -280,19 +280,19 @@
         "group": "US",
         "note": "美股藍籌",
         "decimals": 2,
-        "price": 50455.94,
-        "prev_close": 50481.92,
-        "change": -25.98,
-        "change_pct": -0.05,
-        "day_high": 50584.99,
-        "day_low": 50344.04,
-        "range_5d_high": 50584.99,
-        "range_5d_low": 50344.04,
-        "quote_ts": 1798578660,
-        "quote_time": "12/30 05:11",
+        "price": 49962.51,
+        "prev_close": 50455.94,
+        "change": -493.43,
+        "change_pct": -0.98,
+        "day_high": 50495.69,
+        "day_low": 49858.83,
+        "range_5d_high": 50495.69,
+        "range_5d_low": 49858.83,
+        "quote_ts": 1798665057,
+        "quote_time": "12/31 05:10",
         "sparkline": [
-          50481.92,
-          50455.94
+          50455.94,
+          49962.51
         ]
       },
       {
@@ -302,19 +302,19 @@
         "group": "US",
         "note": "美股大盤",
         "decimals": 2,
-        "price": 7393.4,
-        "prev_close": 7418.97,
-        "change": -25.57,
-        "change_pct": -0.34,
-        "day_high": 7418.03,
-        "day_low": 7376.74,
-        "range_5d_high": 7418.03,
-        "range_5d_low": 7376.74,
-        "quote_ts": 1798578177,
-        "quote_time": "12/30 05:02",
+        "price": 7331.44,
+        "prev_close": 7393.4,
+        "change": -61.96,
+        "change_pct": -0.84,
+        "day_high": 7401.7,
+        "day_low": 7300.64,
+        "range_5d_high": 7401.7,
+        "range_5d_low": 7300.64,
+        "quote_ts": 1798664662,
+        "quote_time": "12/31 05:04",
         "sparkline": [
-          7418.97,
-          7393.4
+          7393.4,
+          7331.44
         ]
       },
       {
@@ -324,19 +324,19 @@
         "group": "US",
         "note": "科技權值",
         "decimals": 2,
-        "price": 24936.33,
-        "prev_close": 25090.63,
-        "change": -154.3,
-        "change_pct": -0.61,
-        "day_high": 25114.65,
-        "day_low": 24882.17,
-        "range_5d_high": 25114.65,
-        "range_5d_low": 24882.17,
-        "quote_ts": 1798578360,
-        "quote_time": "12/30 05:06",
+        "price": 24729.82,
+        "prev_close": 24936.33,
+        "change": -206.51,
+        "change_pct": -0.83,
+        "day_high": 24999.65,
+        "day_low": 24565.92,
+        "range_5d_high": 24999.65,
+        "range_5d_low": 24565.92,
+        "quote_ts": 1798664760,
+        "quote_time": "12/31 05:06",
         "sparkline": [
-          25090.63,
-          24936.33
+          24936.33,
+          24729.82
         ]
       },
       {
@@ -346,19 +346,19 @@
         "group": "US",
         "note": "AI／晶片指標",
         "decimals": 2,
-        "price": 9634.8,
-        "prev_close": 9825.07,
-        "change": -190.28,
-        "change_pct": -1.94,
-        "day_high": 9789.49,
-        "day_low": 9600.18,
-        "range_5d_high": 9789.49,
-        "range_5d_low": 9600.18,
-        "quote_ts": 1798578360,
-        "quote_time": "12/30 05:06",
+        "price": 9491.35,
+        "prev_close": 9634.8,
+        "change": -143.45,
+        "change_pct": -1.49,
+        "day_high": 9714.92,
+        "day_low": 9418.35,
+        "range_5d_high": 9714.92,
+        "range_5d_low": 9418.35,
+        "quote_ts": 1798664760,
+        "quote_time": "12/31 05:06",
         "sparkline": [
-          9825.07,
-          9634.8
+          9634.8,
+          9491.35
         ]
       },
       {
@@ -412,19 +412,19 @@
         "group": "TW",
         "note": "台股開盤風向",
         "decimals": 2,
-        "price": 342.59,
-        "prev_close": 348.03,
-        "change": -5.44,
-        "change_pct": -1.56,
-        "day_high": 347.7,
-        "day_low": 342.37,
-        "range_5d_high": 347.7,
-        "range_5d_low": 342.37,
-        "quote_ts": 1798578000,
-        "quote_time": "12/30 05:00",
+        "price": 341.38,
+        "prev_close": 342.59,
+        "change": -1.21,
+        "change_pct": -0.35,
+        "day_high": 349.74,
+        "day_low": 339.94,
+        "range_5d_high": 349.74,
+        "range_5d_low": 339.94,
+        "quote_ts": 1798664402,
+        "quote_time": "12/31 05:00",
         "sparkline": [
-          348.03,
-          342.59
+          342.59,
+          341.38
         ]
       },
       {
@@ -456,19 +456,19 @@
         "group": "MACRO",
         "note": "全球流動性",
         "decimals": 2,
-        "price": 106.88,
+        "price": 106.98,
         "prev_close": 106.81,
-        "change": 0.07,
-        "change_pct": 0.07,
+        "change": 0.17,
+        "change_pct": 0.16,
         "day_high": 107.02,
         "day_low": 106.7,
         "range_5d_high": 107.02,
         "range_5d_low": 106.7,
-        "quote_ts": 1798640083,
-        "quote_time": "12/30 22:14",
+        "quote_ts": 1798667401,
+        "quote_time": "12/31 05:50",
         "sparkline": [
           106.81,
-          106.88
+          106.98
         ]
       },
       {
@@ -478,19 +478,19 @@
         "group": "MACRO",
         "note": "長債價格（反比殖利率）",
         "decimals": 2,
-        "price": 79.45,
-        "prev_close": 79.67,
-        "change": -0.22,
-        "change_pct": -0.28,
-        "day_high": 79.51,
-        "day_low": 79.27,
-        "range_5d_high": 79.51,
-        "range_5d_low": 79.27,
-        "quote_ts": 1798578000,
-        "quote_time": "12/30 05:00",
+        "price": 79.17,
+        "prev_close": 79.45,
+        "change": -0.28,
+        "change_pct": -0.35,
+        "day_high": 79.44,
+        "day_low": 79.14,
+        "range_5d_high": 79.44,
+        "range_5d_low": 79.14,
+        "quote_ts": 1798664400,
+        "quote_time": "12/31 05:00",
         "sparkline": [
-          79.67,
-          79.45
+          79.45,
+          79.17
         ]
       },
       {
@@ -500,19 +500,19 @@
         "group": "MACRO",
         "note": "避險與通膨預期",
         "decimals": 2,
-        "price": 324.24,
-        "prev_close": 329.02,
-        "change": -4.78,
-        "change_pct": -1.45,
-        "day_high": 328.89,
-        "day_low": 323.92,
-        "range_5d_high": 328.89,
-        "range_5d_low": 323.92,
-        "quote_ts": 1798577998,
-        "quote_time": "12/30 04:59",
+        "price": 322.23,
+        "prev_close": 324.24,
+        "change": -2.01,
+        "change_pct": -0.62,
+        "day_high": 325.73,
+        "day_low": 321.58,
+        "range_5d_high": 325.73,
+        "range_5d_low": 321.58,
+        "quote_ts": 1798664399,
+        "quote_time": "12/31 04:59",
         "sparkline": [
-          329.02,
-          324.24
+          324.24,
+          322.23
         ]
       },
       {
@@ -522,19 +522,19 @@
         "group": "MACRO",
         "note": "能源通膨指標",
         "decimals": 2,
-        "price": 133.13,
-        "prev_close": 135.5,
-        "change": -2.37,
-        "change_pct": -1.75,
-        "day_high": 135.79,
-        "day_low": 132.94,
-        "range_5d_high": 135.79,
-        "range_5d_low": 132.94,
-        "quote_ts": 1798577989,
-        "quote_time": "12/30 04:59",
+        "price": 130.31,
+        "prev_close": 133.13,
+        "change": -2.82,
+        "change_pct": -2.12,
+        "day_high": 130.7,
+        "day_low": 128.76,
+        "range_5d_high": 130.7,
+        "range_5d_low": 128.76,
+        "quote_ts": 1798664400,
+        "quote_time": "12/31 05:00",
         "sparkline": [
-          135.5,
-          133.13
+          133.13,
+          130.31
         ]
       }
     ],
@@ -630,13 +630,13 @@
         "code": "US · CLOSE",
         "tone": "cyan",
         "title": "美股隔夜收盤總覽",
-        "body": "道瓊 50,455.94（-0.05%）、S&P 500 7,393.40（-0.34%）、那指 24,936.33（-0.61%）、費半 9,634.80（-1.94%）。"
+        "body": "道瓊 49,962.51（-0.98%）、S&P 500 7,331.44（-0.84%）、那指 24,729.82（-0.83%）、費半 9,491.35（-1.49%）。"
       },
       {
         "code": "TW · FX · BOND",
         "tone": "amber",
         "title": "台股・ADR・匯率債市脈動",
-        "body": "美元／台幣 33.050（+0.08%）；美元指數 106.88（+0.07%）；20年美債 ETF（TLT）$79.45（-0.28%）；台積電 ADR $342.59（-1.56%）；台股加權 39,075.91（+0.78%）。"
+        "body": "美元／台幣 33.050（+0.08%）；美元指數 106.98（+0.16%）；20年美債 ETF（TLT）$79.17（-0.35%）；台積電 ADR $341.38（-0.35%）；台股加權 39,075.91（+0.78%）。"
       },
       {
         "code": "MACRO · NEXT",
@@ -648,95 +648,80 @@
     "news_sections": {
       "headline": [
         {
-          "id": "6709535",
-          "title": "馬斯克光環失靈？特斯拉上市16年只有2年收黑！今年重挫15%恐再添一筆",
-          "summary": "特斯拉上市16年僅2年收黑，今年股價跌約15%，恐罕見再度年跌。&#10;與SpaceX合併破局後，特斯拉下跌約6%，SpaceX大漲17%。&#10;華爾街下修特斯拉2027年獲利預估約30%，人形機器人及自動駕駛業…",
+          "id": "6709749",
+          "title": "蘋果也吞了！傳同意三星行動DRAM漲價30% 明年Q1記憶體市況兩極化",
+          "summary": "蘋果同意三星行動DRAM漲價約30%，SK海力士也與客戶洽談新合約，市場傳出供應趨緊&#10;Sigmaintell估明年Q1行動DRAM合約價重返雙位數漲幅，NAND供過於求、UFS 3.1 256GB恐季跌8%",
           "source": "鉅亨網 · 頭條焦點",
           "bucket": "headline",
           "market": "GLOBAL",
           "tags": [
             "頭條焦點"
           ],
-          "published": "12/30 21:57",
-          "ts": 1798639052,
-          "url": "https://news.cnyes.com/news/id/6709535"
+          "published": "12/31 07:10",
+          "ts": 1798672233,
+          "url": "https://news.cnyes.com/news/id/6709749"
         },
         {
-          "id": "6709518",
-          "title": "台海若開戰 全球市場會怎樣？分析師示警：美GDP恐減6.6% 還不只科技股遭殃",
-          "summary": "Essaye警告，2027年初生效的美國晶片出口管制若讓中國難取得先進晶片，恐升高攻台風險，影響輝達、蘋果與台積電供應鏈。&#10;若台灣晶片供應中斷，美國GDP恐減6.6%，並可能引發成長放緩、裁員增加、標普500獲…",
+          "id": "6709499",
+          "title": "川普打古巴 台灣也該緊張？《經濟學人》：未來2年恐成中國鷹派動武窗口",
+          "summary": "《經濟學人》批川普未經國會空襲古巴，缺乏長期戰略，恐重演中東失控局面。&#10;社論指其對烏克蘭、台灣言論釋出大國可攻小國訊號，恐助長中國等鷹派動武。",
           "source": "鉅亨網 · 頭條焦點",
           "bucket": "headline",
-          "market": "GLOBAL",
+          "market": "TW",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/31 07:00",
+          "ts": 1798671604,
+          "url": "https://news.cnyes.com/news/id/6709499"
+        },
+        {
+          "id": "6709280",
+          "title": "〈貴金屬盤後〉Fed會議紀錄偏鷹 金價徘徊五周低點 今年恐創2013年來最大跌幅",
+          "summary": "金價周三跌0.4%至每盎司3,528.97美元，盤中創11月25日來低點，現貨金今年來跌逾18%&#10;Fed 12月會議紀錄偏鷹，市場估明年1月升息1碼機率85%；美元指數近2年高點壓抑金銀",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "US",
           "tags": [
             "頭條焦點",
             "總經"
           ],
-          "published": "12/30 21:24",
-          "ts": 1798637079,
-          "url": "https://news.cnyes.com/news/id/6709518"
+          "published": "12/31 06:54",
+          "ts": 1798671277,
+          "url": "https://news.cnyes.com/news/id/6709280"
         },
         {
-          "id": "6708619",
-          "title": "《彭博》川普重啟門羅主義！推動「唐羅主義」強化美國西半球主導地位",
-          "summary": "川普以「更新並強化」門羅主義重塑拉美政策，2025年國安戰略明列恢復美國在西半球主導地位。&#10;新戰略授權打擊毒品集團等威脅，並延伸至古巴、委內瑞拉等國；川普稱西半球不再受威脅。",
+          "id": "6709751",
+          "title": "SpaceX涉嫌蒸餾Claude遭停權？馬斯克澄清：「是我主動停用Anthropic服務」",
+          "summary": "馬斯克澄清是主動停用 Anthropic 服務，爭議因受污染資料與資料所有權問題，數日內已解決並恢復使用權限。&#10;《紐約時報》指 SpaceX 數百人以 Anthropic 模型蒸餾訓練 Grok；Anthrop…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/31 06:36",
+          "ts": 1798670166,
+          "url": "https://news.cnyes.com/news/id/6709751"
+        },
+        {
+          "id": "6709771",
+          "title": "Stellantis再退電池合資！8.12億美元出售美國49%持股 三星SDI全數接手",
+          "summary": "Stellantis以8.12億美元出售StarPlus Energy 49%持股予三星SDI，2027年完成後將退出北美電池合資事業。&#10;美國電動車需求不如預期，工廠轉向儲能；Stellantis改投油電與燃油…",
           "source": "鉅亨網 · 頭條焦點",
           "bucket": "headline",
           "market": "US",
           "tags": [
             "頭條焦點"
           ],
-          "published": "12/30 21:10",
-          "ts": 1798636203,
-          "url": "https://news.cnyes.com/news/id/6708619"
+          "published": "12/31 06:30",
+          "ts": 1798669806,
+          "url": "https://news.cnyes.com/news/id/6709771"
         },
         {
-          "id": "6709519",
-          "title": "子女買房頭期款靠這招！跨年贈與搭婚嫁 最高可免稅2468萬元",
-          "summary": "財政部12月1日公告，2027年贈與稅免稅額由244萬元調高至273萬元。&#10;跨年贈與搭配婚嫁100萬元免稅額，雙方父母最高可免稅移轉2468萬元。",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "GLOBAL",
-          "tags": [
-            "頭條焦點"
-          ],
-          "published": "12/30 21:06",
-          "ts": 1798636001,
-          "url": "https://news.cnyes.com/news/id/6709519"
-        },
-        {
-          "id": "6709516",
-          "title": "川普接班人換他？共和黨金主密推盧比歐 范斯領先只剩3個百分點",
-          "summary": "川普對古巴採取軍事行動，可能牽動共和黨2028布局，金主開始尋找范斯以外人選。&#10;兩名金主勸進盧比歐；民調顯示他對范斯差距縮至3個百分點，古巴行動成其政治機會與風險。",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "GLOBAL",
-          "tags": [
-            "頭條焦點"
-          ],
-          "published": "12/30 21:04",
-          "ts": 1798635884,
-          "url": "https://news.cnyes.com/news/id/6709516"
-        },
-        {
-          "id": "6709502",
-          "title": "稀土還不是最大王牌？中國醞釀反擊美晶片禁令 有人提議從台積電下手",
-          "summary": "中國擬對美晶片出口管制先小規模反制，法案明年1月2日生效前先警告華府&#10;北京除稀土外仍握農產品、藥品、釔等多項反制選項，並關注台積電供應鏈",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "TW",
-          "tags": [
-            "頭條焦點",
-            "AI"
-          ],
-          "published": "12/30 21:00",
-          "ts": 1798635606,
-          "url": "https://news.cnyes.com/news/id/6709502"
-        },
-        {
-          "id": "6709387",
-          "title": "城堡投資CEO：AI泡沫難避免 破裂後倖存者將主導市場數十年",
-          "summary": "Griffin稱AI部分領域幾乎肯定有泡沫，但如鐵路、網際網路，泡沫後存活公司將主導市場。&#10;他警示GPU恐供給過剩、價格急跌，惟AI仍能將金融團隊數週工作縮至數天。",
+          "id": "6709766",
+          "title": "AI攻擊威脅升高！CrowdStrike、Okta等資安股應聲大漲",
+          "summary": "AI助長駭客攻擊疑慮升溫，CrowdStrike、Zscaler、Fortinet、Palo Alto Networks等資安股週三大漲&#10;懷俄明州、法國接連遭網攻；Google稱Gemini 4程式碼遭竊、微軟…",
           "source": "鉅亨網 · 頭條焦點",
           "bucket": "headline",
           "market": "GLOBAL",
@@ -744,28 +729,14 @@
             "頭條焦點",
             "AI"
           ],
-          "published": "12/30 20:50",
-          "ts": 1798635007,
-          "url": "https://news.cnyes.com/news/id/6709387"
+          "published": "12/31 06:21",
+          "ts": 1798669298,
+          "url": "https://news.cnyes.com/news/id/6709766"
         },
         {
-          "id": "6709512",
-          "title": "TNCAP公告Q4三車評等 VOLVO XC40四星、MAZDA CX-5五星",
-          "summary": "",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "GLOBAL",
-          "tags": [
-            "頭條焦點"
-          ],
-          "published": "12/30 20:45",
-          "ts": 1798634735,
-          "url": "https://news.cnyes.com/news/id/6709512"
-        },
-        {
-          "id": "6709474",
-          "title": "〈智慧能源週〉2027年智慧能源週徵展中 強化AIDC及微電網方案展示",
-          "summary": "",
+          "id": "6709621",
+          "title": "美光2天收2記警鐘！長鑫存儲脫黑名單、SK海力士狂買設備 半年跌近4成還沒完？",
+          "summary": "長鑫存儲移出美國黑名單，SK海力士又砸70億美元買設備，美光競爭壓力升高。&#10;記憶體業恐掀資本支出競賽，一旦訂單枯竭，業者恐遭擴產投資套牢。&#10;美光雖宣布大規模庫藏股，股價自6月底以來仍下跌近40%。",
           "source": "鉅亨網 · 頭條焦點",
           "bucket": "headline",
           "market": "GLOBAL",
@@ -773,28 +744,14 @@
             "頭條焦點",
             "AI"
           ],
-          "published": "12/30 20:31",
-          "ts": 1798633875,
-          "url": "https://news.cnyes.com/news/id/6709474"
+          "published": "12/31 06:10",
+          "ts": 1798668602,
+          "url": "https://news.cnyes.com/news/id/6709621"
         },
         {
-          "id": "6709446",
-          "title": "川普敢打古巴 習近平就敢打台灣？外媒揭北京3大顧忌",
-          "summary": "川普稱台灣屬中國、警告晶片管制恐使攻台「不可避免」，引發台北不安&#10;彭博估台海戰爭恐損失10兆美元；習近平面臨軍事、經濟與第四任期布局壓力，傾向續等",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "TW",
-          "tags": [
-            "頭條焦點"
-          ],
-          "published": "12/30 20:21",
-          "ts": 1798633293,
-          "url": "https://news.cnyes.com/news/id/6709446"
-        },
-        {
-          "id": "6709364",
-          "title": "SK海力士擴大AI晶片布局 砸70億美元採購ASML設備",
-          "summary": "SK海力士計畫未來兩年向ASML採購約70億美元DUV曝光機，分期付款，最終交付至2028年12月。&#10;此投資延續今年3月80億美元協議，旨在擴大AI晶片與HBM4E產能，與三星電子、美光競爭。",
+          "id": "6709746",
+          "title": "AI竟然自己學會開車！Google、OpenAI模型實車測試拿滿分",
+          "summary": "通用型 AI 直接讀取車載影像自學開車，DrivingBench 在 Corolla、Model 3 實測中測試多款模型。&#10;Gemini 4 Carbon 在兩條路線表現最佳，但人類3分鐘完成的路線它需26至4…",
           "source": "鉅亨網 · 頭條焦點",
           "bucket": "headline",
           "market": "GLOBAL",
@@ -802,26 +759,129 @@
             "頭條焦點",
             "AI"
           ],
-          "published": "12/30 20:20",
-          "ts": 1798633207,
-          "url": "https://news.cnyes.com/news/id/6709364"
+          "published": "12/31 06:02",
+          "ts": 1798668137,
+          "url": "https://news.cnyes.com/news/id/6709746"
         },
         {
-          "id": "6709201",
-          "title": "迎戰2027年CES展與財報周！台股基金12月急殺14.26% 全年仍漲逾2成冠全球",
-          "summary": "台灣股票型基金12月以來跌14.26%，但全年平均報酬21.25%居全球主要區域之冠&#10;科技基金12月漲3.98%；市場關注2027年1月CES與財報周，AI政策衝擊若可控，跌深台股與科技股有望續彈",
+          "id": "6709770",
+          "title": "特斯拉交車連跌兩年要翻身？歐洲買家回來了 中國與美國還在拖後腿",
+          "summary": "特斯拉第4季交車估47.9萬輛、全年約180萬輛，年增9.8%，有望三年來首次全年成長。&#10;歐洲回流抵銷中國、美國下滑；上海廠轉為出口基地，產能仍受電池供應限制。",
           "source": "鉅亨網 · 頭條焦點",
           "bucket": "headline",
-          "market": "TW",
+          "market": "US",
           "tags": [
             "頭條焦點"
           ],
-          "published": "12/30 20:10",
-          "ts": 1798632625,
-          "url": "https://news.cnyes.com/news/id/6709201"
+          "published": "12/31 06:00",
+          "ts": 1798668003,
+          "url": "https://news.cnyes.com/news/id/6709770"
+        },
+        {
+          "id": "6709348",
+          "title": "〈美股盤後〉Fed會議紀錄曝鷹訊！道瓊跌近500點失守5萬點大關 輝達挫逾2%",
+          "summary": "美股三大指數連3日收黑，道瓊跌493點失守5萬點；Fed會議紀錄顯示幾乎全員支持續升息，通膨風險仍偏高。&#10;AI資安風險升溫拖累科技股，輝達跌2.46%、台積電ADR跌0.35%；資安股逆勢上漲，BUG ETF創…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "US",
+          "tags": [
+            "頭條焦點",
+            "總經",
+            "AI"
+          ],
+          "published": "12/31 05:56",
+          "ts": 1798667806,
+          "url": "https://news.cnyes.com/news/id/6709348"
+        },
+        {
+          "id": "6709388",
+          "title": "〈紐約匯市〉美元維持漲勢 Fed會議紀錄釋鷹派訊號",
+          "summary": "Fed會議紀錄稱幾乎所有官員認為2027年仍有必要進一步升息，美元指數漲0.13%至106.92。&#10;日元兌美元升至162.28，逼近干預警戒；歐元兌美元跌至1.0604，美元全年可望漲8.8%。",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "US",
+          "tags": [
+            "頭條焦點",
+            "總經"
+          ],
+          "published": "12/31 05:45",
+          "ts": 1798667134,
+          "url": "https://news.cnyes.com/news/id/6709388"
+        },
+        {
+          "id": "6709623",
+          "title": "甲骨文又要借錢！傳擬舉債157億美元買OpenAI晶片 再租給OpenAI",
+          "summary": "甲骨文傳最多借 157 億美元，採購 OpenAI 與博通客製化晶片，後續可能租給 OpenAI 使用。&#10;融資年利率 5.5%、5 年還款；小摩估甲骨文未來數年每年仍需逾 200 億美元籌資。",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點",
+            "AI"
+          ],
+          "published": "12/31 05:40",
+          "ts": 1798666845,
+          "url": "https://news.cnyes.com/news/id/6709623"
         }
       ],
       "macro": [
+        {
+          "id": "6709499",
+          "title": "川普打古巴 台灣也該緊張？《經濟學人》：未來2年恐成中國鷹派動武窗口",
+          "summary": "《經濟學人》批川普未經國會空襲古巴，缺乏長期戰略，恐重演中東失控局面。&#10;社論指其對烏克蘭、台灣言論釋出大國可攻小國訊號，恐助長中國等鷹派動武。",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/31 07:00",
+          "ts": 1798671604,
+          "url": "https://news.cnyes.com/news/id/6709499"
+        },
+        {
+          "id": "6709388",
+          "title": "〈紐約匯市〉美元維持漲勢 Fed會議紀錄釋鷹派訊號",
+          "summary": "Fed會議紀錄稱幾乎所有官員認為2027年仍有必要進一步升息，美元指數漲0.13%至106.92。&#10;日元兌美元升至162.28，逼近干預警戒；歐元兌美元跌至1.0604，美元全年可望漲8.8%。",
+          "source": "鉅亨網 · 匯率債市",
+          "bucket": "macro",
+          "market": "GLOBAL",
+          "tags": [
+            "匯率債市",
+            "總經"
+          ],
+          "published": "12/31 05:45",
+          "ts": 1798667134,
+          "url": "https://news.cnyes.com/news/id/6709388"
+        },
+        {
+          "id": "6709685",
+          "title": "川普才說普丁想停戰！克宮隨即鬆口 俄烏明年1月有望重啟和談",
+          "summary": "川普與普丁通話後，克宮稱俄烏可能明年1月在阿布達比再談和平，雙方並同意再交換1,000名戰俘&#10;俄烏周三各釋放350名戰俘，總數將達3,404人；但停火前俄軍仍以匕首與北韓飛彈空襲烏克蘭，致多地停電",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/31 01:51",
+          "ts": 1798653093,
+          "url": "https://news.cnyes.com/news/id/6709685"
+        },
+        {
+          "id": "6709589",
+          "title": "川普通話普丁後喊：我強烈感覺他想結束戰爭！俄烏將交換1404名戰俘",
+          "summary": "川普稱已與普丁通話，俄烏將在新年前完成1,404名戰俘交換，周四進行最後階段。&#10;換俘為2022年入侵以來最大規模，俄軍卻在跨年停火前夕再度空襲烏能源、供暖及供水設施。",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/30 23:00",
+          "ts": 1798642804,
+          "url": "https://news.cnyes.com/news/id/6709589"
+        },
         {
           "id": "6709518",
           "title": "台海若開戰 全球市場會怎樣？分析師示警：美GDP恐減6.6% 還不只科技股遭殃",
@@ -935,69 +995,55 @@
           "published": "12/30 18:05",
           "ts": 1798625114,
           "url": "https://news.cnyes.com/news/id/6709294"
-        },
-        {
-          "id": "6708991",
-          "title": "聯合國各國抨擊美國空襲古巴 川普陷入外交孤立",
-          "summary": "美軍以4架F-35空襲哈瓦那港口軍事設施、投32枚炸彈；川普稱為摧毀古巴攻擊型無人機與飛彈設施，聯合國緊急開會。&#10;古巴斷交驅逐美方人員；英法中俄等批違反國際法，美國在安理會僅獲哥倫比亞支持，眾院民主黨擬推戰爭權…",
-          "source": "鉅亨網 · 國際總經",
-          "bucket": "macro",
-          "market": "US",
-          "tags": [
-            "國際總經"
-          ],
-          "published": "12/30 15:20",
-          "ts": 1798615202,
-          "url": "https://news.cnyes.com/news/id/6708991"
-        },
-        {
-          "id": "6708660",
-          "title": "美空軍秘密報告揭伊朗戰爭存重大「缺失」！彈藥消耗超預期2倍  通訊失靈、作戰規劃不足",
-          "summary": "美空軍委託蘭德報告指，對伊朗初期40天暴露作戰規劃、目標辨識與通訊失靈，戰損評估延遲2至3天。&#10;彈藥消耗不到6周即達原估2倍，聯合防區外空對地飛彈等補充吃緊，凸顯國防產能不足。",
-          "source": "鉅亨網 · 國際總經",
-          "bucket": "macro",
-          "market": "US",
-          "tags": [
-            "國際總經"
-          ],
-          "published": "12/30 15:00",
-          "ts": 1798614004,
-          "url": "https://news.cnyes.com/news/id/6708660"
-        },
-        {
-          "id": "6709026",
-          "title": "人民幣兌美元中間價突破6.7關卡 創逾4年新高",
-          "summary": "人民幣兌美元中間價周三升至6.6998，首度升破6.70，創逾4年新高；在岸、離岸匯率也創近4年最強。&#10;分析指升值受美元回落及中國央行調升中間價帶動，未來料「穩中偏強」或「震盪升值」。",
-          "source": "鉅亨網 · 匯率債市",
-          "bucket": "macro",
-          "market": "GLOBAL",
-          "tags": [
-            "匯率債市"
-          ],
-          "published": "12/30 14:20",
-          "ts": 1798611604,
-          "url": "https://news.cnyes.com/news/id/6709026"
-        },
-        {
-          "id": "6708543",
-          "title": "川普空襲古巴牽動中國對台布局？專家：北京藉此評估國際反應",
-          "summary": "川普空襲古巴與稱台灣屬中國，專家指恐助長北京主張對台動武正當性&#10;美晶片出口管制法案將週五生效；北京或藉觀察國際反應評估攻台風險",
-          "source": "鉅亨網 · 國際總經",
-          "bucket": "macro",
-          "market": "US",
-          "tags": [
-            "國際總經"
-          ],
-          "published": "12/30 13:30",
-          "ts": 1798608605,
-          "url": "https://news.cnyes.com/news/id/6708543"
         }
       ],
       "us": [
         {
-          "id": "6708601",
-          "title": "《大賣空》貝瑞示警AI泡沫已破！資本支出恐一年內見頂、但輝達仍可能再創新高",
-          "summary": "貝瑞警告AI投資熱潮已現泡沫跡象，AI資本支出可能1年內見頂，之後進入數年下行；但他認為泡沫破裂後市場仍可能強彈。&#10;他已重新放空Palantir，批輝達估值與客戶集中、循環融資及折舊年限爭議，但暫不全面放空，直…",
+          "id": "6709749",
+          "title": "蘋果也吞了！傳同意三星行動DRAM漲價30% 明年Q1記憶體市況兩極化",
+          "summary": "蘋果同意三星行動DRAM漲價約30%，SK海力士也與客戶洽談新合約，市場傳出供應趨緊&#10;Sigmaintell估明年Q1行動DRAM合約價重返雙位數漲幅，NAND供過於求、UFS 3.1 256GB恐季跌8%",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞"
+          ],
+          "published": "12/31 07:10",
+          "ts": 1798672233,
+          "url": "https://news.cnyes.com/news/id/6709749"
+        },
+        {
+          "id": "6709751",
+          "title": "SpaceX涉嫌蒸餾Claude遭停權？馬斯克澄清：「是我主動停用Anthropic服務」",
+          "summary": "馬斯克澄清是主動停用 Anthropic 服務，爭議因受污染資料與資料所有權問題，數日內已解決並恢復使用權限。&#10;《紐約時報》指 SpaceX 數百人以 Anthropic 模型蒸餾訓練 Grok；Anthrop…",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞"
+          ],
+          "published": "12/31 06:36",
+          "ts": 1798670166,
+          "url": "https://news.cnyes.com/news/id/6709751"
+        },
+        {
+          "id": "6709771",
+          "title": "Stellantis再退電池合資！8.12億美元出售美國49%持股 三星SDI全數接手",
+          "summary": "Stellantis以8.12億美元出售StarPlus Energy 49%持股予三星SDI，2027年完成後將退出北美電池合資事業。&#10;美國電動車需求不如預期，工廠轉向儲能；Stellantis改投油電與燃油…",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞"
+          ],
+          "published": "12/31 06:30",
+          "ts": 1798669806,
+          "url": "https://news.cnyes.com/news/id/6709771"
+        },
+        {
+          "id": "6709766",
+          "title": "AI攻擊威脅升高！CrowdStrike、Okta等資安股應聲大漲",
+          "summary": "AI助長駭客攻擊疑慮升溫，CrowdStrike、Zscaler、Fortinet、Palo Alto Networks等資安股週三大漲&#10;懷俄明州、法國接連遭網攻；Google稱Gemini 4程式碼遭竊、微軟…",
           "source": "鉅亨網 · 美股要聞",
           "bucket": "us",
           "market": "US",
@@ -1005,42 +1051,14 @@
             "美股要聞",
             "AI"
           ],
-          "published": "12/30 22:10",
-          "ts": 1798639803,
-          "url": "https://news.cnyes.com/news/id/6708601"
+          "published": "12/31 06:21",
+          "ts": 1798669298,
+          "url": "https://news.cnyes.com/news/id/6709766"
         },
         {
-          "id": "6709535",
-          "title": "馬斯克光環失靈？特斯拉上市16年只有2年收黑！今年重挫15%恐再添一筆",
-          "summary": "特斯拉上市16年僅2年收黑，今年股價跌約15%，恐罕見再度年跌。&#10;與SpaceX合併破局後，特斯拉下跌約6%，SpaceX大漲17%。&#10;華爾街下修特斯拉2027年獲利預估約30%，人形機器人及自動駕駛業…",
-          "source": "鉅亨網 · 美股要聞",
-          "bucket": "us",
-          "market": "US",
-          "tags": [
-            "美股要聞"
-          ],
-          "published": "12/30 21:57",
-          "ts": 1798639052,
-          "url": "https://news.cnyes.com/news/id/6709535"
-        },
-        {
-          "id": "6709516",
-          "title": "川普接班人換他？共和黨金主密推盧比歐 范斯領先只剩3個百分點",
-          "summary": "川普對古巴採取軍事行動，可能牽動共和黨2028布局，金主開始尋找范斯以外人選。&#10;兩名金主勸進盧比歐；民調顯示他對范斯差距縮至3個百分點，古巴行動成其政治機會與風險。",
-          "source": "鉅亨網 · 美股要聞",
-          "bucket": "us",
-          "market": "US",
-          "tags": [
-            "美股要聞"
-          ],
-          "published": "12/30 21:04",
-          "ts": 1798635884,
-          "url": "https://news.cnyes.com/news/id/6709516"
-        },
-        {
-          "id": "6709387",
-          "title": "城堡投資CEO：AI泡沫難避免 破裂後倖存者將主導市場數十年",
-          "summary": "Griffin稱AI部分領域幾乎肯定有泡沫，但如鐵路、網際網路，泡沫後存活公司將主導市場。&#10;他警示GPU恐供給過剩、價格急跌，惟AI仍能將金融團隊數週工作縮至數天。",
+          "id": "6709621",
+          "title": "美光2天收2記警鐘！長鑫存儲脫黑名單、SK海力士狂買設備 半年跌近4成還沒完？",
+          "summary": "長鑫存儲移出美國黑名單，SK海力士又砸70億美元買設備，美光競爭壓力升高。&#10;記憶體業恐掀資本支出競賽，一旦訂單枯竭，業者恐遭擴產投資套牢。&#10;美光雖宣布大規模庫藏股，股價自6月底以來仍下跌近40%。",
           "source": "鉅亨網 · 美股要聞",
           "bucket": "us",
           "market": "US",
@@ -1048,14 +1066,14 @@
             "美股要聞",
             "AI"
           ],
-          "published": "12/30 20:50",
-          "ts": 1798635007,
-          "url": "https://news.cnyes.com/news/id/6709387"
+          "published": "12/31 06:10",
+          "ts": 1798668602,
+          "url": "https://news.cnyes.com/news/id/6709621"
         },
         {
-          "id": "6709033",
-          "title": "中國記憶體大軍來了！長鑫存儲市占近一成 3張圖看懂美光、SK海力士的處境",
-          "summary": "長鑫存儲遭美國國防部移出中國軍事企業名單；DDR5 16Gb現貨均價12月來跌17.9%，TrendForce估明年Q1傳統DRAM合約價仍季漲3%至8%。&#10;美光、SK海力士28至29日股價連跌且跑輸費半；長鑫…",
+          "id": "6709746",
+          "title": "AI竟然自己學會開車！Google、OpenAI模型實車測試拿滿分",
+          "summary": "通用型 AI 直接讀取車載影像自學開車，DrivingBench 在 Corolla、Model 3 實測中測試多款模型。&#10;Gemini 4 Carbon 在兩條路線表現最佳，但人類3分鐘完成的路線它需26至4…",
           "source": "鉅亨網 · 美股要聞",
           "bucket": "us",
           "market": "US",
@@ -1063,100 +1081,28 @@
             "美股要聞",
             "AI"
           ],
-          "published": "12/30 20:00",
-          "ts": 1798632003,
-          "url": "https://news.cnyes.com/news/id/6709033"
+          "published": "12/31 06:02",
+          "ts": 1798668137,
+          "url": "https://news.cnyes.com/news/id/6709746"
         },
         {
-          "id": "6709032",
-          "title": "長鑫存儲獲美軍方除名並非個案！兩份公告相隔13天 都指向同一判決",
-          "summary": "美國國防部依禾賽科技勝訴判決，將諾禾致源、長鑫存儲移出中國軍事企業名單&#10;長鑫除名僅解除第1260H條採購限制，仍受第5949條聯邦採購禁令約束",
+          "id": "6709770",
+          "title": "特斯拉交車連跌兩年要翻身？歐洲買家回來了 中國與美國還在拖後腿",
+          "summary": "特斯拉第4季交車估47.9萬輛、全年約180萬輛，年增9.8%，有望三年來首次全年成長。&#10;歐洲回流抵銷中國、美國下滑；上海廠轉為出口基地，產能仍受電池供應限制。",
           "source": "鉅亨網 · 美股要聞",
           "bucket": "us",
           "market": "US",
           "tags": [
             "美股要聞"
           ],
-          "published": "12/30 19:10",
-          "ts": 1798629003,
-          "url": "https://news.cnyes.com/news/id/6709032"
+          "published": "12/31 06:00",
+          "ts": 1798668003,
+          "url": "https://news.cnyes.com/news/id/6709770"
         },
         {
-          "id": "6709274",
-          "title": "機構：行動DRAM價格喊漲21% NAND走勢疲軟 記憶體市場兩極化",
-          "summary": "AI伺服器需求排擠產能，Sigmaintell估明年Q1行動DRAM固定價最高漲21%，三星向蘋果調漲約30%獲接受&#10;NAND因終端需求疲弱與庫存壓力走跌，UFS 3.1 256GB跌8%，eMMC 5.1 1…",
-          "source": "鉅亨網 · 美股要聞",
-          "bucket": "us",
-          "market": "US",
-          "tags": [
-            "美股要聞"
-          ],
-          "published": "12/30 18:20",
-          "ts": 1798626005,
-          "url": "https://news.cnyes.com/news/id/6709274"
-        },
-        {
-          "id": "6708586",
-          "title": "2027年美股會走熊？過去三次年底行情落空 隨後一年都未陷熊市",
-          "summary": "標普500過去三次耶誕行情都收黑，之後一年未陷入熊市&#10;Hulbert稱僅憑耶誕行情漲跌，無法判斷2027年美股走勢",
-          "source": "鉅亨網 · 美股要聞",
-          "bucket": "us",
-          "market": "US",
-          "tags": [
-            "美股要聞"
-          ],
-          "published": "12/30 18:20",
-          "ts": 1798626004,
-          "url": "https://news.cnyes.com/news/id/6708586"
-        },
-        {
-          "id": "6708996",
-          "title": "法拉第未來實施80合1反向拆股 以挽救下市危機",
-          "summary": "法拉第未來自2026/12/29起實施1股併80股反向拆股，FFAI代號不變；A類股流通股約由8,658.7萬股降至108.2萬股。&#10;公司因股價連30個交易日低於1美元遭那斯達克下市警告，已申請聽證會，並轉向出…",
-          "source": "鉅亨網 · 美股要聞",
-          "bucket": "us",
-          "market": "US",
-          "tags": [
-            "美股要聞"
-          ],
-          "published": "12/30 17:10",
-          "ts": 1798621803,
-          "url": "https://news.cnyes.com/news/id/6708996"
-        },
-        {
-          "id": "6708661",
-          "title": "OpenAI布羅克曼揭AI發展藍圖！ChatGPT周活躍用戶達12億、2027年IPO成最可能選項",
-          "summary": "布羅克曼稱AI正走向實際應用，OpenAI盼2027年上市，ChatGPT每周活躍用戶達12億、健康諮詢3.3億&#10;OpenAI推6.2 Cyber與後量子加密，強調安全標準、人類主導權與以AI強化資安防禦",
-          "source": "鉅亨網 · 美股要聞",
-          "bucket": "us",
-          "market": "US",
-          "tags": [
-            "美股要聞",
-            "AI"
-          ],
-          "published": "12/30 16:40",
-          "ts": 1798620003,
-          "url": "https://news.cnyes.com/news/id/6708661"
-        },
-        {
-          "id": "6709097",
-          "title": "博通傳貸甲骨文多達157億美元！買OpenAI自研晶片 擬再租給OpenAI",
-          "summary": "",
-          "source": "鉅亨網 · 美股要聞",
-          "bucket": "us",
-          "market": "US",
-          "tags": [
-            "美股要聞",
-            "AI"
-          ],
-          "published": "12/30 16:00",
-          "ts": 1798617611,
-          "url": "https://news.cnyes.com/news/id/6709097"
-        },
-        {
-          "id": "6708599",
-          "title": "標普500出現逾一年首見死亡交叉！美債殖利率衝破5.1%、AI股遭拋售",
-          "summary": "美股周二走低，標普500跌破200日均線並現死亡交叉，科技股與半導體類股賣壓沉重。&#10;美債10年期殖利率升至5.06%，美元走強壓抑黃金與比特幣，WTI跌1.4%至78.75美元。",
+          "id": "6709348",
+          "title": "〈美股盤後〉Fed會議紀錄曝鷹訊！道瓊跌近500點失守5萬點大關 輝達挫逾2%",
+          "summary": "美股三大指數連3日收黑，道瓊跌493點失守5萬點；Fed會議紀錄顯示幾乎全員支持續升息，通膨風險仍偏高。&#10;AI資安風險升溫拖累科技股，輝達跌2.46%、台積電ADR跌0.35%；資安股逆勢上漲，BUG ETF創…",
           "source": "鉅亨網 · 美股要聞",
           "bucket": "us",
           "market": "US",
@@ -1165,12 +1111,98 @@
             "總經",
             "AI"
           ],
-          "published": "12/30 15:40",
-          "ts": 1798616404,
-          "url": "https://news.cnyes.com/news/id/6708599"
+          "published": "12/31 05:56",
+          "ts": 1798667806,
+          "url": "https://news.cnyes.com/news/id/6709348"
+        },
+        {
+          "id": "6709388",
+          "title": "〈紐約匯市〉美元維持漲勢 Fed會議紀錄釋鷹派訊號",
+          "summary": "Fed會議紀錄稱幾乎所有官員認為2027年仍有必要進一步升息，美元指數漲0.13%至106.92。&#10;日元兌美元升至162.28，逼近干預警戒；歐元兌美元跌至1.0604，美元全年可望漲8.8%。",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞",
+            "總經"
+          ],
+          "published": "12/31 05:45",
+          "ts": 1798667134,
+          "url": "https://news.cnyes.com/news/id/6709388"
+        },
+        {
+          "id": "6709623",
+          "title": "甲骨文又要借錢！傳擬舉債157億美元買OpenAI晶片 再租給OpenAI",
+          "summary": "甲骨文傳最多借 157 億美元，採購 OpenAI 與博通客製化晶片，後續可能租給 OpenAI 使用。&#10;融資年利率 5.5%、5 年還款；小摩估甲骨文未來數年每年仍需逾 200 億美元籌資。",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞",
+            "AI"
+          ],
+          "published": "12/31 05:40",
+          "ts": 1798666845,
+          "url": "https://news.cnyes.com/news/id/6709623"
+        },
+        {
+          "id": "6709747",
+          "title": "台晶片訂單暴增逾100%藏隱憂！美投行示警「重複下單」台積恐面臨庫存修正",
+          "summary": "台灣11月外銷訂單1310億美元、年增79.4%，電子產品接單578.4億美元、年增104.9%，AI與高效能運算需求強勁。&#10;Piper Sandler警告美國買家恐重演重複下單，台積電等半導體業者恐有庫存修正…",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞"
+          ],
+          "published": "12/31 05:31",
+          "ts": 1798666267,
+          "url": "https://news.cnyes.com/news/id/6709747"
+        },
+        {
+          "id": "6709754",
+          "title": "Google程式碼被偷後 Anthropic也遭同型駭客盯上 宣稱成功擋下、無資料外洩",
+          "summary": "Anthropic偵測並挫敗類似Google的入侵嘗試，原始碼、客戶與員工資料、模型與模型權重均未外洩&#10;Google證實聖誕節期間雲端測試環境遭入侵，Gemini 4 Hydrogen與Carbon部分程式碼被竊",
+          "source": "鉅亨網 · 美股要聞",
+          "bucket": "us",
+          "market": "US",
+          "tags": [
+            "美股要聞"
+          ],
+          "published": "12/31 05:00",
+          "ts": 1798664403,
+          "url": "https://news.cnyes.com/news/id/6709754"
         }
       ],
       "tw": [
+        {
+          "id": "6709499",
+          "title": "川普打古巴 台灣也該緊張？《經濟學人》：未來2年恐成中國鷹派動武窗口",
+          "summary": "《經濟學人》批川普未經國會空襲古巴，缺乏長期戰略，恐重演中東失控局面。&#10;社論指其對烏克蘭、台灣言論釋出大國可攻小國訊號，恐助長中國等鷹派動武。",
+          "source": "鉅亨網 · 台股要聞",
+          "bucket": "tw",
+          "market": "TW",
+          "tags": [
+            "台股要聞"
+          ],
+          "published": "12/31 07:00",
+          "ts": 1798671604,
+          "url": "https://news.cnyes.com/news/id/6709499"
+        },
+        {
+          "id": "6709575",
+          "title": "〈台股盤前要聞〉台股量縮外資終結連四買、今起新增兩檔處置股、MLCC明年首季豪約價漲幅分歧",
+          "summary": "",
+          "source": "鉅亨網 · 台股要聞",
+          "bucket": "tw",
+          "market": "TW",
+          "tags": [
+            "台股要聞"
+          ],
+          "published": "12/31 05:10",
+          "ts": 1798665003,
+          "url": "https://news.cnyes.com/news/id/6709575"
+        },
         {
           "id": "6709576",
           "title": "鉅亨速報 - Factset 最新調查：新應材(4749-TW)目標價調降至918元，幅度約3.37%",
@@ -1312,62 +1344,222 @@
           "published": "12/30 19:38",
           "ts": 1798630717,
           "url": "https://news.cnyes.com/news/id/6709437"
-        },
-        {
-          "id": "6709371",
-          "title": "鈺邦明年營收及毛利率向上 伺服器比重衝5成",
-          "summary": "鈺邦估2027年伺服器營收占比近5成，CAP、V-Chip出貨比重提升，帶動營收與毛利率向上。&#10;伺服器訂單見度約至2027年Q1，受客戶遞延與美國政策影響，2026年營收估增15%，Q4季減約2成。",
-          "source": "鉅亨網 · 台股要聞",
-          "bucket": "tw",
-          "market": "TW",
-          "tags": [
-            "台股要聞",
-            "AI"
-          ],
-          "published": "12/30 19:29",
-          "ts": 1798630141,
-          "url": "https://news.cnyes.com/news/id/6709371"
-        },
-        {
-          "id": "6709370",
-          "title": "非紅供應鏈加速擴張！投審會拍板鴻海、緯創、台達電等大廠對外投資逾459億",
-          "summary": "經濟部投審會核准11件重大投資案，對外投資8件近13億8800萬美元，鴻海、台達電、緯創等加碼美國AI與越南產能&#10;NVIDIA增資台灣輝達15億元、鵬鼎科獲准增資20億元；巨大間接受讓大陸鼎鎂新材料股權",
-          "source": "鉅亨網 · 台股要聞",
-          "bucket": "tw",
-          "market": "TW",
-          "tags": [
-            "台股要聞"
-          ],
-          "published": "12/30 19:26",
-          "ts": 1798629999,
-          "url": "https://news.cnyes.com/news/id/6709370"
         }
       ],
       "all": [
         {
-          "id": "6709535",
-          "title": "馬斯克光環失靈？特斯拉上市16年只有2年收黑！今年重挫15%恐再添一筆",
-          "summary": "特斯拉上市16年僅2年收黑，今年股價跌約15%，恐罕見再度年跌。&#10;與SpaceX合併破局後，特斯拉下跌約6%，SpaceX大漲17%。&#10;華爾街下修特斯拉2027年獲利預估約30%，人形機器人及自動駕駛業…",
+          "id": "6709749",
+          "title": "蘋果也吞了！傳同意三星行動DRAM漲價30% 明年Q1記憶體市況兩極化",
+          "summary": "蘋果同意三星行動DRAM漲價約30%，SK海力士也與客戶洽談新合約，市場傳出供應趨緊&#10;Sigmaintell估明年Q1行動DRAM合約價重返雙位數漲幅，NAND供過於求、UFS 3.1 256GB恐季跌8%",
           "source": "鉅亨網 · 頭條焦點",
           "bucket": "headline",
           "market": "GLOBAL",
           "tags": [
             "頭條焦點"
           ],
-          "published": "12/30 21:57",
-          "ts": 1798639052,
-          "url": "https://news.cnyes.com/news/id/6709535"
+          "published": "12/31 07:10",
+          "ts": 1798672233,
+          "url": "https://news.cnyes.com/news/id/6709749"
         },
         {
-          "id": "6709518",
-          "title": "台海若開戰 全球市場會怎樣？分析師示警：美GDP恐減6.6% 還不只科技股遭殃",
-          "summary": "Essaye警告，2027年初生效的美國晶片出口管制若讓中國難取得先進晶片，恐升高攻台風險，影響輝達、蘋果與台積電供應鏈。&#10;若台灣晶片供應中斷，美國GDP恐減6.6%，並可能引發成長放緩、裁員增加、標普500獲…",
+          "id": "6709499",
+          "title": "川普打古巴 台灣也該緊張？《經濟學人》：未來2年恐成中國鷹派動武窗口",
+          "summary": "《經濟學人》批川普未經國會空襲古巴，缺乏長期戰略，恐重演中東失控局面。&#10;社論指其對烏克蘭、台灣言論釋出大國可攻小國訊號，恐助長中國等鷹派動武。",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "TW",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/31 07:00",
+          "ts": 1798671604,
+          "url": "https://news.cnyes.com/news/id/6709499"
+        },
+        {
+          "id": "6709280",
+          "title": "〈貴金屬盤後〉Fed會議紀錄偏鷹 金價徘徊五周低點 今年恐創2013年來最大跌幅",
+          "summary": "金價周三跌0.4%至每盎司3,528.97美元，盤中創11月25日來低點，現貨金今年來跌逾18%&#10;Fed 12月會議紀錄偏鷹，市場估明年1月升息1碼機率85%；美元指數近2年高點壓抑金銀",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "US",
+          "tags": [
+            "頭條焦點",
+            "總經"
+          ],
+          "published": "12/31 06:54",
+          "ts": 1798671277,
+          "url": "https://news.cnyes.com/news/id/6709280"
+        },
+        {
+          "id": "6709751",
+          "title": "SpaceX涉嫌蒸餾Claude遭停權？馬斯克澄清：「是我主動停用Anthropic服務」",
+          "summary": "馬斯克澄清是主動停用 Anthropic 服務，爭議因受污染資料與資料所有權問題，數日內已解決並恢復使用權限。&#10;《紐約時報》指 SpaceX 數百人以 Anthropic 模型蒸餾訓練 Grok；Anthrop…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/31 06:36",
+          "ts": 1798670166,
+          "url": "https://news.cnyes.com/news/id/6709751"
+        },
+        {
+          "id": "6709771",
+          "title": "Stellantis再退電池合資！8.12億美元出售美國49%持股 三星SDI全數接手",
+          "summary": "Stellantis以8.12億美元出售StarPlus Energy 49%持股予三星SDI，2027年完成後將退出北美電池合資事業。&#10;美國電動車需求不如預期，工廠轉向儲能；Stellantis改投油電與燃油…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "US",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/31 06:30",
+          "ts": 1798669806,
+          "url": "https://news.cnyes.com/news/id/6709771"
+        },
+        {
+          "id": "6709766",
+          "title": "AI攻擊威脅升高！CrowdStrike、Okta等資安股應聲大漲",
+          "summary": "AI助長駭客攻擊疑慮升溫，CrowdStrike、Zscaler、Fortinet、Palo Alto Networks等資安股週三大漲&#10;懷俄明州、法國接連遭網攻；Google稱Gemini 4程式碼遭竊、微軟…",
           "source": "鉅亨網 · 頭條焦點",
           "bucket": "headline",
           "market": "GLOBAL",
           "tags": [
             "頭條焦點",
+            "AI"
+          ],
+          "published": "12/31 06:21",
+          "ts": 1798669298,
+          "url": "https://news.cnyes.com/news/id/6709766"
+        },
+        {
+          "id": "6709621",
+          "title": "美光2天收2記警鐘！長鑫存儲脫黑名單、SK海力士狂買設備 半年跌近4成還沒完？",
+          "summary": "長鑫存儲移出美國黑名單，SK海力士又砸70億美元買設備，美光競爭壓力升高。&#10;記憶體業恐掀資本支出競賽，一旦訂單枯竭，業者恐遭擴產投資套牢。&#10;美光雖宣布大規模庫藏股，股價自6月底以來仍下跌近40%。",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點",
+            "AI"
+          ],
+          "published": "12/31 06:10",
+          "ts": 1798668602,
+          "url": "https://news.cnyes.com/news/id/6709621"
+        },
+        {
+          "id": "6709746",
+          "title": "AI竟然自己學會開車！Google、OpenAI模型實車測試拿滿分",
+          "summary": "通用型 AI 直接讀取車載影像自學開車，DrivingBench 在 Corolla、Model 3 實測中測試多款模型。&#10;Gemini 4 Carbon 在兩條路線表現最佳，但人類3分鐘完成的路線它需26至4…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點",
+            "AI"
+          ],
+          "published": "12/31 06:02",
+          "ts": 1798668137,
+          "url": "https://news.cnyes.com/news/id/6709746"
+        },
+        {
+          "id": "6709770",
+          "title": "特斯拉交車連跌兩年要翻身？歐洲買家回來了 中國與美國還在拖後腿",
+          "summary": "特斯拉第4季交車估47.9萬輛、全年約180萬輛，年增9.8%，有望三年來首次全年成長。&#10;歐洲回流抵銷中國、美國下滑；上海廠轉為出口基地，產能仍受電池供應限制。",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "US",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "12/31 06:00",
+          "ts": 1798668003,
+          "url": "https://news.cnyes.com/news/id/6709770"
+        },
+        {
+          "id": "6709348",
+          "title": "〈美股盤後〉Fed會議紀錄曝鷹訊！道瓊跌近500點失守5萬點大關 輝達挫逾2%",
+          "summary": "美股三大指數連3日收黑，道瓊跌493點失守5萬點；Fed會議紀錄顯示幾乎全員支持續升息，通膨風險仍偏高。&#10;AI資安風險升溫拖累科技股，輝達跌2.46%、台積電ADR跌0.35%；資安股逆勢上漲，BUG ETF創…",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "US",
+          "tags": [
+            "頭條焦點",
+            "總經",
+            "AI"
+          ],
+          "published": "12/31 05:56",
+          "ts": 1798667806,
+          "url": "https://news.cnyes.com/news/id/6709348"
+        },
+        {
+          "id": "6709388",
+          "title": "〈紐約匯市〉美元維持漲勢 Fed會議紀錄釋鷹派訊號",
+          "summary": "Fed會議紀錄稱幾乎所有官員認為2027年仍有必要進一步升息，美元指數漲0.13%至106.92。&#10;日元兌美元升至162.28，逼近干預警戒；歐元兌美元跌至1.0604，美元全年可望漲8.8%。",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "US",
+          "tags": [
+            "頭條焦點",
             "總經"
+          ],
+          "published": "12/31 05:45",
+          "ts": 1798667134,
+          "url": "https://news.cnyes.com/news/id/6709388"
+        },
+        {
+          "id": "6709623",
+          "title": "甲骨文又要借錢！傳擬舉債157億美元買OpenAI晶片 再租給OpenAI",
+          "summary": "甲骨文傳最多借 157 億美元，採購 OpenAI 與博通客製化晶片，後續可能租給 OpenAI 使用。&#10;融資年利率 5.5%、5 年還款；小摩估甲骨文未來數年每年仍需逾 200 億美元籌資。",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點",
+            "AI"
+          ],
+          "published": "12/31 05:40",
+          "ts": 1798666845,
+          "url": "https://news.cnyes.com/news/id/6709623"
+        },
+        {
+          "id": "6709685",
+          "title": "川普才說普丁想停戰！克宮隨即鬆口 俄烏明年1月有望重啟和談",
+          "summary": "川普與普丁通話後，克宮稱俄烏可能明年1月在阿布達比再談和平，雙方並同意再交換1,000名戰俘&#10;俄烏周三各釋放350名戰俘，總數將達3,404人；但停火前俄軍仍以匕首與北韓飛彈空襲烏克蘭，致多地停電",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/31 01:51",
+          "ts": 1798653093,
+          "url": "https://news.cnyes.com/news/id/6709685"
+        },
+        {
+          "id": "6709589",
+          "title": "川普通話普丁後喊：我強烈感覺他想結束戰爭！俄烏將交換1404名戰俘",
+          "summary": "川普稱已與普丁通話，俄烏將在新年前完成1,404名戰俘交換，周四進行最後階段。&#10;換俘為2022年入侵以來最大規模，俄軍卻在跨年停火前夕再度空襲烏能源、供暖及供水設施。",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "12/30 23:00",
+          "ts": 1798642804,
+          "url": "https://news.cnyes.com/news/id/6709589"
+        },
+        {
+          "id": "6709518",
+          "title": "台海若開戰 全球市場會怎樣？分析師示警：美GDP恐減6.6% 還不只科技股遭殃",
+          "summary": "Essaye警告，2027年初生效的美國晶片出口管制若讓中國難取得先進晶片，恐升高攻台風險，影響輝達、蘋果與台積電供應鏈。&#10;若台灣晶片供應中斷，美國GDP恐減6.6%，並可能引發成長放緩、裁員增加、標普500獲…",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
           ],
           "published": "12/30 21:24",
           "ts": 1798637079,
@@ -1377,11 +1569,11 @@
           "id": "6708619",
           "title": "《彭博》川普重啟門羅主義！推動「唐羅主義」強化美國西半球主導地位",
           "summary": "川普以「更新並強化」門羅主義重塑拉美政策，2025年國安戰略明列恢復美國在西半球主導地位。&#10;新戰略授權打擊毒品集團等威脅，並延伸至古巴、委內瑞拉等國；川普稱西半球不再受威脅。",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
           "market": "US",
           "tags": [
-            "頭條焦點"
+            "國際總經"
           ],
           "published": "12/30 21:10",
           "ts": 1798636203,
@@ -1391,39 +1583,25 @@
           "id": "6709519",
           "title": "子女買房頭期款靠這招！跨年贈與搭婚嫁 最高可免稅2468萬元",
           "summary": "財政部12月1日公告，2027年贈與稅免稅額由244萬元調高至273萬元。&#10;跨年贈與搭配婚嫁100萬元免稅額，雙方父母最高可免稅移轉2468萬元。",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "GLOBAL",
+          "source": "鉅亨網 · 台灣總經",
+          "bucket": "macro",
+          "market": "TW",
           "tags": [
-            "頭條焦點"
+            "台灣總經"
           ],
           "published": "12/30 21:06",
           "ts": 1798636001,
           "url": "https://news.cnyes.com/news/id/6709519"
         },
         {
-          "id": "6709516",
-          "title": "川普接班人換他？共和黨金主密推盧比歐 范斯領先只剩3個百分點",
-          "summary": "川普對古巴採取軍事行動，可能牽動共和黨2028布局，金主開始尋找范斯以外人選。&#10;兩名金主勸進盧比歐；民調顯示他對范斯差距縮至3個百分點，古巴行動成其政治機會與風險。",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "GLOBAL",
-          "tags": [
-            "頭條焦點"
-          ],
-          "published": "12/30 21:04",
-          "ts": 1798635884,
-          "url": "https://news.cnyes.com/news/id/6709516"
-        },
-        {
           "id": "6709502",
           "title": "稀土還不是最大王牌？中國醞釀反擊美晶片禁令 有人提議從台積電下手",
           "summary": "中國擬對美晶片出口管制先小規模反制，法案明年1月2日生效前先警告華府&#10;北京除稀土外仍握農產品、藥品、釔等多項反制選項，並關注台積電供應鏈",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "TW",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
           "tags": [
-            "頭條焦點",
+            "國際總經",
             "AI"
           ],
           "published": "12/30 21:00",
@@ -1431,91 +1609,32 @@
           "url": "https://news.cnyes.com/news/id/6709502"
         },
         {
-          "id": "6709387",
-          "title": "城堡投資CEO：AI泡沫難避免 破裂後倖存者將主導市場數十年",
-          "summary": "Griffin稱AI部分領域幾乎肯定有泡沫，但如鐵路、網際網路，泡沫後存活公司將主導市場。&#10;他警示GPU恐供給過剩、價格急跌，惟AI仍能將金融團隊數週工作縮至數天。",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "GLOBAL",
-          "tags": [
-            "頭條焦點",
-            "AI"
-          ],
-          "published": "12/30 20:50",
-          "ts": 1798635007,
-          "url": "https://news.cnyes.com/news/id/6709387"
-        },
-        {
           "id": "6709512",
           "title": "TNCAP公告Q4三車評等 VOLVO XC40四星、MAZDA CX-5五星",
           "summary": "",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "GLOBAL",
+          "source": "鉅亨網 · 台灣總經",
+          "bucket": "macro",
+          "market": "TW",
           "tags": [
-            "頭條焦點"
+            "台灣總經"
           ],
           "published": "12/30 20:45",
           "ts": 1798634735,
           "url": "https://news.cnyes.com/news/id/6709512"
         },
         {
-          "id": "6709474",
-          "title": "〈智慧能源週〉2027年智慧能源週徵展中 強化AIDC及微電網方案展示",
-          "summary": "",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "GLOBAL",
-          "tags": [
-            "頭條焦點",
-            "AI"
-          ],
-          "published": "12/30 20:31",
-          "ts": 1798633875,
-          "url": "https://news.cnyes.com/news/id/6709474"
-        },
-        {
           "id": "6709446",
           "title": "川普敢打古巴 習近平就敢打台灣？外媒揭北京3大顧忌",
           "summary": "川普稱台灣屬中國、警告晶片管制恐使攻台「不可避免」，引發台北不安&#10;彭博估台海戰爭恐損失10兆美元；習近平面臨軍事、經濟與第四任期布局壓力，傾向續等",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
+          "source": "鉅亨網 · 台灣總經",
+          "bucket": "macro",
           "market": "TW",
           "tags": [
-            "頭條焦點"
+            "台灣總經"
           ],
           "published": "12/30 20:21",
           "ts": 1798633293,
           "url": "https://news.cnyes.com/news/id/6709446"
-        },
-        {
-          "id": "6709364",
-          "title": "SK海力士擴大AI晶片布局 砸70億美元採購ASML設備",
-          "summary": "SK海力士計畫未來兩年向ASML採購約70億美元DUV曝光機，分期付款，最終交付至2028年12月。&#10;此投資延續今年3月80億美元協議，旨在擴大AI晶片與HBM4E產能，與三星電子、美光競爭。",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "GLOBAL",
-          "tags": [
-            "頭條焦點",
-            "AI"
-          ],
-          "published": "12/30 20:20",
-          "ts": 1798633207,
-          "url": "https://news.cnyes.com/news/id/6709364"
-        },
-        {
-          "id": "6709201",
-          "title": "迎戰2027年CES展與財報周！台股基金12月急殺14.26% 全年仍漲逾2成冠全球",
-          "summary": "台灣股票型基金12月以來跌14.26%，但全年平均報酬21.25%居全球主要區域之冠&#10;科技基金12月漲3.98%；市場關注2027年1月CES與財報周，AI政策衝擊若可控，跌深台股與科技股有望續彈",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "TW",
-          "tags": [
-            "頭條焦點"
-          ],
-          "published": "12/30 20:10",
-          "ts": 1798632625,
-          "url": "https://news.cnyes.com/news/id/6709201"
         },
         {
           "id": "6709437",
@@ -1573,139 +1692,27 @@
           "published": "12/30 15:00",
           "ts": 1798614004,
           "url": "https://news.cnyes.com/news/id/6708660"
-        },
-        {
-          "id": "6709026",
-          "title": "人民幣兌美元中間價突破6.7關卡 創逾4年新高",
-          "summary": "人民幣兌美元中間價周三升至6.6998，首度升破6.70，創逾4年新高；在岸、離岸匯率也創近4年最強。&#10;分析指升值受美元回落及中國央行調升中間價帶動，未來料「穩中偏強」或「震盪升值」。",
-          "source": "鉅亨網 · 匯率債市",
-          "bucket": "macro",
-          "market": "GLOBAL",
-          "tags": [
-            "匯率債市"
-          ],
-          "published": "12/30 14:20",
-          "ts": 1798611604,
-          "url": "https://news.cnyes.com/news/id/6709026"
-        },
-        {
-          "id": "6708543",
-          "title": "川普空襲古巴牽動中國對台布局？專家：北京藉此評估國際反應",
-          "summary": "川普空襲古巴與稱台灣屬中國，專家指恐助長北京主張對台動武正當性&#10;美晶片出口管制法案將週五生效；北京或藉觀察國際反應評估攻台風險",
-          "source": "鉅亨網 · 國際總經",
-          "bucket": "macro",
-          "market": "US",
-          "tags": [
-            "國際總經"
-          ],
-          "published": "12/30 13:30",
-          "ts": 1798608605,
-          "url": "https://news.cnyes.com/news/id/6708543"
-        },
-        {
-          "id": "6708620",
-          "title": "川普空襲古巴拉美盟友反應分歧！「美洲之盾」面臨考驗、至少7國領袖缺席",
-          "summary": "川普下令空襲哈瓦那軍事設施，稱對美國構成直接威脅，並未排除進一步攻擊，且稱正與古巴官員談判。&#10;美洲之盾會議陷合作考驗，阿根廷、哥倫比亞讚許，美洲多國則呼籲克制、尊重主權並主張以外交解決。",
-          "source": "鉅亨網 · 國際總經",
-          "bucket": "macro",
-          "market": "US",
-          "tags": [
-            "國際總經"
-          ],
-          "published": "12/30 12:10",
-          "ts": 1798603802,
-          "url": "https://news.cnyes.com/news/id/6708620"
-        },
-        {
-          "id": "6708834",
-          "title": "川普稱美古談判進展順利！盧比歐頻繁接觸古巴、傳達談判條件",
-          "summary": "川普稱美古談判「非常順利」，盧比歐與古巴官員密切聯繫，並向對方提出華府條件。&#10;美軍空襲哈瓦那稱針對古巴軍武計畫設施，惟美情報稱古巴無人機能力過時且無攻擊美國能力。",
-          "source": "鉅亨網 · 國際總經",
-          "bucket": "macro",
-          "market": "US",
-          "tags": [
-            "國際總經"
-          ],
-          "published": "12/30 11:40",
-          "ts": 1798602007,
-          "url": "https://news.cnyes.com/news/id/6708834"
-        },
-        {
-          "id": "6708622",
-          "title": "網路攻擊頻發 多國提醒民眾備些現金",
-          "summary": "臨近年末，網路攻擊接二連三。&#10;德意志銀行本月對410名市場人士的調查顯示，55.2%受訪者認為，重大網路攻擊是2027年金融市場穩定面臨的主要風險之一，上年僅7%。&#10;歐洲央行監管委員會成員安內莉·圖奧米…",
-          "source": "鉅亨網 · 國際總經",
-          "bucket": "macro",
-          "market": "US",
-          "tags": [
-            "國際總經"
-          ],
-          "published": "12/30 11:37",
-          "ts": 1798601851,
-          "url": "https://news.cnyes.com/news/id/6708622"
-        },
-        {
-          "id": "6708835",
-          "title": "川普評估重啟對伊朗軍事行動！范斯會晤以色列國安顧問磋商區域局勢",
-          "summary": "范斯與以色列國安顧問阿隆在辛辛那提會談3小時，討論伊朗衝突與中東安全，川普正評估未來幾周是否對伊朗再動武。&#10;美方同時推動與伊朗直接談判，但德黑蘭要求先解除制裁與海上封鎖，否則不會展開談判。",
-          "source": "鉅亨網 · 國際總經",
-          "bucket": "macro",
-          "market": "US",
-          "tags": [
-            "國際總經"
-          ],
-          "published": "12/30 11:20",
-          "ts": 1798600805,
-          "url": "https://news.cnyes.com/news/id/6708835"
-        },
-        {
-          "id": "6708841",
-          "title": "金正恩：將在軍事上繼續全力支持俄羅斯",
-          "summary": "",
-          "source": "鉅亨網 · 國際總經",
-          "bucket": "macro",
-          "market": "US",
-          "tags": [
-            "國際總經"
-          ],
-          "published": "12/30 11:08",
-          "ts": 1798600080,
-          "url": "https://news.cnyes.com/news/id/6708841"
-        },
-        {
-          "id": "6708854",
-          "title": "MyData爆45.8萬戶個資疑外洩 數發部致歉並於今日10時開放官網查詢",
-          "summary": "MyData爆資安事件，45萬8986戶戶籍與身分證資料疑遭不當讀取；民眾可至check.moda.gov.tw查詢。&#10;數發部已通報調查局並封鎖境外IP，稱未外洩金融與通訊資料，弱點係後續AI複檢才發現。",
-          "source": "鉅亨網 · 台灣總經",
-          "bucket": "macro",
-          "market": "TW",
-          "tags": [
-            "台灣總經"
-          ],
-          "published": "12/30 11:04",
-          "ts": 1798599847,
-          "url": "https://news.cnyes.com/news/id/6708854"
         }
       ]
     },
     "fear_greed": {
       "cnn_stock": {
-        "score": 51.5,
-        "rating": "neutral",
-        "rating_zh": "中性",
-        "delta_1d": 2.3,
+        "score": 44.4,
+        "rating": "fear",
+        "rating_zh": "恐懼",
+        "delta_1d": -4.8,
         "previous_close": 49.2,
         "previous_1_week": 51.7,
         "previous_1_month": 30.0,
         "previous_1_year": 46.1,
-        "timestamp_iso": "2026-12-30T14:08:20+00:00",
-        "updated_tw": "2026-12-30 22:08 UTC+8",
+        "timestamp_iso": "2026-12-30T22:54:19+00:00",
+        "updated_tw": "2026-12-31 06:54 UTC+8",
         "sub_indicators": [
           {
             "key": "market_momentum_sp500",
             "name": "標普 500 動能",
             "desc": "S&P 500 相對 125 日均線",
-            "score": 17.6,
+            "score": 15.0,
             "rating": "extreme fear",
             "rating_zh": "極度恐懼"
           },
@@ -1713,7 +1720,7 @@
             "key": "stock_price_strength",
             "name": "股價強度",
             "desc": "NYSE 52 週新高／新低比",
-            "score": 52.2,
+            "score": 51.2,
             "rating": "neutral",
             "rating_zh": "中性"
           },
@@ -1721,7 +1728,7 @@
             "key": "stock_price_breadth",
             "name": "股價廣度",
             "desc": "麥克連成交量廣度指標",
-            "score": 73.6,
+            "score": 74.0,
             "rating": "greed",
             "rating_zh": "貪婪"
           },
@@ -1729,9 +1736,9 @@
             "key": "put_call_options",
             "name": "選擇權 Put/Call",
             "desc": "5 日賣權／買權避險比",
-            "score": 99.8,
-            "rating": "extreme greed",
-            "rating_zh": "極度貪婪"
+            "score": 67.4,
+            "rating": "greed",
+            "rating_zh": "貪婪"
           },
           {
             "key": "market_volatility_vix",
@@ -1745,7 +1752,7 @@
             "key": "junk_bond_demand",
             "name": "垃圾債需求",
             "desc": "高收益債與投資級債利差",
-            "score": 16.4,
+            "score": 13.2,
             "rating": "extreme fear",
             "rating_zh": "極度恐懼"
           },
@@ -1753,9 +1760,9 @@
             "key": "safe_haven_demand",
             "name": "避險需求",
             "desc": "股債近 20 日報酬差",
-            "score": 50.6,
-            "rating": "neutral",
-            "rating_zh": "中性"
+            "score": 40.2,
+            "rating": "fear",
+            "rating_zh": "恐懼"
           }
         ],
         "history_30d": [
@@ -1869,15 +1876,15 @@
           },
           {
             "date": "12/29",
-            "score": 51.5
+            "score": 51.3
           },
           {
             "date": "12/30",
-            "score": 51.5
+            "score": 44.4
           },
           {
-            "date": "12/30",
-            "score": 51.5
+            "date": "12/31",
+            "score": 44.4
           }
         ],
         "source": "CNN Business Fear & Greed Index",
@@ -1913,8 +1920,8 @@
       "dealer_hedge_bn": -2.11,
       "total_bn": -80.76,
       "source": "TWSE 臺灣證券交易所 (BFI82U)",
-      "turnover_bn": 5451.98,
-      "turnover_date": "2026-12-29"
+      "turnover_bn": 4750.19,
+      "turnover_date": "2026-12-30"
     }
   },
   "ai_brief": {
@@ -1922,11 +1929,11 @@
     "risk_level": "審慎偏多",
     "high_impact_count": 1,
     "week_event_count": 1,
-    "macro_focus": "S&P 500 最新報 7,393.40（-0.34%）、20 年美債 ETF（TLT）$79.45（-0.28%）。本週無重大官方通膨或利率決議，市場聚焦美債殖利率走勢、美元指數與風險情緒變化。",
-    "ai_semis_focus": "費半最新報 9,634.80（-1.94%）、台股加權 39,075.91（+0.78%）。 關注北美雲端巨頭 AI 資本支出、光通訊／ASIC 財報財測與出口管制政策表態。",
-    "tw_focus": "台股進入月營收關鍵驗證期，追蹤榜單年增領先標的：世芯-KY(3661) YoY +520.9%、台光電(2383) YoY +226.1%、緯創(3231) YoY +99.9%；同步鎖定重點法說會對 2027 產能與毛利率指引。",
+    "macro_focus": "S&P 500 最新報 7,331.44（-0.84%）、20 年美債 ETF（TLT）$79.17（-0.35%）。本週無重大官方通膨或利率決議，市場聚焦美債殖利率走勢、美元指數與風險情緒變化。",
+    "ai_semis_focus": "費半最新報 9,491.35（-1.49%）、台股加權 39,075.91（+0.78%）。 關注北美雲端巨頭 AI 資本支出、光通訊／ASIC 財報財測與出口管制政策表態。",
+    "tw_focus": "台股進入月營收關鍵驗證期，追蹤榜單年增領先標的：世芯-KY(3661) YoY +520.9%、台光電(2383) YoY +226.1%、聯亞(3081) YoY +202.4%；同步鎖定重點法說會對 2027 產能與毛利率指引。",
     "generated_by": "Quant-Rule AI Brief Engine",
-    "generated_at": "2026-12-30 22:24 UTC+8"
+    "generated_at": "2026-12-31 07:13 UTC+8"
   },
   "market_strip": [
     {
@@ -1958,19 +1965,19 @@
       "short": "SPX",
       "market": "US",
       "decimals": 2,
-      "price": 7393.4,
-      "prev_close": 7418.97,
-      "change": -25.57,
-      "change_pct": -0.34,
-      "day_high": 7418.03,
-      "day_low": 7376.74,
-      "range_5d_high": 7418.03,
-      "range_5d_low": 7376.74,
-      "quote_ts": 1798578177,
-      "quote_time": "12/30 05:02",
+      "price": 7331.44,
+      "prev_close": 7393.4,
+      "change": -61.96,
+      "change_pct": -0.84,
+      "day_high": 7401.7,
+      "day_low": 7300.64,
+      "range_5d_high": 7401.7,
+      "range_5d_low": 7300.64,
+      "quote_ts": 1798664662,
+      "quote_time": "12/31 05:04",
       "sparkline": [
-        7418.97,
-        7393.4
+        7393.4,
+        7331.44
       ]
     },
     {
@@ -1980,19 +1987,19 @@
       "short": "IXIC",
       "market": "US",
       "decimals": 2,
-      "price": 24936.33,
-      "prev_close": 25090.63,
-      "change": -154.3,
-      "change_pct": -0.61,
-      "day_high": 25114.65,
-      "day_low": 24882.17,
-      "range_5d_high": 25114.65,
-      "range_5d_low": 24882.17,
-      "quote_ts": 1798578360,
-      "quote_time": "12/30 05:06",
+      "price": 24729.82,
+      "prev_close": 24936.33,
+      "change": -206.51,
+      "change_pct": -0.83,
+      "day_high": 24999.65,
+      "day_low": 24565.92,
+      "range_5d_high": 24999.65,
+      "range_5d_low": 24565.92,
+      "quote_ts": 1798664760,
+      "quote_time": "12/31 05:06",
       "sparkline": [
-        25090.63,
-        24936.33
+        24936.33,
+        24729.82
       ]
     },
     {
@@ -2002,19 +2009,19 @@
       "short": "SOX",
       "market": "US",
       "decimals": 2,
-      "price": 9634.8,
-      "prev_close": 9825.07,
-      "change": -190.28,
-      "change_pct": -1.94,
-      "day_high": 9789.49,
-      "day_low": 9600.18,
-      "range_5d_high": 9789.49,
-      "range_5d_low": 9600.18,
-      "quote_ts": 1798578360,
-      "quote_time": "12/30 05:06",
+      "price": 9491.35,
+      "prev_close": 9634.8,
+      "change": -143.45,
+      "change_pct": -1.49,
+      "day_high": 9714.92,
+      "day_low": 9418.35,
+      "range_5d_high": 9714.92,
+      "range_5d_low": 9418.35,
+      "quote_ts": 1798664760,
+      "quote_time": "12/31 05:06",
       "sparkline": [
-        9825.07,
-        9634.8
+        9634.8,
+        9491.35
       ]
     },
     {
@@ -2025,19 +2032,19 @@
       "market": "US",
       "decimals": 2,
       "highlight": true,
-      "price": 342.59,
-      "prev_close": 348.03,
-      "change": -5.44,
-      "change_pct": -1.56,
-      "day_high": 347.7,
-      "day_low": 342.37,
-      "range_5d_high": 347.7,
-      "range_5d_low": 342.37,
-      "quote_ts": 1798578000,
-      "quote_time": "12/30 05:00",
+      "price": 341.38,
+      "prev_close": 342.59,
+      "change": -1.21,
+      "change_pct": -0.35,
+      "day_high": 349.74,
+      "day_low": 339.94,
+      "range_5d_high": 349.74,
+      "range_5d_low": 339.94,
+      "quote_ts": 1798664402,
+      "quote_time": "12/31 05:00",
       "sparkline": [
-        348.03,
-        342.59
+        342.59,
+        341.38
       ]
     },
     {
@@ -2047,19 +2054,19 @@
       "short": "NVDA",
       "market": "US",
       "decimals": 2,
-      "price": 140.11,
-      "prev_close": 141.85,
-      "change": -1.74,
-      "change_pct": -1.23,
-      "day_high": 143.15,
-      "day_low": 139.33,
-      "range_5d_high": 143.15,
-      "range_5d_low": 139.33,
-      "quote_ts": 1798578000,
-      "quote_time": "12/30 05:00",
+      "price": 136.67,
+      "prev_close": 140.11,
+      "change": -3.44,
+      "change_pct": -2.46,
+      "day_high": 140.48,
+      "day_low": 135.24,
+      "range_5d_high": 140.48,
+      "range_5d_low": 135.24,
+      "quote_ts": 1798664400,
+      "quote_time": "12/31 05:00",
       "sparkline": [
-        141.85,
-        140.11
+        140.11,
+        136.67
       ]
     },
     {
@@ -2069,19 +2076,19 @@
       "short": "AVGO",
       "market": "US",
       "decimals": 2,
-      "price": 397.98,
-      "prev_close": 404.12,
-      "change": -6.14,
-      "change_pct": -1.52,
-      "day_high": 405.65,
-      "day_low": 397.58,
-      "range_5d_high": 405.65,
-      "range_5d_low": 397.58,
-      "quote_ts": 1798578001,
-      "quote_time": "12/30 05:00",
+      "price": 393.69,
+      "prev_close": 397.98,
+      "change": -4.29,
+      "change_pct": -1.08,
+      "day_high": 402.04,
+      "day_low": 390.61,
+      "range_5d_high": 402.04,
+      "range_5d_low": 390.61,
+      "quote_ts": 1798664401,
+      "quote_time": "12/31 05:00",
       "sparkline": [
-        404.12,
-        397.98
+        397.98,
+        393.69
       ]
     },
     {
@@ -3200,111 +3207,61 @@
       "theme": "長效針劑 / GLP-1",
       "focus": "ALA-1000 三期臨床啟動、寵物止痛藥藥證審查、GLP-1 長效胜肽研發與國際授權進度",
       "consensus": "帳上現金逾 22 億元，券商估 2026E EPS 1.23 元",
-      "recent": "2026 前 3 季累計 EPS -0.46 元"
+      "recent": "2026 前 3 季累計 EPS -0.46 元",
+      "rev_yoy_pct": 0.0,
+      "rev_billion": 0.0
     },
     {
-      "date": "2026-12-29",
-      "time": "13:35",
-      "code": "2408",
-      "name": "南亞科",
-      "theme": "TWSE 公開觀測站重訊",
-      "focus": "本公司召開線上法人說明會",
-      "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-29 公告",
-      "source": "TWSE",
-      "rev_yoy_pct": 365.43,
-      "rev_billion": 473.28
-    },
-    {
-      "date": "2026-12-29",
-      "time": "14:44",
-      "code": "6152",
-      "name": "百一",
-      "theme": "TWSE 公開觀測站重訊",
-      "focus": "本公司受邀參加永豐金證券舉辦之線上法人說明會",
-      "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-29 公告",
-      "source": "TWSE",
-      "rev_yoy_pct": 41.92,
-      "rev_billion": 2.41
-    },
-    {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "time": "15:19",
-      "code": "3011",
-      "name": "今皓",
+      "code": "9912",
+      "name": "偉聯",
       "theme": "TWSE 公開觀測站重訊",
-      "focus": "本公司受邀參加福邦證券舉辦之法人說明會",
+      "focus": "公告本公司召開法說會",
       "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-29 公告",
+      "recent": "公開資訊觀測站 2026-12-30 公告",
       "source": "TWSE",
-      "rev_yoy_pct": -37.67,
-      "rev_billion": 0.37
+      "rev_yoy_pct": 20.35,
+      "rev_billion": 0.62
     },
     {
-      "date": "2026-12-29",
-      "time": "15:56",
-      "code": "2012",
-      "name": "春雨",
+      "date": "2026-12-30",
+      "time": "15:21",
+      "code": "3008",
+      "name": "大立光",
       "theme": "TWSE 公開觀測站重訊",
-      "focus": "本公司受邀參加康和證券舉辦之線上法人說明會",
+      "focus": "公司召開法人說明會事宜",
       "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-29 公告",
+      "recent": "公開資訊觀測站 2026-12-30 公告",
       "source": "TWSE",
-      "rev_yoy_pct": -4.51,
-      "rev_billion": 6.21
+      "rev_yoy_pct": -6.28,
+      "rev_billion": 49.79
     },
     {
-      "date": "2026-12-29",
-      "time": "16:22",
-      "code": "1776",
-      "name": "展宇",
+      "date": "2026-12-30",
+      "time": "17:58",
+      "code": "2705",
+      "name": "六福",
       "theme": "TWSE 公開觀測站重訊",
-      "focus": "召開法人說明會公告",
+      "focus": "本公司受邀參加兆豐證券舉辦之法人說明會",
       "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-29 公告",
+      "recent": "公開資訊觀測站 2026-12-30 公告",
       "source": "TWSE",
-      "rev_yoy_pct": 13.84,
-      "rev_billion": 0.91
+      "rev_yoy_pct": 9.92,
+      "rev_billion": 2.61
     },
     {
-      "date": "2026-12-29",
-      "time": "16:59",
-      "code": "9946",
-      "name": "三發地產",
+      "date": "2026-12-30",
+      "time": "18:47",
+      "code": "3057",
+      "name": "喬鼎",
       "theme": "TWSE 公開觀測站重訊",
-      "focus": "本公司受邀參加元大證券舉辦之線上法人說明會",
+      "focus": "公告本公司召開法人說明會相關資訊",
       "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-29 公告",
+      "recent": "公開資訊觀測站 2026-12-30 公告",
       "source": "TWSE",
-      "rev_yoy_pct": 887.93,
-      "rev_billion": 0.38
-    },
-    {
-      "date": "2026-12-29",
-      "time": "17:45",
-      "code": "2911",
-      "name": "麗嬰房",
-      "theme": "TWSE 公開觀測站重訊",
-      "focus": "本公司受邀參加永豐金證券舉辦之線上法人說明會",
-      "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-29 公告",
-      "source": "TWSE",
-      "rev_yoy_pct": -14.85,
-      "rev_billion": 1.77
-    },
-    {
-      "date": "2026-12-29",
-      "time": "18:48",
-      "code": "6449",
-      "name": "鈺邦",
-      "theme": "TWSE 公開觀測站重訊",
-      "focus": "公告本公司受邀參加福邦證券舉辦之法人說明會",
-      "consensus": "依公司公告簡報為準",
-      "recent": "公開資訊觀測站 2026-12-29 公告",
-      "source": "TWSE",
-      "rev_yoy_pct": -8.93,
-      "rev_billion": 3.74
+      "rev_yoy_pct": -9.24,
+      "rev_billion": 0.63
     }
   ],
   "tw_revenues": [
@@ -3341,6 +3298,40 @@
       "remark": "受惠於AI伺服器成長力道",
       "sector": "CPO與高速PCB",
       "tag": "高階 CCL 龍頭"
+    },
+    {
+      "code": "3081",
+      "name": "聯亞",
+      "industry": "通信網路業",
+      "market_type": "TPEx",
+      "data_ym": "11511",
+      "rev_billion": 6.36,
+      "prev_billion": 5.7,
+      "last_yr_billion": 2.1,
+      "mom_pct": 11.55,
+      "yoy_pct": 202.44,
+      "ytd_billion": 48.94,
+      "ytd_yoy_pct": 148.15,
+      "remark": "數據中心產品出貨量較同期增加",
+      "sector": "CPO與高速PCB",
+      "tag": "矽光子 / 雷射磊晶片"
+    },
+    {
+      "code": "6274",
+      "name": "台燿",
+      "industry": "電子零組件業",
+      "market_type": "TPEx",
+      "data_ym": "11511",
+      "rev_billion": 64.11,
+      "prev_billion": 64.78,
+      "last_yr_billion": 30.25,
+      "mom_pct": -1.05,
+      "yoy_pct": 111.94,
+      "ytd_billion": 551.93,
+      "ytd_yoy_pct": 103.71,
+      "remark": "產品組合優化",
+      "sector": "CPO與高速PCB",
+      "tag": "800G 交換器 CCL"
     },
     {
       "code": "3231",
@@ -3426,6 +3417,23 @@
       "remark": "接單量增加",
       "sector": "CPO與高速PCB",
       "tag": "AI 伺服器多層板"
+    },
+    {
+      "code": "3324",
+      "name": "雙鴻",
+      "industry": "其他電子業",
+      "market_type": "TPEx",
+      "data_ym": "11511",
+      "rev_billion": 41.86,
+      "prev_billion": 33.72,
+      "last_yr_billion": 24.44,
+      "mom_pct": 24.15,
+      "yoy_pct": 71.32,
+      "ytd_billion": 345.98,
+      "ytd_yoy_pct": 69.12,
+      "remark": "成長動能來自 AI 伺服器液冷散熱系統市佔率持續攀升",
+      "sector": "AI伺服器與散熱",
+      "tag": "液冷板 / 分歧管"
     },
     {
       "code": "3037",
@@ -3547,6 +3555,23 @@
       "tag": "水冷散熱模組"
     },
     {
+      "code": "4979",
+      "name": "華星光",
+      "industry": "通信網路業",
+      "market_type": "TPEx",
+      "data_ym": "11511",
+      "rev_billion": 5.72,
+      "prev_billion": 5.58,
+      "last_yr_billion": 4.15,
+      "mom_pct": 2.43,
+      "yoy_pct": 37.88,
+      "ytd_billion": 52.43,
+      "ytd_yoy_pct": 32.26,
+      "remark": "",
+      "sector": "CPO與高速PCB",
+      "tag": "800G / 1.6T 光收發"
+    },
+    {
       "code": "2449",
       "name": "京元電子",
       "industry": "半導體業",
@@ -3564,6 +3589,23 @@
       "tag": "AI GPU 測試"
     },
     {
+      "code": "3105",
+      "name": "穩懋",
+      "industry": "半導體業",
+      "market_type": "TPEx",
+      "data_ym": "11511",
+      "rev_billion": 21.04,
+      "prev_billion": 20.56,
+      "last_yr_billion": 16.21,
+      "mom_pct": 2.33,
+      "yoy_pct": 29.85,
+      "ytd_billion": 198.67,
+      "ytd_yoy_pct": 32.24,
+      "remark": "",
+      "sector": "網通與高頻元件",
+      "tag": "化合物半導體 PA 代工"
+    },
+    {
       "code": "2313",
       "name": "華通",
       "industry": "電子零組件業",
@@ -3579,6 +3621,23 @@
       "remark": "",
       "sector": "網通與高頻元件",
       "tag": "高階 HDI + 光模組"
+    },
+    {
+      "code": "3491",
+      "name": "昇達科",
+      "industry": "通信網路業",
+      "market_type": "TPEx",
+      "data_ym": "11511",
+      "rev_billion": 3.47,
+      "prev_billion": 2.75,
+      "last_yr_billion": 2.85,
+      "mom_pct": 26.5,
+      "yoy_pct": 21.82,
+      "ytd_billion": 33.87,
+      "ytd_yoy_pct": 58.9,
+      "remark": "由於低軌衛星產業需求增長，營收較去年同期大幅提升。",
+      "sector": "網通與高頻元件",
+      "tag": "微波／毫米波元件"
     }
   ],
   "news": [
@@ -3595,26 +3654,92 @@
       "url": "https://news.cnyes.com/news/id/6709371"
     },
     {
-      "title": "《大賣空》貝瑞示警AI泡沫已破！資本支出恐一年內見頂、但輝達仍可能再創新高",
+      "title": "AI攻擊威脅升高！CrowdStrike、Okta等資安股應聲大漲",
       "source": "鉅亨網 · 美股",
       "market": "US",
       "tags": [
         "AI"
       ],
-      "published": "12/30 22:10",
-      "ts": 1798639803,
-      "url": "https://news.cnyes.com/news/id/6708601"
+      "published": "12/31 06:21",
+      "ts": 1798669298,
+      "url": "https://news.cnyes.com/news/id/6709766"
     },
     {
-      "title": "城堡投資CEO：AI泡沫難避免 破裂後倖存者將主導市場數十年",
+      "title": "美光2天收2記警鐘！長鑫存儲脫黑名單、SK海力士狂買設備 半年跌近4成還沒完？",
       "source": "鉅亨網 · 美股",
       "market": "US",
       "tags": [
         "AI"
       ],
-      "published": "12/30 20:50",
-      "ts": 1798635007,
-      "url": "https://news.cnyes.com/news/id/6709387"
+      "published": "12/31 06:10",
+      "ts": 1798668602,
+      "url": "https://news.cnyes.com/news/id/6709621"
+    },
+    {
+      "title": "AI竟然自己學會開車！Google、OpenAI模型實車測試拿滿分",
+      "source": "鉅亨網 · 美股",
+      "market": "US",
+      "tags": [
+        "AI"
+      ],
+      "published": "12/31 06:02",
+      "ts": 1798668137,
+      "url": "https://news.cnyes.com/news/id/6709746"
+    },
+    {
+      "title": "〈美股盤後〉Fed會議紀錄曝鷹訊！道瓊跌近500點失守5萬點大關 輝達挫逾2%",
+      "source": "鉅亨網 · 美股",
+      "market": "US",
+      "tags": [
+        "AI"
+      ],
+      "published": "12/31 05:56",
+      "ts": 1798667806,
+      "url": "https://news.cnyes.com/news/id/6709348"
+    },
+    {
+      "title": "甲骨文又要借錢！傳擬舉債157億美元買OpenAI晶片 再租給OpenAI",
+      "source": "鉅亨網 · 美股",
+      "market": "US",
+      "tags": [
+        "AI"
+      ],
+      "published": "12/31 05:40",
+      "ts": 1798666845,
+      "url": "https://news.cnyes.com/news/id/6709623"
+    },
+    {
+      "title": "黃仁勳風波讓Google、超微有機可乘？Google明年自研晶片產量傳追平輝達",
+      "source": "鉅亨網 · 美股",
+      "market": "US",
+      "tags": [
+        "AI"
+      ],
+      "published": "12/31 04:38",
+      "ts": 1798663122,
+      "url": "https://news.cnyes.com/news/id/6709622"
+    },
+    {
+      "title": "「我知道這很黑暗」！微軟AI執行長發長文 2027年15大預言說了什麼？",
+      "source": "鉅亨網 · 美股",
+      "market": "US",
+      "tags": [
+        "AI"
+      ],
+      "published": "12/31 00:01",
+      "ts": 1798646475,
+      "url": "https://news.cnyes.com/news/id/6709517"
+    },
+    {
+      "title": "〈美股早盤〉聖誕行情還有戲？AI股回神助攻標普、那指開高 今晚緊盯Fed",
+      "source": "鉅亨網 · 美股",
+      "market": "US",
+      "tags": [
+        "AI"
+      ],
+      "published": "12/30 22:38",
+      "ts": 1798641480,
+      "url": "https://news.cnyes.com/news/id/6709436"
     },
     {
       "title": "〈智慧能源週〉2027年智慧能源週徵展中 強化AIDC及微電網方案展示",
@@ -3626,17 +3751,6 @@
       "published": "12/30 20:31",
       "ts": 1798633875,
       "url": "https://news.cnyes.com/news/id/6709474"
-    },
-    {
-      "title": "中國記憶體大軍來了！長鑫存儲市占近一成 3張圖看懂美光、SK海力士的處境",
-      "source": "鉅亨網 · 美股",
-      "market": "US",
-      "tags": [
-        "AI"
-      ],
-      "published": "12/30 20:00",
-      "ts": 1798632003,
-      "url": "https://news.cnyes.com/news/id/6709033"
     },
     {
       "title": "美對中晶片禁令將殃及台灣？北京警告半導體供應鏈難逃衝擊",
@@ -3661,103 +3775,48 @@
       "url": "https://news.cnyes.com/news/id/6709277"
     },
     {
-      "title": "科明掛牌上櫃後連兩日上揚 三大業務擴張助攻明年營收雙位數增",
+      "title": "蘋果也吞了！傳同意三星行動DRAM漲價30% 明年Q1記憶體市況兩極化",
+      "source": "鉅亨網 · 美股",
+      "market": "US",
+      "tags": [
+        "美股"
+      ],
+      "published": "12/31 07:10",
+      "ts": 1798672233,
+      "url": "https://news.cnyes.com/news/id/6709749"
+    },
+    {
+      "title": "川普打古巴 台灣也該緊張？《經濟學人》：未來2年恐成中國鷹派動武窗口",
       "source": "鉅亨網 · 台股",
       "market": "TW",
       "tags": [
-        "焦點"
+        "台股"
       ],
-      "published": "12/30 17:49",
-      "ts": 1798624177,
-      "url": "https://news.cnyes.com/news/id/6709273"
+      "published": "12/31 07:00",
+      "ts": 1798671604,
+      "url": "https://news.cnyes.com/news/id/6709499"
     },
     {
-      "title": "OpenAI布羅克曼揭AI發展藍圖！ChatGPT周活躍用戶達12億、2027年IPO成最可能選項",
+      "title": "SpaceX涉嫌蒸餾Claude遭停權？馬斯克澄清：「是我主動停用Anthropic服務」",
       "source": "鉅亨網 · 美股",
       "market": "US",
       "tags": [
-        "AI"
+        "美股"
       ],
-      "published": "12/30 16:40",
-      "ts": 1798620003,
-      "url": "https://news.cnyes.com/news/id/6708661"
+      "published": "12/31 06:36",
+      "ts": 1798670166,
+      "url": "https://news.cnyes.com/news/id/6709751"
     },
     {
-      "title": "博通傳貸甲骨文多達157億美元！買OpenAI自研晶片 擬再租給OpenAI",
+      "title": "Stellantis再退電池合資！8.12億美元出售美國49%持股 三星SDI全數接手",
       "source": "鉅亨網 · 美股",
       "market": "US",
       "tags": [
-        "AI"
+        "美股"
       ],
-      "published": "12/30 16:00",
-      "ts": 1798617611,
-      "url": "https://news.cnyes.com/news/id/6709097"
-    },
-    {
-      "title": "標普500出現逾一年首見死亡交叉！美債殖利率衝破5.1%、AI股遭拋售",
-      "source": "鉅亨網 · 美股",
-      "market": "US",
-      "tags": [
-        "AI"
-      ],
-      "published": "12/30 15:40",
-      "ts": 1798616404,
-      "url": "https://news.cnyes.com/news/id/6708599"
-    },
-    {
-      "title": "Meta AI主管驚爆「人類太蠢、AI更會賺錢」！惹議後急道歉：用詞非常愚蠢",
-      "source": "鉅亨網 · 美股",
-      "market": "US",
-      "tags": [
-        "AI"
-      ],
-      "published": "12/30 14:36",
-      "ts": 1798612612,
-      "url": "https://news.cnyes.com/news/id/6708953"
-    },
-    {
-      "title": "讓我不高興的全砍了？Salesforce執行長用AI代理人清光X追蹤名單 只留馬斯克一人",
-      "source": "鉅亨網 · 美股",
-      "market": "US",
-      "tags": [
-        "AI"
-      ],
-      "published": "12/30 12:20",
-      "ts": 1798604404,
-      "url": "https://news.cnyes.com/news/id/6708928"
-    },
-    {
-      "title": "AI投資已席捲整個股市 投資人卻還沒真正察覺風險",
-      "source": "鉅亨網 · 美股",
-      "market": "US",
-      "tags": [
-        "AI"
-      ],
-      "published": "12/30 11:31",
-      "ts": 1798601477,
-      "url": "https://news.cnyes.com/news/id/6708516"
-    },
-    {
-      "title": "輝達「以租代買」有望翻轉估值！華爾街看本益比上看20倍",
-      "source": "鉅亨網 · 美股",
-      "market": "US",
-      "tags": [
-        "AI"
-      ],
-      "published": "12/30 11:11",
-      "ts": 1798600278,
-      "url": "https://news.cnyes.com/news/id/6708225"
-    },
-    {
-      "title": "微軟AI執行長蘇萊曼：2027年底AI將比任何人類都聰明",
-      "source": "鉅亨網 · 美股",
-      "market": "US",
-      "tags": [
-        "AI"
-      ],
-      "published": "12/30 10:40",
-      "ts": 1798598404,
-      "url": "https://news.cnyes.com/news/id/6708725"
+      "published": "12/31 06:30",
+      "ts": 1798669806,
+      "url": "https://news.cnyes.com/news/id/6709771"
     }
   ]
 }
