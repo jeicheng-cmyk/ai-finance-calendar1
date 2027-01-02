@@ -106,6 +106,7 @@
     filterMarket: "ALL",
     filterCat: "ALL",
     highImpactOnly: false,
+    showPastEvents: false,
     searchQuery: "",
     dailyMacroGroup: "ALL", // ALL | US | TW | MACRO
     dailyNewsTab: "all", // all | headline | macro | us | tw
@@ -114,6 +115,7 @@
     watchlist: loadWatchlist(),
     watchQuotes: {},
     watchFetchedOnce: false,
+    watchSort: "custom", // custom | pct_desc | pct_asc | market
     revSector: "ALL",
     revSort: "yoy_desc",
     selectedEvent: null,
@@ -587,8 +589,114 @@
 
     renderFearGreed();
     renderMacroPulse();
+    renderTsmAdrPremium();
     renderTwInstitutional();
     renderDailyNews();
+  }
+
+  function getZoneClock(timeZone) {
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone,
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).formatToParts(new Date());
+      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+      const h = Number(map.hour) % 24;
+      const m = Number(map.minute) || 0;
+      return {
+        weekday: map.weekday,
+        isWeekend: map.weekday === "Sat" || map.weekday === "Sun",
+        mins: h * 60 + m,
+      };
+    } catch {
+      return { weekday: "", isWeekend: false, mins: 0 };
+    }
+  }
+
+  function renderMarketSessions() {
+    const wrap = $("#market-sessions");
+    if (!wrap) return;
+
+    const tw = getZoneClock("Asia/Taipei");
+    const us = getZoneClock("America/New_York");
+
+    let twStatus = { text: "台股 休市", cls: "" };
+    if (!tw.isWeekend) {
+      if (tw.mins >= 9 * 60 && tw.mins < 13 * 60 + 30) {
+        twStatus = { text: "台股 盤中", cls: "session-pill--open" };
+      } else if (tw.mins >= 8 * 60 + 30 && tw.mins < 9 * 60) {
+        twStatus = { text: "台股 盤前", cls: "session-pill--ext" };
+      }
+    }
+
+    let usStatus = { text: "美股 休市", cls: "" };
+    if (!us.isWeekend) {
+      if (us.mins >= 9 * 60 + 30 && us.mins < 16 * 60) {
+        usStatus = { text: "美股 盤中", cls: "session-pill--open" };
+      } else if (us.mins >= 4 * 60 && us.mins < 9 * 60 + 30) {
+        usStatus = { text: "美股 盤前", cls: "session-pill--ext" };
+      } else if (us.mins >= 16 * 60 && us.mins < 20 * 60) {
+        usStatus = { text: "美股 盤後", cls: "session-pill--ext" };
+      }
+    }
+
+    wrap.innerHTML = `
+      <span class="session-pill ${twStatus.cls}" title="台灣集中市場交易時段：週一至週五 09:00–13:30 (UTC+8)">
+        <span class="session-pill__dot" aria-hidden="true"></span>${twStatus.text}
+      </span>
+      <span class="session-pill ${usStatus.cls}" title="美國股市常規交易時段：美東週一至週五 09:30–16:00 (EST/EDT)">
+        <span class="session-pill__dot" aria-hidden="true"></span>${usStatus.text}
+      </span>
+    `;
+  }
+
+  function renderTsmAdrPremium() {
+    const strip = $("#tsm-adr-strip");
+    if (!strip || !state.data) return;
+
+    const macro = (state.data.daily_brief && state.data.daily_brief.macro_pulse) || [];
+    const mStrip = state.data.market_strip || [];
+
+    const tsmItem = macro.find((x) => x.symbol === "TSM") || mStrip.find((x) => x.symbol === "TSM");
+    const fxItem = macro.find((x) => x.symbol === "USDTWD");
+    const tw2330Item = mStrip.find((x) => x.symbol === "2330.TW" || x.short === "2330");
+
+    const tsmUsd = tsmItem ? Number(tsmItem.price) : NaN;
+    const usdTwd = fxItem ? Number(fxItem.price) : NaN;
+    const tw2330 = tw2330Item ? Number(tw2330Item.price) : NaN;
+
+    if (!Number.isFinite(tsmUsd) || !Number.isFinite(usdTwd) || !Number.isFinite(tw2330) || tw2330 <= 0) {
+      strip.classList.add("hidden");
+      return;
+    }
+
+    // 1 TSM ADR = 5 ordinary shares of 2330.TW
+    const impliedTwd = (tsmUsd * usdTwd) / 5;
+    const diffTwd = impliedTwd - tw2330;
+    const premPct = (diffTwd / tw2330) * 100;
+    const label = premPct >= 0 ? "溢價" : "折價";
+    const diffSign = diffTwd > 0 ? "+" : "";
+    const dirCls = directionClass(premPct);
+
+    strip.classList.remove("hidden");
+    strip.innerHTML = `
+      <div class="adr-strip__left">
+        <span class="col-code col-code--cyan">TSM ADR 折溢價</span>
+        <span class="adr-strip__formula">
+          ADR <strong>$${formatNumber(tsmUsd, 2)}</strong> × 匯率 <strong>${formatNumber(usdTwd, 3)}</strong> ÷ 5
+          ＝ 折合台幣 <strong>${formatNumber(impliedTwd, 1)}</strong> 元
+        </span>
+      </div>
+      <div class="adr-strip__right">
+        <span class="adr-strip__formula">台積電現股 <strong>${formatNumber(tw2330, 0)}</strong> 元</span>
+        <span class="adr-strip__prem ${dirCls}">
+          ADR ${label} ${formatSignedPct(premPct)}（${diffSign}${formatNumber(diffTwd, 1)} 元）
+        </span>
+      </div>
+    `;
   }
 
   function fgMetaByScore(score) {
@@ -840,10 +948,13 @@
     const windows = state.data.windows || [];
     const activeWin = windows.find((w) => w.id === state.activeWeekId);
     const q = state.searchQuery.trim().toLowerCase();
+    const todayIso = getTodayIsoTaipei();
 
     return all.filter((ev) => {
       if (activeWin) {
         if (ev.date < activeWin.start || ev.date > activeWin.end) return false;
+      } else if (!state.showPastEvents && ev.date < todayIso) {
+        return false;
       }
       if (state.filterMarket !== "ALL" && ev.market !== state.filterMarket) {
         return false;
@@ -1257,11 +1368,19 @@
       });
     });
 
-    // High impact & Search
+    // High impact, Show past & Search
     $("#chk-high-impact").addEventListener("change", (e) => {
       state.highImpactOnly = e.target.checked;
       renderCalendar();
     });
+
+    const showPastChk = $("#chk-show-past");
+    if (showPastChk) {
+      showPastChk.addEventListener("change", (e) => {
+        state.showPastEvents = e.target.checked;
+        renderCalendar();
+      });
+    }
 
     $("#event-search").addEventListener("input", (e) => {
       state.searchQuery = e.target.value;
@@ -1332,7 +1451,7 @@
       });
     }
 
-    // Custom Interactive Watchlist form & preset chips
+    // Custom Interactive Watchlist form, sort, export/import & preset chips
     const watchForm = $("#watchlist-form");
     const watchInput = $("#watchlist-input");
     if (watchForm && watchInput) {
@@ -1346,6 +1465,32 @@
         } else {
           watchInput.select();
         }
+      });
+    }
+
+    const watchSortSel = $("#watchlist-sort");
+    if (watchSortSel) {
+      watchSortSel.addEventListener("change", (e) => {
+        state.watchSort = e.target.value;
+        renderWatchlist();
+      });
+    }
+
+    const watchExportBtn = $("#btn-watch-export");
+    if (watchExportBtn) {
+      watchExportBtn.addEventListener("click", exportWatchlist);
+    }
+
+    const watchImportBtn = $("#btn-watch-import");
+    const watchImportFile = $("#watchlist-import-file");
+    if (watchImportBtn && watchImportFile) {
+      watchImportBtn.addEventListener("click", () => watchImportFile.click());
+      watchImportFile.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          importWatchlistFile(file);
+        }
+        e.target.value = "";
       });
     }
 
@@ -1365,6 +1510,7 @@
     const refreshBtn = $("#btn-refresh-live");
     if (refreshBtn) {
       refreshBtn.addEventListener("click", () => {
+        renderMarketSessions();
         refreshLiveQuotes({ silent: false });
         refreshLiveFearGreed();
       });
@@ -1405,6 +1551,49 @@
     renderWatchlist();
   }
 
+  function exportWatchlist() {
+    const payload = {
+      exported_at: new Date().toISOString(),
+      codes: (state.watchlist || []).map((w) => ({ code: w.code, market: w.market, name: w.name || "" })),
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `my-watchlist-${getTodayIsoTaipei()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function importWatchlistFile(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const text = String(reader.result || "").trim();
+      if (!text) return;
+      let codes = [];
+      try {
+        const parsed = JSON.parse(text);
+        const arr = Array.isArray(parsed) ? parsed : Array.isArray(parsed.codes) ? parsed.codes : [];
+        codes = arr.map((x) => (typeof x === "string" ? x : x && x.code)).filter(Boolean);
+      } catch {
+        codes = text.split(/[\s,，、;]+/).filter(Boolean);
+      }
+      if (codes.length) {
+        addWatchItems(codes.join(","));
+      }
+    };
+    reader.readAsText(file, "utf-8");
+  }
+
+  function getWatchChartUrl(item) {
+    if (item.market === "TW") {
+      return `https://www.cnyes.com/twstock/${encodeURIComponent(item.code)}`;
+    }
+    return `https://finance.yahoo.com/quote/${encodeURIComponent(item.code)}`;
+  }
+
   function renderWatchlist() {
     const grid = $("#watchlist-grid");
     const countEl = $("#watchlist-count");
@@ -1424,7 +1613,27 @@
       return;
     }
 
-    grid.innerHTML = list
+    const sortedList = [...list];
+    if (state.watchSort === "pct_desc") {
+      sortedList.sort((a, b) => {
+        const pa = state.watchQuotes[a.cnyes] ? state.watchQuotes[a.cnyes].change_pct : -9999;
+        const pb = state.watchQuotes[b.cnyes] ? state.watchQuotes[b.cnyes].change_pct : -9999;
+        return pb - pa;
+      });
+    } else if (state.watchSort === "pct_asc") {
+      sortedList.sort((a, b) => {
+        const pa = state.watchQuotes[a.cnyes] ? state.watchQuotes[a.cnyes].change_pct : 9999;
+        const pb = state.watchQuotes[b.cnyes] ? state.watchQuotes[b.cnyes].change_pct : 9999;
+        return pa - pb;
+      });
+    } else if (state.watchSort === "market") {
+      sortedList.sort((a, b) => {
+        if (a.market !== b.market) return a.market === "TW" ? -1 : 1;
+        return a.code.localeCompare(b.code);
+      });
+    }
+
+    grid.innerHTML = sortedList
       .map((item) => {
         const q = state.watchQuotes[item.cnyes];
         const displayName = (q && q.name) || item.name || (state.watchFetchedOnce ? "查無此代號報價" : "查詢報價中…");
@@ -1439,14 +1648,24 @@
               ? "台股即時報價"
               : "美股即時報價";
         const qtText = q && q.quote_time ? `報價 ${q.quote_time}` : state.watchFetchedOnce ? "請確認代號" : "同步中…";
+        const chartUrl = getWatchChartUrl(item);
 
         return `
           <article class="watch-card">
             <div class="watch-card__top">
               <div class="watch-card__id">
                 <span class="badge badge--${escHtml(item.market)}">${escHtml(item.market)}</span>
-                <span class="watch-card__sym">${escHtml(item.code)}</span>
-                <span class="watch-card__name" title="${escHtml(displayName)}">${escHtml(displayName)}</span>
+                <a
+                  class="watch-card__link"
+                  href="${escHtml(chartUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="開啟 ${escHtml(item.code)} ${escHtml(displayName)} 即時走勢圖"
+                >
+                  <span class="watch-card__sym">${escHtml(item.code)}</span>
+                  <span class="watch-card__name">${escHtml(displayName)}</span>
+                  <span class="watch-card__ext" aria-hidden="true">↗</span>
+                </a>
               </div>
               <button
                 type="button"
@@ -1841,6 +2060,7 @@
   async function init() {
     applyColorMode(state.colorMode);
     bindEvents();
+    renderMarketSessions();
     renderWatchlist();
     initQuickNavScrollSpy();
 
@@ -1862,6 +2082,7 @@
       refreshLiveQuotes({ silent: true });
       refreshLiveFearGreed();
       setInterval(() => {
+        renderMarketSessions();
         if (!document.hidden) {
           refreshLiveQuotes({ silent: true });
         }

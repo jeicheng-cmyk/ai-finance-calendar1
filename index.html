@@ -23,6 +23,7 @@
       <div class="ticker-bar__status">
         <span id="live-status-dot" class="status-indicator" aria-hidden="true"></span>
         <span id="market-feed-status" class="mono-label">LIVE FEED</span>
+        <div id="market-sessions" class="session-badges" aria-label="台美股開休市狀態"></div>
       </div>
       <div id="market-strip" class="ticker-strip" role="list">
         <div class="ticker-skeleton">載入即時台美股指數與權值股行情中…</div>
@@ -153,6 +154,9 @@
           <div class="empty-state">載入總經行情指標中…</div>
         </div>
 
+        <!-- TSMC ADR Implied Price & Live Premium/Discount Telemetry Strip -->
+        <div id="tsm-adr-strip" class="adr-strip hidden" aria-live="polite"></div>
+
         <!-- TWSE Three Institutional Investors Net Buy/Sell Strip -->
         <div class="inst-subblock">
           <div class="daily-subhead">
@@ -231,16 +235,34 @@
           <button type="submit" class="ctrl-btn ctrl-btn--primary">＋ 加入自選</button>
         </form>
       </div>
-      <div class="watchlist-presets">
-        <span class="filter-label">快速加入</span>
-        <button class="filter-chip" type="button" data-watch-preset="2330">2330 台積電</button>
-        <button class="filter-chip" type="button" data-watch-preset="0050">0050 元大台灣50</button>
-        <button class="filter-chip" type="button" data-watch-preset="2317">2317 鴻海</button>
-        <button class="filter-chip" type="button" data-watch-preset="2454">2454 聯發科</button>
-        <button class="filter-chip" type="button" data-watch-preset="NVDA">NVDA 輝達</button>
-        <button class="filter-chip" type="button" data-watch-preset="AAPL">AAPL 蘋果</button>
-        <button class="filter-chip" type="button" data-watch-preset="TSLA">TSLA 特斯拉</button>
-        <button class="filter-chip" type="button" data-watch-preset="QQQ">QQQ 那指ETF</button>
+      <div class="watchlist-subbar">
+        <div class="watchlist-presets">
+          <span class="filter-label">快速加入</span>
+          <button class="filter-chip" type="button" data-watch-preset="2330">2330 台積電</button>
+          <button class="filter-chip" type="button" data-watch-preset="0050">0050 元大台灣50</button>
+          <button class="filter-chip" type="button" data-watch-preset="2317">2317 鴻海</button>
+          <button class="filter-chip" type="button" data-watch-preset="2454">2454 聯發科</button>
+          <button class="filter-chip" type="button" data-watch-preset="NVDA">NVDA 輝達</button>
+          <button class="filter-chip" type="button" data-watch-preset="AAPL">AAPL 蘋果</button>
+          <button class="filter-chip" type="button" data-watch-preset="TSLA">TSLA 特斯拉</button>
+          <button class="filter-chip" type="button" data-watch-preset="QQQ">QQQ 那指ETF</button>
+        </div>
+        <div class="watchlist-tools">
+          <label for="watchlist-sort" class="filter-label">排序</label>
+          <select id="watchlist-sort" class="terminal-select" aria-label="自選股排序方式">
+            <option value="custom">自訂順序</option>
+            <option value="pct_desc">漲幅由高→低</option>
+            <option value="pct_asc">跌幅由深→淺</option>
+            <option value="market">市場分類（台→美）</option>
+          </select>
+          <button id="btn-watch-export" class="ctrl-btn ctrl-btn--sm" type="button" title="將自選股清單下載為 JSON 備份檔">
+            匯出
+          </button>
+          <button id="btn-watch-import" class="ctrl-btn ctrl-btn--sm" type="button" title="匯入先前備份的 JSON 或純文字代號檔">
+            匯入
+          </button>
+          <input id="watchlist-import-file" type="file" accept=".json,.txt" class="hidden" aria-label="選擇自選股匯入檔案" />
+        </div>
       </div>
       <div id="watchlist-grid" class="watchlist-grid">
         <div class="empty-state">載入自選股即時報價中…</div>
@@ -328,6 +350,10 @@
           <label class="toggle-high-impact">
             <input id="chk-high-impact" type="checkbox" />
             <span>僅看高影響 (★★★)</span>
+          </label>
+          <label class="toggle-high-impact" title="於全月總覽顯示近期已結束的事件">
+            <input id="chk-show-past" type="checkbox" />
+            <span>含歷史事件</span>
           </label>
           <div class="search-box">
             <input

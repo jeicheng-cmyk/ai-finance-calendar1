@@ -551,6 +551,47 @@ OFFICIAL_BLS_PPI: dict[tuple[int, int], str] = {
     (2027, 12): "2027-12-15",
 }
 
+# Verified 2027 BEA GDP + PCE (Personal Income & Outlays, 08:30 AM ET, bea.gov/news/schedule/full)
+# Mapping: (release_year, release_month) -> (iso_date_us, gdp_label, pce_month_label)
+OFFICIAL_BEA_GDP_PCE: dict[tuple[int, int], tuple[str, str, str]] = {
+    (2027, 1): ("2027-01-28", "Q4 2026 GDP 初值", "12 月 PCE"),
+    (2027, 2): ("2027-02-25", "Q4 2026 GDP 修正值", "1 月 PCE"),
+    (2027, 3): ("2027-03-31", "Q4 2026 GDP 終值", "2 月 PCE"),
+    (2027, 4): ("2027-04-29", "Q1 2027 GDP 初值", "3 月 PCE"),
+    (2027, 5): ("2027-05-27", "Q1 2027 GDP 修正值", "4 月 PCE"),
+    (2027, 6): ("2027-06-25", "Q1 2027 GDP 終值", "5 月 PCE"),
+    (2027, 7): ("2027-07-29", "Q2 2027 GDP 初值", "6 月 PCE"),
+    (2027, 8): ("2027-08-25", "Q2 2027 GDP 修正值", "7 月 PCE"),
+    (2027, 9): ("2027-09-30", "Q2 2027 GDP 終值", "8 月 PCE"),
+    (2027, 10): ("2027-10-28", "Q3 2027 GDP 初值", "9 月 PCE"),
+    (2027, 11): ("2027-11-24", "Q3 2027 GDP 修正值", "10 月 PCE"),
+    (2027, 12): ("2027-12-22", "Q3 2027 GDP 終值", "11 月 PCE"),
+}
+
+# Verified 2027 US Census Bureau Advance Monthly Retail Sales (08:30 AM ET, census.gov)
+OFFICIAL_CENSUS_RETAIL: dict[tuple[int, int], str] = {
+    (2027, 1): "2027-01-15",
+    (2027, 2): "2027-02-17",
+    (2027, 3): "2027-03-16",
+    (2027, 4): "2027-04-16",
+    (2027, 5): "2027-05-14",
+    (2027, 6): "2027-06-16",
+    (2027, 7): "2027-07-16",
+    (2027, 8): "2027-08-16",
+    (2027, 9): "2027-09-16",
+    (2027, 10): "2027-10-15",
+    (2027, 11): "2027-11-16",
+    (2027, 12): "2027-12-15",
+}
+
+# Verified 2027 Taiwan Central Bank (CBC) Quarterly Monetary Policy Meetings (16:30 UTC+8)
+OFFICIAL_TW_CBC: dict[tuple[int, int], tuple[str, str]] = {
+    (2027, 3): ("2027-03-18", "第一季"),
+    (2027, 6): ("2027-06-17", "第二季"),
+    (2027, 9): ("2027-09-23", "第三季"),
+    (2027, 12): ("2027-12-16", "第四季"),
+}
+
 
 def nth_business_day_us(year: int, month: int, n: int) -> dt.date:
     """Return the n-th US business day of (year, month), skipping weekends & Jan 1 / Jul 4 / Sep Labor Day."""
@@ -855,19 +896,95 @@ def ensure_recurring_future_events(events: list[dict[str, Any]], now_tw: dt.date
                 lambda e, p=ym_prefix: e["date"].startswith(p) and "四巫日" in e["title"],
             )
 
+        # 9. Official BEA GDP + PCE Personal Income & Outlays (08:30 AM ET)
+        bea_info = OFFICIAL_BEA_GDP_PCE.get((year, month))
+        if bea_info:
+            bea_iso, gdp_lbl, pce_lbl = bea_info
+            bea_us_date = dt.date.fromisoformat(bea_iso)
+            bea_d, bea_t, bea_us = us_eastern_to_taipei(bea_us_date, 8, 30)
+            add_if_missing(
+                {
+                    "id": f"auto-{bea_us_date.strftime('%Y%m%d')}-gdp-pce",
+                    "date": bea_d,
+                    "time_tw": bea_t,
+                    "time_us": bea_us,
+                    "market": "US",
+                    "category": "macro",
+                    "impact": 3,
+                    "tickers": ["^GSPC", "^IXIC", "^SOX"],
+                    "title": f"美國 {gdp_lbl} ＆ {pce_lbl} 物價指數",
+                    "summary": "美國經濟分析局（BEA）同日發布實質 GDP 季增年率與聯準會最重視的 PCE／核心 PCE 通膨與個人消費支出數據。",
+                    "consensus": "聚焦核心 PCE 年增率／月增率與實質個人消費動能是否符合預期",
+                    "tw_links": ["^TWII 加權指數", "2330 台積電"],
+                    "ai_note": "聯準會利率決策首選通膨指標，與 GDP 同步揭露常放大債市與科技股波動。",
+                },
+                lambda e, p=ym_prefix: e["date"].startswith(p) and "PCE" in e["title"],
+            )
+
+        # 10. Official US Census Bureau Advance Monthly Retail Sales (08:30 AM ET)
+        ret_iso = OFFICIAL_CENSUS_RETAIL.get((year, month))
+        if ret_iso:
+            ret_us_date = dt.date.fromisoformat(ret_iso)
+            ret_d, ret_t, ret_us = us_eastern_to_taipei(ret_us_date, 8, 30)
+            add_if_missing(
+                {
+                    "id": f"auto-{ret_us_date.strftime('%Y%m%d')}-retail",
+                    "date": ret_d,
+                    "time_tw": ret_t,
+                    "time_us": ret_us,
+                    "market": "US",
+                    "category": "macro",
+                    "impact": 3,
+                    "tickers": ["^GSPC", "^IXIC", "AMZN"],
+                    "title": f"美國 {prev_month} 月零售銷售月增率（Retail Sales）",
+                    "summary": "美國商務部人口普查局發布零售與餐飲服務銷售初值，衡量佔美國經濟約七成的消費力道強弱。",
+                    "consensus": "聚焦控制組零售銷售（Control Group）對當季 GDP 模型之影響",
+                    "tw_links": ["^TWII 加權指數", "2317 鴻海"],
+                    "ai_note": "消費數據若展現韌性有利股市基本面，但過熱也可能推升美債殖利率。",
+                },
+                lambda e, p=ym_prefix: e["date"].startswith(p) and "零售銷售" in e["title"],
+            )
+
+        # 11. Official Taiwan Central Bank (CBC) Quarterly Monetary Policy Meeting (16:30 UTC+8)
+        cbc_info = OFFICIAL_TW_CBC.get((year, month))
+        if cbc_info:
+            cbc_iso, q_zh = cbc_info
+            add_if_missing(
+                {
+                    "id": f"auto-{cbc_iso.replace('-', '')}-tw-cbc",
+                    "date": cbc_iso,
+                    "time_tw": "16:30",
+                    "market": "TW",
+                    "category": "macro",
+                    "impact": 3,
+                    "tickers": ["^TWII", "2881", "2882"],
+                    "title": f"台灣央行 {year} 年{q_zh}理監事聯席會議利率決議",
+                    "summary": "公布台灣最新重貼現率、全年 GDP 與 CPI 通膨預測修正，以及房市選擇性信用管制與外匯政策動向。",
+                    "consensus": "關注重貼現率（現行 2.125%）調整方向、AI 出口展望與台幣匯率評論",
+                    "tw_links": ["^TWII 加權指數", "2881 富邦金", "2882 國泰金", "2891 中信金"],
+                    "ai_note": "央行對通膨預期與金融條件之評估，牽動台股金融權值股與台幣走勢。",
+                },
+                lambda e, p=ym_prefix: e["date"].startswith(p) and "台灣央行" in e["title"],
+            )
+
+    # Prune expired events older than 14 days to keep calendar-data.json lean
+    cutoff_iso = (today - dt.timedelta(days=14)).isoformat()
+    events = [e for e in events if e.get("date", "") >= cutoff_iso]
     events.sort(key=lambda e: (e["date"], e.get("time_tw", "99:99")))
     return events
 
 
 def build_week_windows(now_tw: dt.datetime) -> list[dict[str, str]]:
-    """Build 3 rolling weekly windows starting from Monday of current trading week."""
+    """Build 3 rolling weekly windows; switch to next trading week starting Saturday."""
     today = now_tw.date()
-    if today.weekday() == 6:
-        monday = today + dt.timedelta(days=1)
+    is_weekend = today.weekday() in (5, 6)
+    if is_weekend:
+        monday = today + dt.timedelta(days=7 - today.weekday())
+        labels = ["下週焦點", "隔週預告", "遠期追蹤"]
     else:
         monday = today - dt.timedelta(days=today.weekday())
+        labels = ["本週焦點", "下週預告", "遠期追蹤"]
 
-    labels = ["本週焦點", "下週預告", "遠期追蹤"]
     windows = []
     for idx, label in enumerate(labels):
         start = monday + dt.timedelta(days=idx * 7)
@@ -921,8 +1038,11 @@ def build_ai_brief(
             return t.replace("非農就業人數", "非農就業")
         if "聯準會 FOMC" in t:
             return "聯準會 FOMC 利率決議"
+        if "ISM 非製造業" in t and "PMI" not in t:
+            return f"{t} PMI"
         return t
 
+    week_word = "下週" if w0["label"].startswith("下週") else "本週"
     week_macros = [e for e in week_events if e.get("category") == "macro"]
     macro_titles = "、".join(short_event_label(e["title"]) for e in week_macros[:2])
     spx_text = (
@@ -932,15 +1052,15 @@ def build_ai_brief(
         else ""
     )
     macro_focus = (
-        f"{spx_text}本週美國總經核心聚焦 {macro_titles}，留意利率定價與美元／美債殖利率對科技股估值之牽動。"
+        f"{spx_text}{week_word}美國總經核心聚焦 {macro_titles}，留意利率定價與美元／美債殖利率對科技股估值之牽動。"
         if macro_titles
-        else f"{spx_text}本週無重大官方通膨或利率決議，市場聚焦美債殖利率走勢、美元指數與風險情緒變化。"
+        else f"{spx_text}{week_word}無重大官方通膨或利率決議，市場聚焦美債殖利率走勢、美元指數與風險情緒變化。"
     )
 
     risk_level = "高波動警戒" if len(high_impact) >= 4 else "審慎偏多"
     key_titles = "、".join(short_event_label(e["title"]) for e in high_impact[:3]) or "美股總經與台股月營收"
 
-    headline = f"本週（{w0['range_display']}）聚焦 {len(high_impact)} 大高影響力催化：{key_titles}"
+    headline = f"{week_word}（{w0['range_display']}）聚焦 {len(high_impact)} 大高影響力催化：{key_titles}"
     ai_semis_focus = (
         f"費半最新報 {sox['price']:,.2f}（{sox['change_pct']:+.2f}%）、台股加權 {twii['price']:,.2f}（{twii['change_pct']:+.2f}%）。"
         if sox and twii
@@ -1344,14 +1464,26 @@ def main() -> None:
     # 2. Official Taiwan monthly revenues (TWSE + TPEx OpenAPI)
     tw_revenues, revenue_period, rev_by_code = fetch_tw_monthly_revenues()
 
-    # 3. Taiwan investor conferences (seed + live TWSE/TPEx material disclosures)
-    conferences = list(curated.get("tw_conferences_seed", []))
-    seen_conf_keys = {(c["code"], c["date"]) for c in conferences}
-    for lc in fetch_tw_live_disclosures():
-        key = (lc["code"], lc["date"])
-        if key not in seen_conf_keys and lc["code"]:
-            seen_conf_keys.add(key)
-            conferences.append(lc)
+    # 3. Taiwan investor conferences (seed + cached upcoming + live TWSE/TPEx material disclosures)
+    today_iso = now_tw.date().isoformat()
+    conferences: list[dict[str, Any]] = []
+    seen_conf_keys: set[tuple[str, str]] = set()
+    for src_list in (
+        curated.get("tw_conferences_seed", []),
+        prev_payload.get("tw_conferences", []),
+        fetch_tw_live_disclosures(),
+    ):
+        for c in src_list:
+            if not isinstance(c, dict):
+                continue
+            code = str(c.get("code") or "").strip()
+            c_date = str(c.get("date") or "").strip()
+            if not code or not c_date or c_date < today_iso:
+                continue
+            key = (code, c_date)
+            if key not in seen_conf_keys:
+                seen_conf_keys.add(key)
+                conferences.append(dict(c))
     conferences.sort(key=lambda c: (c["date"], c.get("time", "14:30")))
 
     for conf in conferences:
@@ -1378,10 +1510,11 @@ def main() -> None:
     daily_brief["tw_institutional"] = tw_institutional
     ai_brief = build_ai_brief(now_tw, market_strip, macro_pulse, tw_revenues, events, windows)
 
-    day_of_month = now_tw.day
+    rev_deadline = compute_tw_rev_deadline(now_tw.year, now_tw.month)
+    days_left = (rev_deadline - now_tw.date()).days
     rev_status = (
-        f"公布進行中（距 {now_tw.month}/10 截止尚餘 {max(0, 10 - day_of_month)} 天）"
-        if day_of_month <= 10
+        f"公布進行中（距 {rev_deadline.month}/{rev_deadline.day:02d} 截止尚餘 {days_left} 天）"
+        if days_left >= 0
         else f"本月已全數公布（下輪 {now_tw.month % 12 + 1}/01 起跑）"
     )
 
