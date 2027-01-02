@@ -35,7 +35,8 @@
   <nav class="quick-nav" aria-label="快速跳轉導覽">
     <div class="container quick-nav__inner">
       <a class="quick-nav__link active" href="#sec-fg">恐懼貪婪</a>
-      <a class="quick-nav__link" href="#sec-macro">總經與三大法人</a>
+      <a class="quick-nav__link" href="#sec-oil-fx">油價與外匯</a>
+      <a class="quick-nav__link" href="#sec-macro">指數與三大法人</a>
       <a class="quick-nav__link" href="#sec-news">重大新聞</a>
       <a class="quick-nav__link" href="#sec-watchlist">我的自選股</a>
       <a class="quick-nav__link" href="#sec-calendar">財經週曆</a>
@@ -57,7 +58,7 @@
         <div>
           <h1 class="brand-title">台美股 AI 財經週曆 &amp; 每日晨報</h1>
           <p class="brand-subtitle">
-            <span>TW · US REALTIME QUOTES, MACRO &amp; NEWS</span>
+            <span>TW · US REALTIME QUOTES, OIL, FX &amp; NEWS</span>
             <span class="dot-sep">·</span>
             <span id="meta-updated">更新時間：載入中…</span>
           </p>
@@ -65,7 +66,7 @@
       </div>
 
       <div class="header-controls">
-        <div class="auto-schedule-chip" title="指數與股價由瀏覽器直連即時刷新（每 60 秒自動更新）；新聞與月營收每日 06:42 / 13:47 / 21:37 自動同步">
+        <div class="auto-schedule-chip" title="指數、油價、外匯與股價由瀏覽器直連即時刷新（每 60 秒自動更新）；新聞與月營收每日 06:42 / 13:47 / 21:37 自動同步">
           <span class="chip-icon" aria-hidden="true">⚡</span>
           <span>報價即時 · 每日定時同步新聞</span>
           <span id="meta-next-update" class="mono-dim"></span>
@@ -75,7 +76,7 @@
           id="btn-refresh-live"
           class="ctrl-btn"
           type="button"
-          title="立即從鉅亨網即時報價 API 重新抓取所有台美股指數、匯率與個股最新價格"
+          title="立即從鉅亨網即時報價 API 重新抓取所有台美股指數、國際油價、主要外匯與個股最新價格"
         >
           <span aria-hidden="true">⟳</span>
           <span id="refresh-live-label">即時刷新報價</span>
@@ -116,7 +117,7 @@
           <h2 id="daily-heading" class="brief-headline">載入每日台美股總體經濟與重大新聞晨報中…</h2>
         </div>
         <div class="brief-badges">
-          <span class="metric-pill">美股收盤 · 匯率債市 · 台美頭條</span>
+          <span class="metric-pill">美股收盤 · 即時油匯 · 台美頭條</span>
           <span id="daily-news-total" class="metric-pill metric-pill--warn">-- 則重大新聞</span>
         </div>
       </div>
@@ -139,15 +140,33 @@
         </div>
       </div>
 
+      <!-- Real-Time International Crude Oil, Gold & Major Forex Dashboard -->
+      <div id="sec-oil-fx" class="daily-subblock anchor-target">
+        <div class="daily-subhead">
+          <div class="oilfx-title-row">
+            <div class="sub-label">最即時國際油價、貴金屬與主要外匯看板（瀏覽器直連 · 每 60 秒自動刷新）</div>
+            <span id="oil-spread-badge" class="mono-badge mono-badge--amber hidden"></span>
+          </div>
+          <div class="filter-group" id="oil-fx-filters" role="group" aria-label="油價與外匯分類">
+            <button class="filter-chip active" type="button" data-oilfx-group="ALL">全部油匯</button>
+            <button class="filter-chip" type="button" data-oilfx-group="OIL">國際油價・貴金屬</button>
+            <button class="filter-chip" type="button" data-oilfx-group="FX">主要外匯</button>
+          </div>
+        </div>
+        <div id="oil-fx-grid" class="oilfx-grid">
+          <div class="empty-state">載入即時油價與主要外匯報價中…</div>
+        </div>
+      </div>
+
       <!-- Cross-Asset Macro Pulse Dashboard & TWSE Three Institutional Investors -->
       <div id="sec-macro" class="daily-subblock anchor-target">
         <div class="daily-subhead">
-          <div class="sub-label">每日台美股總體經濟與跨資產儀表板（隔夜美股・台股 ADR・匯率・美債・黃金原油）</div>
+          <div class="sub-label">每日台美股指數與債市波動儀表板（美股四大指數・台股 ADR・美債殖利率・VIX）</div>
           <div class="filter-group" id="macro-group-filters" role="group" aria-label="總經指標分類">
             <button class="filter-chip active" type="button" data-macro-group="ALL">全部指標</button>
             <button class="filter-chip" type="button" data-macro-group="US">美股指數</button>
             <button class="filter-chip" type="button" data-macro-group="TW">台股／ADR</button>
-            <button class="filter-chip" type="button" data-macro-group="MACRO">匯率・美債・商品</button>
+            <button class="filter-chip" type="button" data-macro-group="MACRO">美債殖利率・VIX</button>
           </div>
         </div>
         <div id="macro-pulse-grid" class="macro-pulse-grid">

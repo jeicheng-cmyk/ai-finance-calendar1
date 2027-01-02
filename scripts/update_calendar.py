@@ -48,6 +48,144 @@ MARKET_TICKERS = [
     {"symbol": "NVDA", "cnyes": "USS:NVDA:STOCK", "display": "輝達", "short": "NVDA", "market": "US", "decimals": 2},
     {"symbol": "AVGO", "cnyes": "USS:AVGO:STOCK", "display": "博通", "short": "AVGO", "market": "US", "decimals": 2},
     {"symbol": "2330.TW", "cnyes": "TWS:2330:STOCK", "display": "台積電", "short": "2330", "market": "TW", "decimals": 0},
+    {"symbol": "WTI", "cnyes": "GI:WTCL:INDEX", "display": "WTI 原油", "short": "WTI", "market": "OIL", "decimals": 2, "prefix": "$"},
+    {"symbol": "USDTWD", "cnyes": "FX:USDTWD:FOREX", "display": "USD/TWD", "short": "TWD", "market": "FX", "decimals": 3},
+]
+
+# Real-Time International Crude Oil, Precious Metals & Major Forex Quotes (Browser 60s Live CORS)
+OIL_FX_INDICATORS = [
+    {
+        "symbol": "WTI",
+        "cnyes": "GI:WTCL:INDEX",
+        "name": "WTI 紐約原油期",
+        "pair": "NYMEX WTI",
+        "group": "OIL",
+        "unit": "美元/桶",
+        "note": "美國西德州輕原油",
+        "decimals": 2,
+        "url": "https://invest.cnyes.com/INDEX/GI/WTCL",
+    },
+    {
+        "symbol": "BRENT",
+        "cnyes": "GI:LCO:INDEX",
+        "name": "布蘭特原油期",
+        "pair": "ICE BRENT",
+        "group": "OIL",
+        "unit": "美元/桶",
+        "note": "倫敦北海國際油價基準",
+        "decimals": 2,
+        "url": "https://invest.cnyes.com/INDEX/GI/LCO",
+    },
+    {
+        "symbol": "GOLD",
+        "cnyes": "GI:XAUUSDOZ:INDEX",
+        "name": "國際現貨黃金",
+        "pair": "XAU/USD",
+        "group": "OIL",
+        "unit": "美元/盎司",
+        "note": "避險與通膨定價指標",
+        "decimals": 2,
+        "url": "https://invest.cnyes.com/INDEX/GI/XAUUSDOZ",
+    },
+    {
+        "symbol": "SILVER",
+        "cnyes": "GI:XAGUSDOZ:INDEX",
+        "name": "國際現貨白銀",
+        "pair": "XAG/USD",
+        "group": "OIL",
+        "unit": "美元/盎司",
+        "note": "貴金屬與工業金屬雙屬性",
+        "decimals": 2,
+        "url": "https://invest.cnyes.com/INDEX/GI/XAGUSDOZ",
+    },
+    {
+        "symbol": "USDTWD",
+        "cnyes": "FX:USDTWD:FOREX",
+        "name": "美元／台幣",
+        "pair": "USD/TWD",
+        "group": "FX",
+        "unit": "台幣",
+        "note": "外資進出與匯兌核心",
+        "decimals": 3,
+        "url": "https://invest.cnyes.com/forex/detail/USDTWD/overview",
+    },
+    {
+        "symbol": "USDJPY",
+        "cnyes": "FX:USDJPY:FOREX",
+        "name": "美元／日圓",
+        "pair": "USD/JPY",
+        "group": "FX",
+        "unit": "日圓",
+        "note": "日銀政策與套利交易風向",
+        "decimals": 2,
+        "url": "https://invest.cnyes.com/forex/detail/USDJPY/overview",
+    },
+    {
+        "symbol": "JPYTWD",
+        "cnyes": "FX:JPYTWD:FOREX",
+        "name": "日圓／台幣",
+        "pair": "JPY/TWD",
+        "group": "FX",
+        "unit": "台幣",
+        "note": "日圓即時換匯參考",
+        "decimals": 4,
+        "url": "https://invest.cnyes.com/forex/detail/JPYTWD/overview",
+    },
+    {
+        "symbol": "EURUSD",
+        "cnyes": "FX:EURUSD:FOREX",
+        "name": "歐元／美元",
+        "pair": "EUR/USD",
+        "group": "FX",
+        "unit": "美元",
+        "note": "歐美利差主要風向球",
+        "decimals": 4,
+        "url": "https://invest.cnyes.com/forex/detail/EURUSD/overview",
+    },
+    {
+        "symbol": "GBPUSD",
+        "cnyes": "FX:GBPUSD:FOREX",
+        "name": "英鎊／美元",
+        "pair": "GBP/USD",
+        "group": "FX",
+        "unit": "美元",
+        "note": "英國央行與歐系貨幣",
+        "decimals": 4,
+        "url": "https://invest.cnyes.com/forex/detail/GBPUSD/overview",
+    },
+    {
+        "symbol": "USDCNH",
+        "cnyes": "FX:USDCNH:FOREX",
+        "name": "美元／離岸人民幣",
+        "pair": "USD/CNH",
+        "group": "FX",
+        "unit": "人民幣",
+        "note": "亞幣與陸港風險偏好",
+        "decimals": 4,
+        "url": "https://invest.cnyes.com/forex/detail/USDCNH/overview",
+    },
+    {
+        "symbol": "AUDUSD",
+        "cnyes": "FX:AUDUSD:FOREX",
+        "name": "澳幣／美元",
+        "pair": "AUD/USD",
+        "group": "FX",
+        "unit": "美元",
+        "note": "商品貨幣與景氣晴雨表",
+        "decimals": 4,
+        "url": "https://invest.cnyes.com/forex/detail/AUDUSD/overview",
+    },
+    {
+        "symbol": "DXY",
+        "cnyes": "GI:DXY:INDEX",
+        "name": "美元指數",
+        "pair": "DXY",
+        "group": "FX",
+        "unit": "指數",
+        "note": "全球美元強弱總指標",
+        "decimals": 2,
+        "url": "https://invest.cnyes.com/INDEX/GI/DXY",
+    },
 ]
 
 # Daily TW-US Macroeconomic & Cross-Asset Pulse Indicators
@@ -59,11 +197,11 @@ MACRO_PULSE_INDICATORS = [
     {"symbol": "TAIEX", "cnyes": "TWS:TSE01:INDEX", "name": "台股加權", "group": "TW", "note": "集中市場", "decimals": 2},
     {"symbol": "OTC", "cnyes": "TWS:OTC01:INDEX", "name": "台股櫃買", "group": "TW", "note": "內資中小型", "decimals": 2},
     {"symbol": "TSM", "cnyes": "USS:TSM:STOCK", "name": "台積電 ADR", "group": "TW", "note": "台股開盤風向", "decimals": 2},
-    {"symbol": "USDTWD", "cnyes": "FX:USDTWD:FOREX", "name": "美元／台幣", "group": "MACRO", "note": "外資資金動向", "decimals": 3},
-    {"symbol": "DXY", "cnyes": "GI:DXY:INDEX", "name": "美元指數", "group": "MACRO", "note": "全球流動性", "decimals": 2},
+    {"symbol": "US10YY", "cnyes": "GF:US10YY:FUTURES", "name": "美債 10Y 殖利率", "group": "MACRO", "note": "全球資產定價之錨", "decimals": 3, "unit": "%"},
+    {"symbol": "US2YY", "cnyes": "GF:US2YY:FUTURES", "name": "美債 2Y 殖利率", "group": "MACRO", "note": "Fed 政策利率風向", "decimals": 3, "unit": "%"},
+    {"symbol": "VIX", "cnyes": "GF:VIX:FUTURES", "name": "VIX 恐慌指數", "group": "MACRO", "note": "標普 30 日隱含波動", "decimals": 2},
     {"symbol": "TLT", "cnyes": "USS:TLT:STOCK", "name": "20年美債 ETF", "group": "MACRO", "note": "長債價格（反比殖利率）", "decimals": 2},
-    {"symbol": "GLD", "cnyes": "USS:GLD:STOCK", "name": "黃金 ETF", "group": "MACRO", "note": "避險與通膨預期", "decimals": 2},
-    {"symbol": "USO", "cnyes": "USS:USO:STOCK", "name": "原油 ETF", "group": "MACRO", "note": "能源通膨指標", "decimals": 2},
+    {"symbol": "USDKRW", "cnyes": "FX:USDKRW:FOREX", "name": "美元／韓元", "group": "MACRO", "note": "亞洲出口與科技幣風向", "decimals": 2},
 ]
 
 # Tracked Taiwan Monthly Revenue Watchlist (AI + Semiconductor + Networking/RF + CPO)
@@ -124,7 +262,7 @@ def fetch_cnyes_batch_quotes(cnyes_symbols: list[str]) -> dict[str, dict[str, An
                 if not isinstance(row, dict):
                     continue
                 sym = str(row.get("0", "")).strip()
-                prec = 3 if ":FOREX" in sym else 2
+                prec = 4 if ":FOREX" in sym else (3 if "YY:FUTURES" in sym else 2)
                 prev_close = safe_float(row.get("21"), 0.0)
                 raw_price = safe_float(row.get("6"), 0.0)
                 if raw_price > 0:
@@ -171,7 +309,7 @@ def fetch_cnyes_batch_quotes(cnyes_symbols: list[str]) -> dict[str, dict[str, An
             data = fetch_json(f"https://ws.api.cnyes.com/ws/api/v1/quote/quotes/{sym}", timeout=8)
             if data.get("statusCode") == 200 and data.get("data"):
                 row = data["data"][0]
-                prec = 3 if ":FOREX" in sym else 2
+                prec = 4 if ":FOREX" in sym else (3 if "YY:FUTURES" in sym else 2)
                 prev_close = safe_float(row.get("21"), 0.0)
                 raw_price = safe_float(row.get("6"), 0.0)
                 if raw_price > 0:
@@ -1016,7 +1154,9 @@ def build_ai_brief(
     sox = by_sym.get("^SOX")
     twii = by_sym.get("^TWII")
     spx = by_sym.get("^GSPC")
+    us10y = by_macro.get("US10YY")
     tlt = by_macro.get("TLT")
+    vix = by_macro.get("VIX")
 
     top_rev = revenues[:3]
     top_rev_text = "、".join(f"{r['name']}({r['code']}) YoY {r['yoy_pct']:+.1f}%" for r in top_rev) if top_rev else "台積電、鴻海、台光電等 AI 供應鏈"
@@ -1045,19 +1185,23 @@ def build_ai_brief(
     week_word = "下週" if w0["label"].startswith("下週") else "本週"
     week_macros = [e for e in week_events if e.get("category") == "macro"]
     macro_titles = "、".join(short_event_label(e["title"]) for e in week_macros[:2])
+    bond_text = (
+        f"、美債 10Y 殖利率 {us10y['price']:.3f}%（{us10y['change_pct']:+.2f}%）。"
+        if us10y
+        else (f"、20 年美債 ETF（TLT）${tlt['price']:.2f}（{tlt['change_pct']:+.2f}%）。" if tlt else "。")
+    )
     spx_text = (
-        f"S&P 500 最新報 {spx['price']:,.2f}（{spx['change_pct']:+.2f}%）"
-        + (f"、20 年美債 ETF（TLT）${tlt['price']:.2f}（{tlt['change_pct']:+.2f}%）。" if tlt else "。")
+        f"S&P 500 最新報 {spx['price']:,.2f}（{spx['change_pct']:+.2f}%）{bond_text}"
         if spx
         else ""
     )
     macro_focus = (
-        f"{spx_text}{week_word}美國總經核心聚焦 {macro_titles}，留意利率定價與美元／美債殖利率對科技股估值之牽動。"
+        f"{spx_text}{week_word}美國總經核心聚焦 {macro_titles}，留意利率定價與美元／油價對科技股估值之牽動。"
         if macro_titles
-        else f"{spx_text}{week_word}無重大官方通膨或利率決議，市場聚焦美債殖利率走勢、美元指數與風險情緒變化。"
+        else f"{spx_text}{week_word}無重大官方通膨或利率決議，市場聚焦美債殖利率、國際油價與主要外匯走勢。"
     )
 
-    risk_level = "高波動警戒" if len(high_impact) >= 4 else "審慎偏多"
+    risk_level = "高波動警戒" if (len(high_impact) >= 4 or (vix and vix["price"] >= 22)) else "審慎偏多"
     key_titles = "、".join(short_event_label(e["title"]) for e in high_impact[:3]) or "美股總經與台股月營收"
 
     headline = f"{week_word}（{w0['range_display']}）聚焦 {len(high_impact)} 大高影響力催化：{key_titles}"
@@ -1072,6 +1216,7 @@ def build_ai_brief(
     brief: dict[str, Any] = {
         "headline": headline,
         "risk_level": risk_level,
+        "vix_reading": f"{vix['price']:.2f}" if vix else "",
         "high_impact_count": len(high_impact),
         "week_event_count": len(week_events),
         "macro_focus": macro_focus,
@@ -1115,6 +1260,7 @@ def compute_next_daily_0700(now_tw: dt.datetime) -> str:
 def build_daily_morning_brief(
     now_tw: dt.datetime,
     macro_pulse: list[dict[str, Any]],
+    oil_fx_quotes: list[dict[str, Any]],
     events: list[dict[str, Any]],
     daily_news: dict[str, list[dict[str, Any]]],
 ) -> dict[str, Any]:
@@ -1124,15 +1270,18 @@ def build_daily_morning_brief(
     wd_str = weekdays_zh[now_tw.weekday()]
 
     by_sym = {m["symbol"]: m for m in macro_pulse}
+    by_of = {m["symbol"]: m for m in oil_fx_quotes}
     spx = by_sym.get("SPX")
     ixic = by_sym.get("IXIC")
     sox = by_sym.get("SOX")
     dji = by_sym.get("DJI")
     taiex = by_sym.get("TAIEX")
     tsm = by_sym.get("TSM")
-    usdtwd = by_sym.get("USDTWD")
-    dxy = by_sym.get("DXY")
-    tlt = by_sym.get("TLT")
+    us10y = by_sym.get("US10YY")
+    wti = by_of.get("WTI")
+    brent = by_of.get("BRENT")
+    usdtwd = by_of.get("USDTWD")
+    usdjpy = by_of.get("USDJPY")
 
     us_parts = []
     if dji:
@@ -1146,17 +1295,21 @@ def build_daily_morning_brief(
     us_summary = "、".join(us_parts) + "。" if us_parts else "美股最新收盤數據同步中。"
 
     fx_parts = []
+    if wti:
+        fx_parts.append(f"WTI 原油 ${wti['price']:.2f}（{wti['change_pct']:+.2f}%）")
+    if brent:
+        fx_parts.append(f"布蘭特 ${brent['price']:.2f}（{brent['change_pct']:+.2f}%）")
     if usdtwd:
         fx_parts.append(f"美元／台幣 {usdtwd['price']:.3f}（{usdtwd['change_pct']:+.2f}%）")
-    if dxy:
-        fx_parts.append(f"美元指數 {dxy['price']:.2f}（{dxy['change_pct']:+.2f}%）")
-    if tlt:
-        fx_parts.append(f"20年美債 ETF（TLT）${tlt['price']:.2f}（{tlt['change_pct']:+.2f}%）")
+    if usdjpy:
+        fx_parts.append(f"美元／日圓 {usdjpy['price']:.2f}（{usdjpy['change_pct']:+.2f}%）")
+    if us10y:
+        fx_parts.append(f"美債 10Y {us10y['price']:.3f}%（{us10y['change_pct']:+.2f}%）")
     if tsm:
         fx_parts.append(f"台積電 ADR ${tsm['price']:.2f}（{tsm['change_pct']:+.2f}%）")
     if taiex:
         fx_parts.append(f"台股加權 {taiex['price']:,.2f}（{taiex['change_pct']:+.2f}%）")
-    tw_fx_summary = "；".join(fx_parts) + "。" if fx_parts else "台股與匯率債市數據同步中。"
+    tw_fx_summary = "；".join(fx_parts) + "。" if fx_parts else "油價、外匯與台股數據同步中。"
 
     # Collect today & next 4 upcoming macro releases
     upcoming_macro = [
@@ -1175,7 +1328,7 @@ def build_daily_morning_brief(
             next2 = upcoming_macro[1]
             macro_watch += f" 接續追蹤 {next2['date'][5:]} {next2.get('time_tw', '')} {next2['title']}。"
     else:
-        macro_watch = "今日無高影響官方總經數據發布，焦點回歸美債殖利率與外資籌碼動向。"
+        macro_watch = "今日無高影響官方總經數據發布，焦點回歸國際油價、外匯與美債殖利率動向。"
 
     top_headline = (daily_news.get("headline") or daily_news.get("all") or [{}])[0].get("title", "")
     headline_line = (
@@ -1190,11 +1343,12 @@ def build_daily_morning_brief(
         "updated_at": now_tw.strftime("%Y-%m-%d %H:%M UTC+8"),
         "headline": headline_line,
         "today_event_count": len(today_events),
+        "oil_fx_quotes": oil_fx_quotes,
         "macro_pulse": macro_pulse,
         "upcoming_macro": upcoming_macro,
         "summary_cards": [
             {"code": "US · CLOSE", "tone": "cyan", "title": "美股隔夜收盤總覽", "body": us_summary},
-            {"code": "TW · FX · BOND", "tone": "amber", "title": "台股・ADR・匯率債市脈動", "body": tw_fx_summary},
+            {"code": "OIL · FX · TW", "tone": "amber", "title": "即時油價・外匯・台股 ADR 脈動", "body": tw_fx_summary},
             {"code": "MACRO · NEXT", "tone": "neutral", "title": "近期關鍵總經數據追蹤", "body": macro_watch},
         ],
         "news_sections": daily_news,
@@ -1445,8 +1599,12 @@ def main() -> None:
         except Exception:
             prev_payload = {}
 
-    # 1. Batch-fetch all US, TW & Macro quotes in one reliable Cnyes API call
-    all_cnyes_syms = [m["cnyes"] for m in MARKET_TICKERS] + [m["cnyes"] for m in MACRO_PULSE_INDICATORS]
+    # 1. Batch-fetch all US, TW, Oil, Forex & Macro quotes in one reliable Cnyes API call
+    all_cnyes_syms = (
+        [m["cnyes"] for m in MARKET_TICKERS]
+        + [m["cnyes"] for m in OIL_FX_INDICATORS]
+        + [m["cnyes"] for m in MACRO_PULSE_INDICATORS]
+    )
     quotes_map = fetch_cnyes_batch_quotes(all_cnyes_syms)
 
     market_strip: list[dict[str, Any]] = []
@@ -1454,6 +1612,12 @@ def main() -> None:
         q = quotes_map.get(cfg["cnyes"])
         if q:
             market_strip.append({**cfg, **q})
+
+    oil_fx_quotes: list[dict[str, Any]] = []
+    for cfg in OIL_FX_INDICATORS:
+        q = quotes_map.get(cfg["cnyes"])
+        if q:
+            oil_fx_quotes.append({**cfg, **q})
 
     macro_pulse: list[dict[str, Any]] = []
     for cfg in MACRO_PULSE_INDICATORS:
@@ -1505,7 +1669,7 @@ def main() -> None:
     tw_institutional = fetch_tw_institutional_flows(prev_payload.get("tw_institutional"))
 
     # 7. Daily 07:00 Morning Brief + AI Weekly Brief
-    daily_brief = build_daily_morning_brief(now_tw, macro_pulse, events, daily_news)
+    daily_brief = build_daily_morning_brief(now_tw, macro_pulse, oil_fx_quotes, events, daily_news)
     daily_brief["fear_greed"] = fear_greed
     daily_brief["tw_institutional"] = tw_institutional
     ai_brief = build_ai_brief(now_tw, market_strip, macro_pulse, tw_revenues, events, windows)
@@ -1530,7 +1694,7 @@ def main() -> None:
             "sources": [
                 "CNN Business Fear & Greed Index / Alternative.me Crypto F&G",
                 "TWSE 臺灣證交所 三大法人買賣超 (BFI82U) & OpenAPI",
-                "鉅亨網 Cnyes Market Quote API (台美股指數／外匯／美債黃金原油)",
+                "鉅亨網 Cnyes Market Quote API (台美股指數／WTI與布蘭特原油／主要外匯／美債殖利率)",
                 "鉅亨網 Cnyes 即時新聞 API (頭條／國際總經／台灣總經／美股／台股／匯率債市)",
                 "TPEx 櫃買中心 OpenAPI (mopsfin_t187ap05_O / mopsfin_t187ap04_O)",
             ],
@@ -1538,6 +1702,7 @@ def main() -> None:
         "windows": windows,
         "fear_greed": fear_greed,
         "tw_institutional": tw_institutional,
+        "oil_fx_quotes": oil_fx_quotes,
         "daily_brief": daily_brief,
         "ai_brief": ai_brief,
         "market_strip": market_strip,
@@ -1554,7 +1719,8 @@ def main() -> None:
         f"[OK] Generated {OUTPUT_PATH} — "
         f"CNN F&G={cnn_fg.get('score')} ({cnn_fg.get('rating_zh')}), "
         f"TW Inst total={tw_institutional.get('total_bn')}億 ({tw_institutional.get('date')}), "
-        f"{len(macro_pulse)} macro indicators, {len(daily_news.get('all', []))} daily news, "
+        f"{len(oil_fx_quotes)} oil/FX quotes, {len(macro_pulse)} macro indicators, "
+        f"{len(daily_news.get('all', []))} daily news, "
         f"{len(events)} events, {len(conferences)} TW conferences, {len(tw_revenues)} TW revenues."
     )
 

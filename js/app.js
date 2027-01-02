@@ -108,6 +108,7 @@
     highImpactOnly: false,
     showPastEvents: false,
     searchQuery: "",
+    oilFxGroup: "ALL", // ALL | OIL | FX
     dailyMacroGroup: "ALL", // ALL | US | TW | MACRO
     dailyNewsTab: "all", // all | headline | macro | us | tw
     dailyNewsQuery: "",
@@ -275,12 +276,13 @@
     strip.innerHTML = items
       .map((item) => {
         const dec = item.decimals ?? 2;
+        const prefix = item.prefix || "";
         const dirCls = directionClass(item.change_pct);
         const hiCls = item.highlight ? "ticker-pill--highlight" : "";
         return `
           <div class="ticker-pill ${hiCls}" role="listitem">
             <span class="ticker-pill__name">${escHtml(item.display)}</span>
-            <span class="ticker-pill__price">${formatNumber(item.price, dec)}</span>
+            <span class="ticker-pill__price">${escHtml(prefix)}${formatNumber(item.price, dec)}</span>
             <span class="ticker-pill__pct ${dirCls}">${formatSignedPct(item.change_pct)}</span>
           </div>
         `;
@@ -317,6 +319,107 @@
   // ========================================================================
   // 1B. Render Daily 07:00 TW-US Macro & Major News Morning Briefing
   // ========================================================================
+  function formatSignedChange(val, decimals = 2) {
+    if (val === null || val === undefined || Number.isNaN(Number(val))) return "--";
+    const num = Number(val);
+    const sign = num > 0 ? "+" : "";
+    return `${sign}${num.toFixed(decimals)}`;
+  }
+
+  function renderOilFxPanel() {
+    const grid = $("#oil-fx-grid");
+    const spreadBadge = $("#oil-spread-badge");
+    if (!grid || !state.data) return;
+
+    const allItems =
+      (state.data.daily_brief && state.data.daily_brief.oil_fx_quotes) ||
+      state.data.oil_fx_quotes ||
+      [];
+
+    // Live Brent - WTI crude oil spread telemetry
+    if (spreadBadge) {
+      const wti = allItems.find((x) => x.symbol === "WTI");
+      const brent = allItems.find((x) => x.symbol === "BRENT");
+      if (wti && brent && Number.isFinite(Number(wti.price)) && Number.isFinite(Number(brent.price))) {
+        const spread = Number(brent.price) - Number(wti.price);
+        const sign = spread >= 0 ? "+" : "";
+        spreadBadge.textContent = `布蘭特－WTI 價差 ${sign}$${spread.toFixed(2)}/桶`;
+        spreadBadge.classList.remove("hidden");
+      } else {
+        spreadBadge.classList.add("hidden");
+      }
+    }
+
+    const items =
+      state.oilFxGroup === "ALL"
+        ? allItems
+        : allItems.filter((x) => x.group === state.oilFxGroup);
+
+    if (!items.length) {
+      grid.innerHTML = '<div class="empty-state">目前分類暫無即時油價與外匯報價資料</div>';
+      return;
+    }
+
+    grid.innerHTML = items
+      .map((item) => {
+        const dec = item.decimals ?? 2;
+        const isOil = item.group === "OIL";
+        const dirCls = directionClass(item.change_pct);
+        const chgText = formatSignedChange(item.change, dec);
+        const hi = Number(item.day_high);
+        const lo = Number(item.day_low);
+        const px = Number(item.price);
+        let rangeHtml = "";
+        if (Number.isFinite(hi) && Number.isFinite(lo) && hi > lo) {
+          const pctPos = Math.max(0, Math.min(100, ((px - lo) / (hi - lo)) * 100));
+          rangeHtml = `
+            <div class="oilfx-range" title="當日高低區間 ${formatNumber(lo, dec)} – ${formatNumber(hi, dec)}">
+              <div class="oilfx-range__bar">
+                <span class="oilfx-range__dot" style="left:${pctPos.toFixed(1)}%"></span>
+              </div>
+              <div class="oilfx-range__labels">
+                <span>低 ${formatNumber(lo, dec)}</span>
+                <span>高 ${formatNumber(hi, dec)}</span>
+              </div>
+            </div>
+          `;
+        }
+        const qtHtml = item.quote_time
+          ? `<span class="oilfx-card__time">報價 ${escHtml(item.quote_time)}</span>`
+          : "";
+        const tag = item.url ? "a" : "article";
+        const linkAttrs = item.url
+          ? `href="${escHtml(item.url)}" target="_blank" rel="noopener noreferrer" title="點擊前往鉅亨網查看 ${escHtml(item.name)} 即時線圖"`
+          : "";
+        const extIcon = item.url ? '<span class="oilfx-card__ext" aria-hidden="true">↗</span>' : "";
+        return `
+          <${tag} class="oilfx-card ${isOil ? "oilfx-card--oil" : "oilfx-card--fx"}" ${linkAttrs}>
+            <div class="oilfx-card__top">
+              <div class="oilfx-card__title">
+                <span class="oilfx-card__name">${escHtml(item.name)}</span>
+                ${extIcon}
+              </div>
+              <span class="oilfx-card__badge ${isOil ? "oilfx-card__badge--oil" : "oilfx-card__badge--fx"}">${escHtml(item.pair || item.symbol)}</span>
+            </div>
+            <div class="oilfx-card__main">
+              <span class="oilfx-card__price">${formatNumber(item.price, dec)}</span>
+              <span class="oilfx-card__unit">${escHtml(item.unit || "")}</span>
+            </div>
+            <div class="oilfx-card__delta">
+              <span class="oilfx-card__pct ${dirCls}">${formatSignedPct(item.change_pct)}</span>
+              <span class="oilfx-card__chg ${dirCls}">${escHtml(chgText)}</span>
+            </div>
+            ${rangeHtml}
+            <div class="oilfx-card__foot">
+              <span class="oilfx-card__note" title="${escHtml(item.note || "")}">${escHtml(item.note || "")}</span>
+              ${qtHtml}
+            </div>
+          </${tag}>
+        `;
+      })
+      .join("");
+  }
+
   function renderMacroPulse() {
     const daily = state.data.daily_brief || {};
     const allItems = daily.macro_pulse || [];
@@ -332,10 +435,11 @@
       return;
     }
 
-    const groupLabels = { US: "美股", TW: "台股", MACRO: "總經" };
+    const groupLabels = { US: "美股", TW: "台股", MACRO: "債市/波動" };
     grid.innerHTML = items
       .map((m) => {
         const dec = m.decimals ?? 2;
+        const unit = m.unit || "";
         const dirCls = directionClass(m.change_pct);
         const qtHtml = m.quote_time
           ? `<div class="macro-card__time">報價 ${escHtml(m.quote_time)} UTC+8</div>`
@@ -346,7 +450,7 @@
               <span class="macro-card__name">${escHtml(m.name)}</span>
               <span class="macro-card__group">${escHtml(groupLabels[m.group] || m.group)}</span>
             </div>
-            <div class="macro-card__price">${formatNumber(m.price, dec)}</div>
+            <div class="macro-card__price">${formatNumber(m.price, dec)}${escHtml(unit)}</div>
             <div class="macro-card__foot">
               <span class="macro-card__pct ${dirCls}">${formatSignedPct(m.change_pct)}</span>
               <span class="macro-card__note" title="${escHtml(m.note || "")}">${escHtml(m.note || "")}</span>
@@ -588,6 +692,7 @@
     }
 
     renderFearGreed();
+    renderOilFxPanel();
     renderMacroPulse();
     renderTsmAdrPremium();
     renderTwInstitutional();
@@ -658,10 +763,17 @@
     if (!strip || !state.data) return;
 
     const macro = (state.data.daily_brief && state.data.daily_brief.macro_pulse) || [];
+    const oilFx =
+      (state.data.daily_brief && state.data.daily_brief.oil_fx_quotes) ||
+      state.data.oil_fx_quotes ||
+      [];
     const mStrip = state.data.market_strip || [];
 
     const tsmItem = macro.find((x) => x.symbol === "TSM") || mStrip.find((x) => x.symbol === "TSM");
-    const fxItem = macro.find((x) => x.symbol === "USDTWD");
+    const fxItem =
+      oilFx.find((x) => x.symbol === "USDTWD") ||
+      macro.find((x) => x.symbol === "USDTWD") ||
+      mStrip.find((x) => x.symbol === "USDTWD");
     const tw2330Item = mStrip.find((x) => x.symbol === "2330.TW" || x.short === "2330");
 
     const tsmUsd = tsmItem ? Number(tsmItem.price) : NaN;
@@ -1414,6 +1526,15 @@
       renderRevenueTable();
     });
 
+    // Real-time oil & FX dashboard group filters
+    $$("[data-oilfx-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.oilFxGroup = btn.dataset.oilfxGroup;
+        $$("[data-oilfx-group]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderOilFxPanel();
+      });
+    });
+
     // Daily 07:00 Macro Pulse group filters
     $$("[data-macro-group]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1783,8 +1904,10 @@
     if (!daily || !Array.isArray(daily.macro_pulse) || !Array.isArray(daily.summary_cards)) return;
 
     const bySym = Object.fromEntries(daily.macro_pulse.map((m) => [m.symbol, m]));
-    const fmt = (m, prefix = "") =>
-      `${prefix}${formatNumber(m.price, m.decimals ?? 2)}（${formatSignedPct(m.change_pct)}）`;
+    const oilFx = daily.oil_fx_quotes || state.data.oil_fx_quotes || [];
+    const byOf = Object.fromEntries(oilFx.map((m) => [m.symbol, m]));
+    const fmt = (m, prefix = "", suffix = "") =>
+      `${prefix}${formatNumber(m.price, m.decimals ?? 2)}${suffix}（${formatSignedPct(m.change_pct)}）`;
 
     const usParts = [];
     if (bySym.DJI) usParts.push(`道瓊 ${fmt(bySym.DJI)}`);
@@ -1793,16 +1916,18 @@
     if (bySym.SOX) usParts.push(`費半 ${fmt(bySym.SOX)}`);
 
     const fxParts = [];
-    if (bySym.USDTWD) fxParts.push(`美元／台幣 ${fmt(bySym.USDTWD)}`);
-    if (bySym.DXY) fxParts.push(`美元指數 ${fmt(bySym.DXY)}`);
-    if (bySym.TLT) fxParts.push(`20年美債 ETF（TLT）${fmt(bySym.TLT, "$")}`);
+    if (byOf.WTI) fxParts.push(`WTI 原油 ${fmt(byOf.WTI, "$")}`);
+    if (byOf.BRENT) fxParts.push(`布蘭特 ${fmt(byOf.BRENT, "$")}`);
+    if (byOf.USDTWD) fxParts.push(`美元／台幣 ${fmt(byOf.USDTWD)}`);
+    if (byOf.USDJPY) fxParts.push(`美元／日圓 ${fmt(byOf.USDJPY)}`);
+    if (bySym.US10YY) fxParts.push(`美債 10Y ${fmt(bySym.US10YY, "", "%")}`);
     if (bySym.TSM) fxParts.push(`台積電 ADR ${fmt(bySym.TSM, "$")}`);
     if (bySym.TAIEX) fxParts.push(`台股加權 ${fmt(bySym.TAIEX)}`);
 
     daily.summary_cards.forEach((c) => {
       if (c.code === "US · CLOSE" && usParts.length) {
         c.body = usParts.join("、") + "。";
-      } else if (c.code === "TW · FX · BOND" && fxParts.length) {
+      } else if ((c.code === "OIL · FX · TW" || c.code === "TW · FX · BOND") && fxParts.length) {
         c.body = fxParts.join("；") + "。";
       }
     });
@@ -1814,10 +1939,14 @@
     const statusEl = $("#market-feed-status");
     if (!silent && lbl) lbl.textContent = "更新報價中…";
 
-    // Collect all unique Cnyes symbols across strip, macro pulse & user watchlist
+    // Collect all unique Cnyes symbols across strip, oil & FX, macro pulse & user watchlist
     const symsSet = new Set();
     if (state.data) {
       (state.data.market_strip || []).forEach((x) => x.cnyes && symsSet.add(x.cnyes));
+      (state.data.oil_fx_quotes || []).forEach((x) => x.cnyes && symsSet.add(x.cnyes));
+      ((state.data.daily_brief && state.data.daily_brief.oil_fx_quotes) || []).forEach(
+        (x) => x.cnyes && symsSet.add(x.cnyes)
+      );
       ((state.data.daily_brief && state.data.daily_brief.macro_pulse) || []).forEach(
         (x) => x.cnyes && symsSet.add(x.cnyes)
       );
@@ -1867,7 +1996,7 @@
         const dayHigh = Number.isFinite(rawHigh) && rawHigh > 0 ? rawHigh : price;
         const dayLow = Number.isFinite(rawLow) && rawLow > 0 ? rawLow : price;
         const qTs = Number(row["200007"]) || 0;
-        const prec = sym.includes(":FOREX") ? 3 : 2;
+        const prec = sym.includes(":FOREX") ? 4 : sym.includes("YY:FUTURES") ? 3 : 2;
         const displayName = String(row["200009"] || "").trim();
 
         liveMap[sym] = {
@@ -1915,6 +2044,8 @@
 
       if (state.data) {
         (state.data.market_strip || []).forEach(applyQuote);
+        (state.data.oil_fx_quotes || []).forEach(applyQuote);
+        ((state.data.daily_brief && state.data.daily_brief.oil_fx_quotes) || []).forEach(applyQuote);
         ((state.data.daily_brief && state.data.daily_brief.macro_pulse) || []).forEach(applyQuote);
 
         rebuildLiveSummaryCards();

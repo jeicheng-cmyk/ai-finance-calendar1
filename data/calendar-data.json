@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "台美股 AI 財經週曆 & 每日總經晨報",
-    "updated_at": "2027-01-02 12:11 UTC+8",
-    "updated_iso": "2027-01-02T12:11:30.944332+08:00",
+    "updated_at": "2027-01-02 12:26 UTC+8",
+    "updated_iso": "2027-01-02T12:26:15.180526+08:00",
     "next_auto_update": "2027-01-03 07:00 UTC+8",
     "schedule_cron": "42 22 * * * / 47 5 * * 1-5 / 37 13 * * 1-5 (每日 06:42 / 13:47 / 21:37 UTC+8)",
     "revenue_period": "2026年11月（民國115年11月）",
@@ -10,7 +10,7 @@
     "sources": [
       "CNN Business Fear & Greed Index / Alternative.me Crypto F&G",
       "TWSE 臺灣證交所 三大法人買賣超 (BFI82U) & OpenAPI",
-      "鉅亨網 Cnyes Market Quote API (台美股指數／外匯／美債黃金原油)",
+      "鉅亨網 Cnyes Market Quote API (台美股指數／WTI與布蘭特原油／主要外匯／美債殖利率)",
       "鉅亨網 Cnyes 即時新聞 API (頭條／國際總經／台灣總經／美股／台股／匯率債市)",
       "TPEx 櫃買中心 OpenAPI (mopsfin_t187ap05_O / mopsfin_t187ap04_O)"
     ]
@@ -266,12 +266,616 @@
     "turnover_bn": 5500.6,
     "turnover_date": "2026-12-31"
   },
+  "oil_fx_quotes": [
+    {
+      "symbol": "WTI",
+      "cnyes": "GI:WTCL:INDEX",
+      "name": "WTI 紐約原油期",
+      "pair": "NYMEX WTI",
+      "group": "OIL",
+      "unit": "美元/桶",
+      "note": "美國西德州輕原油",
+      "decimals": 2,
+      "url": "https://invest.cnyes.com/INDEX/GI/WTCL",
+      "price": 80.67,
+      "prev_close": 76.36,
+      "change": 4.31,
+      "change_pct": 5.64,
+      "day_high": 81.63,
+      "day_low": 77.7,
+      "range_5d_high": 81.63,
+      "range_5d_low": 77.7,
+      "quote_ts": 1798756802,
+      "quote_time": "01/01 06:40",
+      "sparkline": [
+        76.36,
+        80.67
+      ]
+    },
+    {
+      "symbol": "BRENT",
+      "cnyes": "GI:LCO:INDEX",
+      "name": "布蘭特原油期",
+      "pair": "ICE BRENT",
+      "group": "OIL",
+      "unit": "美元/桶",
+      "note": "倫敦北海國際油價基準",
+      "decimals": 2,
+      "url": "https://invest.cnyes.com/INDEX/GI/LCO",
+      "price": 90.15,
+      "prev_close": 84.32,
+      "change": 5.83,
+      "change_pct": 6.91,
+      "day_high": 90.42,
+      "day_low": 85.56,
+      "range_5d_high": 90.42,
+      "range_5d_low": 85.56,
+      "quote_ts": 1798756802,
+      "quote_time": "01/01 06:40",
+      "sparkline": [
+        84.32,
+        90.15
+      ]
+    },
+    {
+      "symbol": "GOLD",
+      "cnyes": "GI:XAUUSDOZ:INDEX",
+      "name": "國際現貨黃金",
+      "pair": "XAU/USD",
+      "group": "OIL",
+      "unit": "美元/盎司",
+      "note": "避險與通膨定價指標",
+      "decimals": 2,
+      "url": "https://invest.cnyes.com/INDEX/GI/XAUUSDOZ",
+      "price": 3577.45,
+      "prev_close": 3577.45,
+      "change": 52.26,
+      "change_pct": 1.48,
+      "day_high": 3577.45,
+      "day_low": 3577.45,
+      "range_5d_high": 3577.45,
+      "range_5d_low": 3577.45,
+      "quote_ts": 1798753204,
+      "quote_time": "01/01 05:40",
+      "sparkline": [
+        3577.45,
+        3577.45
+      ]
+    },
+    {
+      "symbol": "SILVER",
+      "cnyes": "GI:XAGUSDOZ:INDEX",
+      "name": "國際現貨白銀",
+      "pair": "XAG/USD",
+      "group": "OIL",
+      "unit": "美元/盎司",
+      "note": "貴金屬與工業金屬雙屬性",
+      "decimals": 2,
+      "url": "https://invest.cnyes.com/INDEX/GI/XAGUSDOZ",
+      "price": 42.25,
+      "prev_close": 42.25,
+      "change": 1.78,
+      "change_pct": 4.39,
+      "day_high": 42.25,
+      "day_low": 42.25,
+      "range_5d_high": 42.25,
+      "range_5d_low": 42.25,
+      "quote_ts": 1798753204,
+      "quote_time": "01/01 05:40",
+      "sparkline": [
+        42.25,
+        42.25
+      ]
+    },
+    {
+      "symbol": "USDTWD",
+      "cnyes": "FX:USDTWD:FOREX",
+      "name": "美元／台幣",
+      "pair": "USD/TWD",
+      "group": "FX",
+      "unit": "台幣",
+      "note": "外資進出與匯兌核心",
+      "decimals": 3,
+      "url": "https://invest.cnyes.com/forex/detail/USDTWD/overview",
+      "price": 33.088,
+      "prev_close": 33.05,
+      "change": 0.038,
+      "change_pct": 0.12,
+      "day_high": 33.17,
+      "day_low": 33.02,
+      "range_5d_high": 33.17,
+      "range_5d_low": 33.02,
+      "quote_ts": 1798704041,
+      "quote_time": "12/31 16:00",
+      "sparkline": [
+        33.05,
+        33.088
+      ]
+    },
+    {
+      "symbol": "USDJPY",
+      "cnyes": "FX:USDJPY:FOREX",
+      "name": "美元／日圓",
+      "pair": "USD/JPY",
+      "group": "FX",
+      "unit": "日圓",
+      "note": "日銀政策與套利交易風向",
+      "decimals": 2,
+      "url": "https://invest.cnyes.com/forex/detail/USDJPY/overview",
+      "price": 162.97,
+      "prev_close": 162.97,
+      "change": 0.52,
+      "change_pct": 0.32,
+      "day_high": 162.97,
+      "day_low": 162.97,
+      "range_5d_high": 162.97,
+      "range_5d_low": 162.97,
+      "quote_ts": 1798754405,
+      "quote_time": "01/01 06:00",
+      "sparkline": [
+        162.97,
+        162.97
+      ]
+    },
+    {
+      "symbol": "JPYTWD",
+      "cnyes": "FX:JPYTWD:FOREX",
+      "name": "日圓／台幣",
+      "pair": "JPY/TWD",
+      "group": "FX",
+      "unit": "台幣",
+      "note": "日圓即時換匯參考",
+      "decimals": 4,
+      "url": "https://invest.cnyes.com/forex/detail/JPYTWD/overview",
+      "price": 0.203,
+      "prev_close": 0.203,
+      "change": -0.0004,
+      "change_pct": -0.2,
+      "day_high": 0.203,
+      "day_low": 0.203,
+      "range_5d_high": 0.203,
+      "range_5d_low": 0.203,
+      "quote_ts": 1798754404,
+      "quote_time": "01/01 06:00",
+      "sparkline": [
+        0.203,
+        0.203
+      ]
+    },
+    {
+      "symbol": "EURUSD",
+      "cnyes": "FX:EURUSD:FOREX",
+      "name": "歐元／美元",
+      "pair": "EUR/USD",
+      "group": "FX",
+      "unit": "美元",
+      "note": "歐美利差主要風向球",
+      "decimals": 4,
+      "url": "https://invest.cnyes.com/forex/detail/EURUSD/overview",
+      "price": 1.054,
+      "prev_close": 1.0544,
+      "change": -0.0004,
+      "change_pct": -0.04,
+      "day_high": 1.0541,
+      "day_low": 1.0539,
+      "range_5d_high": 1.0541,
+      "range_5d_low": 1.0539,
+      "quote_ts": 1798761787,
+      "quote_time": "01/01 08:03",
+      "sparkline": [
+        1.0544,
+        1.054
+      ]
+    },
+    {
+      "symbol": "GBPUSD",
+      "cnyes": "FX:GBPUSD:FOREX",
+      "name": "英鎊／美元",
+      "pair": "GBP/USD",
+      "group": "FX",
+      "unit": "美元",
+      "note": "英國央行與歐系貨幣",
+      "decimals": 4,
+      "url": "https://invest.cnyes.com/forex/detail/GBPUSD/overview",
+      "price": 1.2675,
+      "prev_close": 1.267,
+      "change": 0.0005,
+      "change_pct": 0.04,
+      "day_high": 1.2675,
+      "day_low": 1.2675,
+      "range_5d_high": 1.2675,
+      "range_5d_low": 1.2675,
+      "quote_ts": 1798837240,
+      "quote_time": "01/02 05:00",
+      "sparkline": [
+        1.267,
+        1.2675
+      ]
+    },
+    {
+      "symbol": "USDCNH",
+      "cnyes": "FX:USDCNH:FOREX",
+      "name": "美元／離岸人民幣",
+      "pair": "USD/CNH",
+      "group": "FX",
+      "unit": "人民幣",
+      "note": "亞幣與陸港風險偏好",
+      "decimals": 4,
+      "url": "https://invest.cnyes.com/forex/detail/USDCNH/overview",
+      "price": 6.6681,
+      "prev_close": 6.6689,
+      "change": -0.0008,
+      "change_pct": -0.01,
+      "day_high": 6.6692,
+      "day_low": 6.6672,
+      "range_5d_high": 6.6692,
+      "range_5d_low": 6.6672,
+      "quote_ts": 1798840800,
+      "quote_time": "01/02 06:00",
+      "sparkline": [
+        6.6689,
+        6.6681
+      ]
+    },
+    {
+      "symbol": "AUDUSD",
+      "cnyes": "FX:AUDUSD:FOREX",
+      "name": "澳幣／美元",
+      "pair": "AUD/USD",
+      "group": "FX",
+      "unit": "美元",
+      "note": "商品貨幣與景氣晴雨表",
+      "decimals": 4,
+      "url": "https://invest.cnyes.com/forex/detail/AUDUSD/overview",
+      "price": 0.6475,
+      "prev_close": 0.6475,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "day_high": 0.6475,
+      "day_low": 0.647,
+      "range_5d_high": 0.6475,
+      "range_5d_low": 0.647,
+      "quote_ts": 1798838168,
+      "quote_time": "01/02 05:16",
+      "sparkline": [
+        0.6475,
+        0.6475
+      ]
+    },
+    {
+      "symbol": "DXY",
+      "cnyes": "GI:DXY:INDEX",
+      "name": "美元指數",
+      "pair": "DXY",
+      "group": "FX",
+      "unit": "指數",
+      "note": "全球美元強弱總指標",
+      "decimals": 2,
+      "url": "https://invest.cnyes.com/INDEX/GI/DXY",
+      "price": 107.44,
+      "prev_close": 107.44,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "day_high": 107.44,
+      "day_low": 107.44,
+      "range_5d_high": 107.44,
+      "range_5d_low": 107.44,
+      "quote_ts": 1798756802,
+      "quote_time": "01/01 06:40",
+      "sparkline": [
+        107.44,
+        107.44
+      ]
+    }
+  ],
   "daily_brief": {
     "date_iso": "2027-01-02",
     "date_label": "2027-01-02（週六）每日 07:00 晨報",
-    "updated_at": "2027-01-02 12:11 UTC+8",
-    "headline": "每日晨報焦點：趕在民主黨接掌國會前不到48小時空襲伊朗！川普：美國已給過多次「外交機會」",
+    "updated_at": "2027-01-02 12:26 UTC+8",
+    "headline": "每日晨報焦點：伊朗發動反擊！發射30枚飛彈攻擊以色列、中東多國美軍基地遭襲",
     "today_event_count": 0,
+    "oil_fx_quotes": [
+      {
+        "symbol": "WTI",
+        "cnyes": "GI:WTCL:INDEX",
+        "name": "WTI 紐約原油期",
+        "pair": "NYMEX WTI",
+        "group": "OIL",
+        "unit": "美元/桶",
+        "note": "美國西德州輕原油",
+        "decimals": 2,
+        "url": "https://invest.cnyes.com/INDEX/GI/WTCL",
+        "price": 80.67,
+        "prev_close": 76.36,
+        "change": 4.31,
+        "change_pct": 5.64,
+        "day_high": 81.63,
+        "day_low": 77.7,
+        "range_5d_high": 81.63,
+        "range_5d_low": 77.7,
+        "quote_ts": 1798756802,
+        "quote_time": "01/01 06:40",
+        "sparkline": [
+          76.36,
+          80.67
+        ]
+      },
+      {
+        "symbol": "BRENT",
+        "cnyes": "GI:LCO:INDEX",
+        "name": "布蘭特原油期",
+        "pair": "ICE BRENT",
+        "group": "OIL",
+        "unit": "美元/桶",
+        "note": "倫敦北海國際油價基準",
+        "decimals": 2,
+        "url": "https://invest.cnyes.com/INDEX/GI/LCO",
+        "price": 90.15,
+        "prev_close": 84.32,
+        "change": 5.83,
+        "change_pct": 6.91,
+        "day_high": 90.42,
+        "day_low": 85.56,
+        "range_5d_high": 90.42,
+        "range_5d_low": 85.56,
+        "quote_ts": 1798756802,
+        "quote_time": "01/01 06:40",
+        "sparkline": [
+          84.32,
+          90.15
+        ]
+      },
+      {
+        "symbol": "GOLD",
+        "cnyes": "GI:XAUUSDOZ:INDEX",
+        "name": "國際現貨黃金",
+        "pair": "XAU/USD",
+        "group": "OIL",
+        "unit": "美元/盎司",
+        "note": "避險與通膨定價指標",
+        "decimals": 2,
+        "url": "https://invest.cnyes.com/INDEX/GI/XAUUSDOZ",
+        "price": 3577.45,
+        "prev_close": 3577.45,
+        "change": 52.26,
+        "change_pct": 1.48,
+        "day_high": 3577.45,
+        "day_low": 3577.45,
+        "range_5d_high": 3577.45,
+        "range_5d_low": 3577.45,
+        "quote_ts": 1798753204,
+        "quote_time": "01/01 05:40",
+        "sparkline": [
+          3577.45,
+          3577.45
+        ]
+      },
+      {
+        "symbol": "SILVER",
+        "cnyes": "GI:XAGUSDOZ:INDEX",
+        "name": "國際現貨白銀",
+        "pair": "XAG/USD",
+        "group": "OIL",
+        "unit": "美元/盎司",
+        "note": "貴金屬與工業金屬雙屬性",
+        "decimals": 2,
+        "url": "https://invest.cnyes.com/INDEX/GI/XAGUSDOZ",
+        "price": 42.25,
+        "prev_close": 42.25,
+        "change": 1.78,
+        "change_pct": 4.39,
+        "day_high": 42.25,
+        "day_low": 42.25,
+        "range_5d_high": 42.25,
+        "range_5d_low": 42.25,
+        "quote_ts": 1798753204,
+        "quote_time": "01/01 05:40",
+        "sparkline": [
+          42.25,
+          42.25
+        ]
+      },
+      {
+        "symbol": "USDTWD",
+        "cnyes": "FX:USDTWD:FOREX",
+        "name": "美元／台幣",
+        "pair": "USD/TWD",
+        "group": "FX",
+        "unit": "台幣",
+        "note": "外資進出與匯兌核心",
+        "decimals": 3,
+        "url": "https://invest.cnyes.com/forex/detail/USDTWD/overview",
+        "price": 33.088,
+        "prev_close": 33.05,
+        "change": 0.038,
+        "change_pct": 0.12,
+        "day_high": 33.17,
+        "day_low": 33.02,
+        "range_5d_high": 33.17,
+        "range_5d_low": 33.02,
+        "quote_ts": 1798704041,
+        "quote_time": "12/31 16:00",
+        "sparkline": [
+          33.05,
+          33.088
+        ]
+      },
+      {
+        "symbol": "USDJPY",
+        "cnyes": "FX:USDJPY:FOREX",
+        "name": "美元／日圓",
+        "pair": "USD/JPY",
+        "group": "FX",
+        "unit": "日圓",
+        "note": "日銀政策與套利交易風向",
+        "decimals": 2,
+        "url": "https://invest.cnyes.com/forex/detail/USDJPY/overview",
+        "price": 162.97,
+        "prev_close": 162.97,
+        "change": 0.52,
+        "change_pct": 0.32,
+        "day_high": 162.97,
+        "day_low": 162.97,
+        "range_5d_high": 162.97,
+        "range_5d_low": 162.97,
+        "quote_ts": 1798754405,
+        "quote_time": "01/01 06:00",
+        "sparkline": [
+          162.97,
+          162.97
+        ]
+      },
+      {
+        "symbol": "JPYTWD",
+        "cnyes": "FX:JPYTWD:FOREX",
+        "name": "日圓／台幣",
+        "pair": "JPY/TWD",
+        "group": "FX",
+        "unit": "台幣",
+        "note": "日圓即時換匯參考",
+        "decimals": 4,
+        "url": "https://invest.cnyes.com/forex/detail/JPYTWD/overview",
+        "price": 0.203,
+        "prev_close": 0.203,
+        "change": -0.0004,
+        "change_pct": -0.2,
+        "day_high": 0.203,
+        "day_low": 0.203,
+        "range_5d_high": 0.203,
+        "range_5d_low": 0.203,
+        "quote_ts": 1798754404,
+        "quote_time": "01/01 06:00",
+        "sparkline": [
+          0.203,
+          0.203
+        ]
+      },
+      {
+        "symbol": "EURUSD",
+        "cnyes": "FX:EURUSD:FOREX",
+        "name": "歐元／美元",
+        "pair": "EUR/USD",
+        "group": "FX",
+        "unit": "美元",
+        "note": "歐美利差主要風向球",
+        "decimals": 4,
+        "url": "https://invest.cnyes.com/forex/detail/EURUSD/overview",
+        "price": 1.054,
+        "prev_close": 1.0544,
+        "change": -0.0004,
+        "change_pct": -0.04,
+        "day_high": 1.0541,
+        "day_low": 1.0539,
+        "range_5d_high": 1.0541,
+        "range_5d_low": 1.0539,
+        "quote_ts": 1798761787,
+        "quote_time": "01/01 08:03",
+        "sparkline": [
+          1.0544,
+          1.054
+        ]
+      },
+      {
+        "symbol": "GBPUSD",
+        "cnyes": "FX:GBPUSD:FOREX",
+        "name": "英鎊／美元",
+        "pair": "GBP/USD",
+        "group": "FX",
+        "unit": "美元",
+        "note": "英國央行與歐系貨幣",
+        "decimals": 4,
+        "url": "https://invest.cnyes.com/forex/detail/GBPUSD/overview",
+        "price": 1.2675,
+        "prev_close": 1.267,
+        "change": 0.0005,
+        "change_pct": 0.04,
+        "day_high": 1.2675,
+        "day_low": 1.2675,
+        "range_5d_high": 1.2675,
+        "range_5d_low": 1.2675,
+        "quote_ts": 1798837240,
+        "quote_time": "01/02 05:00",
+        "sparkline": [
+          1.267,
+          1.2675
+        ]
+      },
+      {
+        "symbol": "USDCNH",
+        "cnyes": "FX:USDCNH:FOREX",
+        "name": "美元／離岸人民幣",
+        "pair": "USD/CNH",
+        "group": "FX",
+        "unit": "人民幣",
+        "note": "亞幣與陸港風險偏好",
+        "decimals": 4,
+        "url": "https://invest.cnyes.com/forex/detail/USDCNH/overview",
+        "price": 6.6681,
+        "prev_close": 6.6689,
+        "change": -0.0008,
+        "change_pct": -0.01,
+        "day_high": 6.6692,
+        "day_low": 6.6672,
+        "range_5d_high": 6.6692,
+        "range_5d_low": 6.6672,
+        "quote_ts": 1798840800,
+        "quote_time": "01/02 06:00",
+        "sparkline": [
+          6.6689,
+          6.6681
+        ]
+      },
+      {
+        "symbol": "AUDUSD",
+        "cnyes": "FX:AUDUSD:FOREX",
+        "name": "澳幣／美元",
+        "pair": "AUD/USD",
+        "group": "FX",
+        "unit": "美元",
+        "note": "商品貨幣與景氣晴雨表",
+        "decimals": 4,
+        "url": "https://invest.cnyes.com/forex/detail/AUDUSD/overview",
+        "price": 0.6475,
+        "prev_close": 0.6475,
+        "change": 0.0,
+        "change_pct": 0.0,
+        "day_high": 0.6475,
+        "day_low": 0.647,
+        "range_5d_high": 0.6475,
+        "range_5d_low": 0.647,
+        "quote_ts": 1798838168,
+        "quote_time": "01/02 05:16",
+        "sparkline": [
+          0.6475,
+          0.6475
+        ]
+      },
+      {
+        "symbol": "DXY",
+        "cnyes": "GI:DXY:INDEX",
+        "name": "美元指數",
+        "pair": "DXY",
+        "group": "FX",
+        "unit": "指數",
+        "note": "全球美元強弱總指標",
+        "decimals": 2,
+        "url": "https://invest.cnyes.com/INDEX/GI/DXY",
+        "price": 107.44,
+        "prev_close": 107.44,
+        "change": 0.0,
+        "change_pct": 0.0,
+        "day_high": 107.44,
+        "day_low": 107.44,
+        "range_5d_high": 107.44,
+        "range_5d_low": 107.44,
+        "quote_ts": 1798756802,
+        "quote_time": "01/01 06:40",
+        "sparkline": [
+          107.44,
+          107.44
+        ]
+      }
+    ],
     "macro_pulse": [
       {
         "symbol": "DJI",
@@ -428,47 +1032,71 @@
         ]
       },
       {
-        "symbol": "USDTWD",
-        "cnyes": "FX:USDTWD:FOREX",
-        "name": "美元／台幣",
+        "symbol": "US10YY",
+        "cnyes": "GF:US10YY:FUTURES",
+        "name": "美債 10Y 殖利率",
         "group": "MACRO",
-        "note": "外資資金動向",
+        "note": "全球資產定價之錨",
         "decimals": 3,
-        "price": 33.088,
-        "prev_close": 33.05,
-        "change": 0.038,
-        "change_pct": 0.12,
-        "day_high": 33.17,
-        "day_low": 33.02,
-        "range_5d_high": 33.17,
-        "range_5d_low": 33.02,
-        "quote_ts": 1798704041,
-        "quote_time": "12/31 16:00",
+        "unit": "%",
+        "price": 5.2,
+        "prev_close": 5.066,
+        "change": 0.134,
+        "change_pct": 2.64,
+        "day_high": 5.208,
+        "day_low": 5.066,
+        "range_5d_high": 5.208,
+        "range_5d_low": 5.066,
+        "quote_ts": 1798754700,
+        "quote_time": "01/01 06:05",
         "sparkline": [
-          33.05,
-          33.088
+          5.066,
+          5.2
         ]
       },
       {
-        "symbol": "DXY",
-        "cnyes": "GI:DXY:INDEX",
-        "name": "美元指數",
+        "symbol": "US2YY",
+        "cnyes": "GF:US2YY:FUTURES",
+        "name": "美債 2Y 殖利率",
         "group": "MACRO",
-        "note": "全球流動性",
-        "decimals": 2,
-        "price": 107.44,
-        "prev_close": 107.44,
-        "change": 0.0,
-        "change_pct": 0.0,
-        "day_high": 107.44,
-        "day_low": 107.44,
-        "range_5d_high": 107.44,
-        "range_5d_low": 107.44,
-        "quote_ts": 1798756802,
-        "quote_time": "01/01 06:40",
+        "note": "Fed 政策利率風向",
+        "decimals": 3,
+        "unit": "%",
+        "price": 4.983,
+        "prev_close": 4.847,
+        "change": 0.136,
+        "change_pct": 2.8,
+        "day_high": 4.994,
+        "day_low": 4.847,
+        "range_5d_high": 4.994,
+        "range_5d_low": 4.847,
+        "quote_ts": 1798754700,
+        "quote_time": "01/01 06:05",
         "sparkline": [
-          107.44,
-          107.44
+          4.847,
+          4.983
+        ]
+      },
+      {
+        "symbol": "VIX",
+        "cnyes": "GF:VIX:FUTURES",
+        "name": "VIX 恐慌指數",
+        "group": "MACRO",
+        "note": "標普 30 日隱含波動",
+        "decimals": 2,
+        "price": 17.63,
+        "prev_close": 17.63,
+        "change": 0.81,
+        "change_pct": 4.82,
+        "day_high": 19.47,
+        "day_low": 17.36,
+        "range_5d_high": 19.47,
+        "range_5d_low": 17.36,
+        "quote_ts": 1798751520,
+        "quote_time": "01/01 05:12",
+        "sparkline": [
+          17.63,
+          17.63
         ]
       },
       {
@@ -494,47 +1122,25 @@
         ]
       },
       {
-        "symbol": "GLD",
-        "cnyes": "USS:GLD:STOCK",
-        "name": "黃金 ETF",
+        "symbol": "USDKRW",
+        "cnyes": "FX:USDKRW:FOREX",
+        "name": "美元／韓元",
         "group": "MACRO",
-        "note": "避險與通膨預期",
+        "note": "亞洲出口與科技幣風向",
         "decimals": 2,
-        "price": 326.88,
-        "prev_close": 322.23,
-        "change": 4.65,
-        "change_pct": 1.44,
-        "day_high": 329.07,
-        "day_low": 326.47,
-        "range_5d_high": 329.07,
-        "range_5d_low": 326.47,
-        "quote_ts": 1798750799,
-        "quote_time": "01/01 04:59",
+        "price": 1330.24,
+        "prev_close": 1330.65,
+        "change": -0.4,
+        "change_pct": -0.03,
+        "day_high": 1331.74,
+        "day_low": 1330.19,
+        "range_5d_high": 1331.74,
+        "range_5d_low": 1330.19,
+        "quote_ts": 1798840025,
+        "quote_time": "01/02 05:47",
         "sparkline": [
-          322.23,
-          326.88
-        ]
-      },
-      {
-        "symbol": "USO",
-        "cnyes": "USS:USO:STOCK",
-        "name": "原油 ETF",
-        "group": "MACRO",
-        "note": "能源通膨指標",
-        "decimals": 2,
-        "price": 136.25,
-        "prev_close": 130.31,
-        "change": 5.94,
-        "change_pct": 4.56,
-        "day_high": 137.95,
-        "day_low": 135.97,
-        "range_5d_high": 137.95,
-        "range_5d_low": 135.97,
-        "quote_ts": 1798750799,
-        "quote_time": "01/01 04:59",
-        "sparkline": [
-          130.31,
-          136.25
+          1330.65,
+          1330.24
         ]
       }
     ],
@@ -633,10 +1239,10 @@
         "body": "道瓊 49,520.78（-0.88%）、S&P 500 7,265.61（-0.90%）、那指 24,493.17（-0.96%）、費半 9,339.92（-1.60%）。"
       },
       {
-        "code": "TW · FX · BOND",
+        "code": "OIL · FX · TW",
         "tone": "amber",
-        "title": "台股・ADR・匯率債市脈動",
-        "body": "美元／台幣 33.088（+0.12%）；美元指數 107.44（+0.00%）；20年美債 ETF（TLT）$77.79（-1.74%）；台積電 ADR $339.09（-0.67%）；台股加權 38,835.27（-0.62%）。"
+        "title": "即時油價・外匯・台股 ADR 脈動",
+        "body": "WTI 原油 $80.67（+5.64%）；布蘭特 $90.15（+6.91%）；美元／台幣 33.088（+0.12%）；美元／日圓 162.97（+0.32%）；美債 10Y 5.200%（+2.64%）；台積電 ADR $339.09（-0.67%）；台股加權 38,835.27（-0.62%）。"
       },
       {
         "code": "MACRO · NEXT",
@@ -647,6 +1253,20 @@
     ],
     "news_sections": {
       "headline": [
+        {
+          "id": "6711677",
+          "title": "伊朗發動反擊！發射30枚飛彈攻擊以色列、中東多國美軍基地遭襲",
+          "summary": "伊朗啟動代號「明確勝利」軍事行動，動用飛彈、無人機反擊美以攻擊，並稱將讓美國、以色列及支持者付出代價。&#10;以色列稱伊朗已射約30枚彈道飛彈；沙國攔截5枚飛彈，伊拉克、杜拜、約旦、科威特均傳警報或爆炸聲。",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "01/02 12:21",
+          "ts": 1798863675,
+          "url": "https://news.cnyes.com/news/id/6711677"
+        },
         {
           "id": "6711659",
           "title": "趕在民主黨接掌國會前不到48小時空襲伊朗！川普：美國已給過多次「外交機會」",
@@ -663,7 +1283,7 @@
         },
         {
           "id": "6711665",
-          "title": "伊朗高層傳遭美以空襲身亡！最高領袖顧問及家人或已喪命、穆吉塔巴生死未卜",
+          "title": "伊朗高層傳遭美以空襲身亡！最高領袖顧問賈利利或已喪命、穆吉塔巴生死未卜",
           "summary": "Tasnim稱伊朗最高領袖顧問賈利利與家人疑在美以空襲身亡，伊朗官方未證實。&#10;IRGC啟動「明確勝利」反擊，美以攻馬什哈德釀2死約20傷，伊朗稱已備戰。",
           "source": "鉅亨網 · 頭條焦點",
           "bucket": "headline",
@@ -802,24 +1422,23 @@
           "published": "01/02 09:30",
           "ts": 1798853404,
           "url": "https://news.cnyes.com/news/id/6707894"
-        },
-        {
-          "id": "6711315",
-          "title": "大摩：AI晶片融資規模2027年看增135%至3500億美元！高盛估超越資料中心融資",
-          "summary": "摩根士丹利估2027年全球AI晶片融資規模達3,500億美元，企業信貸將轉向以半導體作抵押&#10;CoreWeave去年12月與摩根士丹利等簽43.47億美元貸款，金融機構已開始衡量GPU抵押價值",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "GLOBAL",
-          "tags": [
-            "頭條焦點",
-            "AI"
-          ],
-          "published": "01/02 09:00",
-          "ts": 1798851607,
-          "url": "https://news.cnyes.com/news/id/6711315"
         }
       ],
       "macro": [
+        {
+          "id": "6711677",
+          "title": "伊朗發動反擊！發射30枚飛彈攻擊以色列、中東多國美軍基地遭襲",
+          "summary": "伊朗啟動代號「明確勝利」軍事行動，動用飛彈、無人機反擊美以攻擊，並稱將讓美國、以色列及支持者付出代價。&#10;以色列稱伊朗已射約30枚彈道飛彈；沙國攔截5枚飛彈，伊拉克、杜拜、約旦、科威特均傳警報或爆炸聲。",
+          "source": "鉅亨網 · 國際總經",
+          "bucket": "macro",
+          "market": "US",
+          "tags": [
+            "國際總經"
+          ],
+          "published": "01/02 12:21",
+          "ts": 1798863675,
+          "url": "https://news.cnyes.com/news/id/6711677"
+        },
         {
           "id": "6711659",
           "title": "趕在民主黨接掌國會前不到48小時空襲伊朗！川普：美國已給過多次「外交機會」",
@@ -836,7 +1455,7 @@
         },
         {
           "id": "6711665",
-          "title": "伊朗高層傳遭美以空襲身亡！最高領袖顧問及家人或已喪命、穆吉塔巴生死未卜",
+          "title": "伊朗高層傳遭美以空襲身亡！最高領袖顧問賈利利或已喪命、穆吉塔巴生死未卜",
           "summary": "Tasnim稱伊朗最高領袖顧問賈利利與家人疑在美以空襲身亡，伊朗官方未證實。&#10;IRGC啟動「明確勝利」反擊，美以攻馬什哈德釀2死約20傷，伊朗稱已備戰。",
           "source": "鉅亨網 · 國際總經",
           "bucket": "macro",
@@ -973,20 +1592,6 @@
           "published": "01/01 14:10",
           "ts": 1798783803,
           "url": "https://news.cnyes.com/news/id/6711137"
-        },
-        {
-          "id": "6710986",
-          "title": "范斯對川普空襲古巴保持沉默！2028接班布局受考驗、盧比歐成潛在對手",
-          "summary": "川普下令空襲古巴引發爭議，副總統范斯至今低調未公開表態，據稱其支持行動但面臨支持川普與維持自身外交立場的兩難。&#10;范斯若角逐2028年大選，古巴與伊朗政策將成考驗；盧比歐在古巴議題上搶得主導權，川普稱兩人「完全沒…",
-          "source": "鉅亨網 · 國際總經",
-          "bucket": "macro",
-          "market": "US",
-          "tags": [
-            "國際總經"
-          ],
-          "published": "01/01 12:40",
-          "ts": 1798778403,
-          "url": "https://news.cnyes.com/news/id/6710986"
         }
       ],
       "us": [
@@ -1340,6 +1945,20 @@
       ],
       "all": [
         {
+          "id": "6711677",
+          "title": "伊朗發動反擊！發射30枚飛彈攻擊以色列、中東多國美軍基地遭襲",
+          "summary": "伊朗啟動代號「明確勝利」軍事行動，動用飛彈、無人機反擊美以攻擊，並稱將讓美國、以色列及支持者付出代價。&#10;以色列稱伊朗已射約30枚彈道飛彈；沙國攔截5枚飛彈，伊拉克、杜拜、約旦、科威特均傳警報或爆炸聲。",
+          "source": "鉅亨網 · 頭條焦點",
+          "bucket": "headline",
+          "market": "GLOBAL",
+          "tags": [
+            "頭條焦點"
+          ],
+          "published": "01/02 12:21",
+          "ts": 1798863675,
+          "url": "https://news.cnyes.com/news/id/6711677"
+        },
+        {
           "id": "6711659",
           "title": "趕在民主黨接掌國會前不到48小時空襲伊朗！川普：美國已給過多次「外交機會」",
           "summary": "美國與以色列聯手攻擊伊朗，川普稱動用飛彈、戰機及無人機，目標是阻止伊朗發展核武並削弱其軍力。&#10;伊朗警告將反制並稱恐引發全球經濟危機；荷姆茲海峽能源航道風險升高，美軍行動仍在持續。",
@@ -1355,7 +1974,7 @@
         },
         {
           "id": "6711665",
-          "title": "伊朗高層傳遭美以空襲身亡！最高領袖顧問及家人或已喪命、穆吉塔巴生死未卜",
+          "title": "伊朗高層傳遭美以空襲身亡！最高領袖顧問賈利利或已喪命、穆吉塔巴生死未卜",
           "summary": "Tasnim稱伊朗最高領袖顧問賈利利與家人疑在美以空襲身亡，伊朗官方未證實。&#10;IRGC啟動「明確勝利」反擊，美以攻馬什哈德釀2死約20傷，伊朗稱已備戰。",
           "source": "鉅亨網 · 頭條焦點",
           "bucket": "headline",
@@ -1496,21 +2115,6 @@
           "url": "https://news.cnyes.com/news/id/6707894"
         },
         {
-          "id": "6711315",
-          "title": "大摩：AI晶片融資規模2027年看增135%至3500億美元！高盛估超越資料中心融資",
-          "summary": "摩根士丹利估2027年全球AI晶片融資規模達3,500億美元，企業信貸將轉向以半導體作抵押&#10;CoreWeave去年12月與摩根士丹利等簽43.47億美元貸款，金融機構已開始衡量GPU抵押價值",
-          "source": "鉅亨網 · 頭條焦點",
-          "bucket": "headline",
-          "market": "GLOBAL",
-          "tags": [
-            "頭條焦點",
-            "AI"
-          ],
-          "published": "01/02 09:00",
-          "ts": 1798851607,
-          "url": "https://news.cnyes.com/news/id/6711315"
-        },
-        {
           "id": "6711564",
           "title": "美以重啟空襲伊朗！以色列傳鎖定最高領袖穆吉塔巴展開「暗殺行動」",
           "summary": "美以週六凌晨空襲伊朗多城，德黑蘭、馬什哈德等地傳爆炸聲，白宮與五角大廈未公布目標與戰損。&#10;Axios稱以色列試圖在馬什哈德暗殺穆吉塔巴·哈米尼，若屬實恐使伊朗戰事再度升級。",
@@ -1579,20 +2183,6 @@
           "published": "01/01 14:10",
           "ts": 1798783803,
           "url": "https://news.cnyes.com/news/id/6711137"
-        },
-        {
-          "id": "6710986",
-          "title": "范斯對川普空襲古巴保持沉默！2028接班布局受考驗、盧比歐成潛在對手",
-          "summary": "川普下令空襲古巴引發爭議，副總統范斯至今低調未公開表態，據稱其支持行動但面臨支持川普與維持自身外交立場的兩難。&#10;范斯若角逐2028年大選，古巴與伊朗政策將成考驗；盧比歐在古巴議題上搶得主導權，川普稱兩人「完全沒…",
-          "source": "鉅亨網 · 國際總經",
-          "bucket": "macro",
-          "market": "US",
-          "tags": [
-            "國際總經"
-          ],
-          "published": "01/01 12:40",
-          "ts": 1798778403,
-          "url": "https://news.cnyes.com/news/id/6710986"
         },
         {
           "id": "6711080",
@@ -1678,6 +2268,20 @@
           "published": "12/31 19:29",
           "ts": 1798716541,
           "url": "https://news.cnyes.com/news/id/6710628"
+        },
+        {
+          "id": "6710519",
+          "title": "遺產抵稅須全體同意！財部公布2026壓軸稅改 4大關鍵一次看",
+          "summary": "財政部修正遺贈稅法施行細則，明定死亡前2年內贈與親屬須併遺產課稅的申報、分別寄稅單與繳納上限等配套。&#10;實物抵稅須全體繼承人同意，配偶請求權交付期限與漏報免罰要件也同步調整。",
+          "source": "鉅亨網 · 台灣總經",
+          "bucket": "macro",
+          "market": "TW",
+          "tags": [
+            "台灣總經"
+          ],
+          "published": "12/31 18:25",
+          "ts": 1798712731,
+          "url": "https://news.cnyes.com/news/id/6710519"
         }
       ]
     },
@@ -1913,13 +2517,14 @@
   "ai_brief": {
     "headline": "下週（01/04 – 01/10）聚焦 6 大高影響力催化：美國 12 月 ISM 製造業 PMI、美國 12 月 ISM 非製造業 PMI、CES 2027 美國消費電子展登場",
     "risk_level": "高波動警戒",
+    "vix_reading": "17.63",
     "high_impact_count": 6,
     "week_event_count": 7,
-    "macro_focus": "S&P 500 最新報 7,265.61（-0.90%）、20 年美債 ETF（TLT）$77.79（-1.74%）。下週美國總經核心聚焦 美國 12 月 ISM 製造業 PMI、美國 12 月 ADP 小非農就業報告，留意利率定價與美元／美債殖利率對科技股估值之牽動。",
+    "macro_focus": "S&P 500 最新報 7,265.61（-0.90%）、美債 10Y 殖利率 5.200%（+2.64%）。下週美國總經核心聚焦 美國 12 月 ISM 製造業 PMI、美國 12 月 ADP 小非農就業報告，留意利率定價與美元／油價對科技股估值之牽動。",
     "ai_semis_focus": "費半最新報 9,339.92（-1.60%）、台股加權 38,835.27（-0.62%）。 關注北美雲端巨頭 AI 資本支出、光通訊／ASIC 財報財測與出口管制政策表態。",
     "tw_focus": "台股進入月營收關鍵驗證期，追蹤榜單年增領先標的：世芯-KY(3661) YoY +520.9%、台光電(2383) YoY +226.1%、聯亞(3081) YoY +202.4%；同步鎖定重點法說會對 2027 產能與毛利率指引。",
     "generated_by": "Quant-Rule AI Brief Engine",
-    "generated_at": "2027-01-02 12:11 UTC+8"
+    "generated_at": "2027-01-02 12:26 UTC+8"
   },
   "market_strip": [
     {
@@ -2097,6 +2702,51 @@
       "sparkline": [
         2175.0,
         2150.0
+      ]
+    },
+    {
+      "symbol": "WTI",
+      "cnyes": "GI:WTCL:INDEX",
+      "display": "WTI 原油",
+      "short": "WTI",
+      "market": "OIL",
+      "decimals": 2,
+      "prefix": "$",
+      "price": 80.67,
+      "prev_close": 76.36,
+      "change": 4.31,
+      "change_pct": 5.64,
+      "day_high": 81.63,
+      "day_low": 77.7,
+      "range_5d_high": 81.63,
+      "range_5d_low": 77.7,
+      "quote_ts": 1798756802,
+      "quote_time": "01/01 06:40",
+      "sparkline": [
+        76.36,
+        80.67
+      ]
+    },
+    {
+      "symbol": "USDTWD",
+      "cnyes": "FX:USDTWD:FOREX",
+      "display": "USD/TWD",
+      "short": "TWD",
+      "market": "FX",
+      "decimals": 3,
+      "price": 33.088,
+      "prev_close": 33.05,
+      "change": 0.038,
+      "change_pct": 0.12,
+      "day_high": 33.17,
+      "day_low": 33.02,
+      "range_5d_high": 33.17,
+      "range_5d_low": 33.02,
+      "quote_ts": 1798704041,
+      "quote_time": "12/31 16:00",
+      "sparkline": [
+        33.05,
+        33.088
       ]
     }
   ],

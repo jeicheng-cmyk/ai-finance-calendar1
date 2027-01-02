@@ -2430,11 +2430,233 @@ body {
 }
 
 /* ==========================================================================
+   Real-Time International Oil, Precious Metals & Major Forex Dashboard
+   ========================================================================== */
+.oilfx-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.oilfx-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.oilfx-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 13px;
+  border-radius: var(--radius-md);
+  background: rgba(8, 12, 18, 0.82);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.oilfx-card--oil {
+  border-top: 2px solid rgba(245, 158, 11, 0.52);
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.055), rgba(8, 12, 18, 0.84) 55%);
+}
+
+.oilfx-card--fx {
+  border-top: 2px solid rgba(56, 189, 248, 0.45);
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.045), rgba(8, 12, 18, 0.84) 55%);
+}
+
+.oilfx-card:hover {
+  border-color: var(--border-strong);
+  background: rgba(21, 29, 43, 0.92);
+  transform: translateY(-1px);
+}
+
+.oilfx-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.oilfx-card__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.oilfx-card__name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oilfx-card:hover .oilfx-card__name {
+  color: #7dd3fc;
+}
+
+.oilfx-card__ext {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.oilfx-card__badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.oilfx-card__badge--oil {
+  color: var(--accent-amber);
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.oilfx-card__badge--fx {
+  color: var(--accent-cyan);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+}
+
+.oilfx-card__main {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.oilfx-card__price {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.oilfx-card__unit {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.oilfx-card__delta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.oilfx-card__pct {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.oilfx-card__pct.val-up {
+  background: var(--up-bg);
+}
+
+.oilfx-card__pct.val-down {
+  background: var(--down-bg);
+}
+
+.oilfx-card__chg {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.oilfx-range {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.oilfx-range__bar {
+  position: relative;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.18);
+}
+
+.oilfx-range__dot {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  border: 1.5px solid #080c12;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.7);
+}
+
+.oilfx-card--oil .oilfx-range__dot {
+  background: var(--accent-amber);
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.7);
+}
+
+.oilfx-range__labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.oilfx-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.oilfx-card__note {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oilfx-card__time {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+  color: var(--text-muted);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1180px) {
   .fg-layout {
     grid-template-columns: 1fr;
+  }
+  .oilfx-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .macro-pulse-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2468,6 +2690,7 @@ body {
     grid-template-columns: 108px 1fr 36px 64px;
     gap: 6px;
   }
+  .oilfx-grid,
   .macro-pulse-grid,
   .inst-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2506,5 +2729,11 @@ body {
   }
   .footer-meta {
     text-align: left;
+  }
+}
+
+@media (max-width: 520px) {
+  .oilfx-grid {
+    grid-template-columns: 1fr;
   }
 }
